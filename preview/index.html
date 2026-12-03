@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Köfteman Storefront Design Preview" />
+    <title>Köfteman — Design Preview</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top">KÖFTEMAN</a>
+      <button class="cart-trigger" type="button" data-open-cart>WARENKORB <span data-cart-count>(0)</span></button>
+    </header>
+
+    <main id="top">
+      <nav class="category-nav" aria-label="Kategorien" id="category-nav"></nav>
+      <section class="intro"><p>GUTES ESSEN. KLARE SACHE.</p><h1>Köfte,<br />ohne Umwege.</h1></section>
+      <section id="catalog" class="catalog" aria-label="Speisekarte"></section>
+    </main>
+
+    <div class="overlay" data-overlay hidden></div>
+    <aside class="drawer product-drawer" data-product-drawer aria-label="Produkt konfigurieren" aria-hidden="true"></aside>
+    <aside class="drawer cart-drawer" data-cart-drawer aria-label="Warenkorb" aria-hidden="true"></aside>
+
+    <template id="product-template">
+      <article class="product-row"><button type="button" class="product-button"><span class="product-image-frame"><img class="product-image" src="" alt="" loading="lazy" /></span><span class="product-copy"><span class="product-name"></span><span class="product-description"></span></span><strong class="product-price"></strong></button></article>
+    </template>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+/* Overview (Overview.tsx), v2: "Jetzt zu tun" beside a column of cards (go-live checklist, agent briefing, revenue by
+   hour, boards); the key-figure strip, the page head and the card head are shared (ui/components.css), the briefing's
+   wash is in ui/agent.css. */
+.overview-page { max-width: var(--page-max); }
+.overview-page .key-figures { margin-top: 0; }
+/* "Kasse heute" (TillToday.tsx, the kitchen): the cash to count large and first, card, online and paid orders beside it. */
+.till-today { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
+.till-today-title { margin: 0; font: var(--font-weight-semibold) var(--t-title) var(--font-sans); letter-spacing: var(--tr-title); }
+.key-figures.till-today-figures { margin-top: 0; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); }
+.till-today-figures > .key-figure:first-child .key-figure-value { font: var(--font-weight-semibold) var(--t-till) var(--font-sans); letter-spacing: var(--tr-till); }
+@media (max-width: 900px) { .key-figures.till-today-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); } .till-today-figures > .key-figure:first-child { grid-column: 1 / -1; } }
+.overview-columns { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--space-4); align-items: start; margin-top: var(--space-4); }
+.overview-columns .panel { margin-top: 0; min-width: 0; }
+.overview-side { display: grid; gap: var(--space-4); min-width: 0; }
+.overview-count { display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--radius-pill); background: transparent; box-shadow: inset 0 0 0 1px var(--color-line-strong); color: var(--color-text-muted); font: var(--font-weight-semibold) var(--t-micro) var(--font-sans); font-variant-numeric: tabular-nums; }
+.overview-caption { color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); }
+
+/* "Jetzt zu tun": a coloured edge for the kind, the step as the title, the meta line, the age and one button. */
+.todo-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.todo-row { display: flex; align-items: center; gap: var(--space-3); min-height: 56px; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-line-subtle); }
+.todo-row:last-child { border-bottom: 0; }
+.todo-mark { flex: none; align-self: stretch; width: 3px; margin: 2px 0; border-radius: 2px; background: var(--color-line-strong); }
+.todo-mark-new { background: var(--color-status-new); }
+.todo-mark-ready { background: var(--color-status-ready); }
+.todo-mark-warn { background: var(--color-warn); }
+.todo-mark-danger { background: var(--color-danger); }
+.todo-body { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.todo-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-weight: var(--font-weight-medium); }
+.todo-meta { color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.todo-trailing { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+.todo-trailing .order-age { font-size: var(--font-size-sm); }
+.todo-more { padding: var(--space-2) var(--space-3); }
+.overview-todo .empty-state { margin-top: 0; }
+
+/* Revenue by hour: one bar per hour in the accent, the hour under it. */
+.revenue-bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-1); align-items: end; height: 96px; margin: 0; padding: 0; list-style: none; }
+.revenue-bar { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--space-1); height: 100%; text-align: center; }
+.revenue-bar i { display: block; align-self: end; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, var(--color-accent), color-mix(in srgb, var(--color-accent) 70%, var(--color-panel))); }
+.revenue-bar span[aria-hidden] { color: var(--color-text-muted); font: var(--font-weight-medium) var(--t-micro) var(--font-sans); }
+
+/* Boards: tiles side by side under the card head, divided by hairlines. */
+.board-tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; background: var(--color-line); }
+.board-tile { display: grid; justify-items: start; gap: var(--space-1); min-width: 0; min-height: 0; margin: 0; padding: 14px; border: 0; border-radius: 0; background: var(--color-panel); color: var(--color-text); font-weight: var(--font-weight-regular); text-align: left; }
+.board-tile:hover:not(:disabled) { background: var(--color-hover); }
+.board-tile .icon { color: var(--color-accent-text); }
+.board-tile strong { font-weight: var(--font-weight-semibold); }
+.board-tile span { color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); }
+
+@media (max-width: 1023px) {
+  .overview-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .key-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .key-figures > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .key-figure { padding: var(--space-3) var(--space-4); }
+  .todo-row { flex-wrap: wrap; }
+  .todo-trailing { width: 100%; justify-content: space-between; padding-left: var(--space-4); }
+  .todo-trailing > .btn { margin-left: auto; }
+}
+
+/* Chef-Briefing (OwnerBriefing.tsx, docs/CHEF_BRIEFING.md): its lines with the coloured edge of "Jetzt zu tun", as a card
+   (Übersicht, Chef-Chat) and as Usta's first message in the chat; the Chef-Chat page and the settings. */
+.briefing-headline { margin: 0 0 var(--space-2); color: var(--color-text); font: var(--font-weight-semibold) var(--t-body) var(--font-sans); }
+.briefing-list { display: grid; margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.briefing-row { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; padding: var(--space-1) 0; border-bottom: 1px solid var(--color-line-subtle); }
+.briefing-row:last-child { border-bottom: 0; }
+.briefing-list-compact .briefing-row { min-height: 36px; gap: var(--space-2); }
+.briefing-body { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.briefing-title { font-weight: var(--font-weight-medium); }
+.briefing-detail, .briefing-more, .briefing-foot, .briefing-meta { color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); }
+.owner-briefing .briefing-foot { margin: 0 0 var(--space-3); }
+.todo-mark-ok { background: var(--color-ok); }
+.todo-mark-info { background: var(--color-line-strong); }
+.briefing-message { margin-bottom: var(--space-3); }
+.briefing-bubble { flex: 1 1 auto; min-width: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-agent-soft); }
+.briefing-bubble .briefing-list { margin: 0; }
+.briefing-bubble .briefing-row { border-bottom-color: color-mix(in srgb, var(--color-line) 60%, transparent); }
+.chef-chat-page { max-width: var(--page-max); }
+.chef-chat-columns { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--space-4); align-items: start; margin-top: var(--space-4); }
+.chef-chat-columns .panel { margin-top: 0; min-width: 0; }
+.chef-chat-side { display: grid; gap: var(--space-4); min-width: 0; }
+.chef-quick-grid { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+.briefing-settings-body { display: grid; gap: var(--space-3); }
+.briefing-setting { display: grid; gap: var(--space-1); }
+.briefing-setting-label { font-weight: var(--font-weight-medium); }
+.briefing-message-line { margin: 0; font: var(--t-caption) var(--font-sans); }
+.briefing-message-ok { color: var(--color-ok); }
+.briefing-message-danger { color: var(--color-danger); }
+@media (max-width: 1023px) { .chef-chat-columns { grid-template-columns: minmax(0, 1fr); } }

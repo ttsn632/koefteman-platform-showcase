@@ -1,0 +1,50 @@
+{
+  "name": "koefteman-admin",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-09-14",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true
+  },
+  // Flip to "live" only together with live provider secrets (DEV-016 go-live checklist).
+  // AGENT_AI_MODEL: the model of Usta (docs/KUECHEN_AGENT.md "Kosten"); the switch itself stays the secret AGENT_AI_PROVIDER.
+  // AGENT_IMPORT_MODEL: the model that reads a menu photo or PDF in Usta's Sortiment chat (docs/USTA_SORTIMENT.md S3).
+  // BANNER_AI_MODEL: the pinned OpenAI image snapshot of the banner image (docs/MENU_BANNER.md "KI-Bild"); the switch
+  // itself stays BANNER_AI_PROVIDER (unset = off) with the owner's secret OPENAI_API_KEY.
+  // KITCHEN_HOSTS: the custom domains of this Worker that serve the kitchen board only, without Cloudflare Access
+  // (docs/KUECHE_SUBDOMAIN.md); every other host stays the admin behind Access.
+  // ADMIN_URL: the admin's address for the links of the Chef-Briefing e-mail (docs/CHEF_BRIEFING.md).
+  // HACCP_SENSORS_ENABLED: the cron polls the Funk-Thermometer (SwitchBot) of connected restaurants only when "true"
+  // (docs/HACCP_TEMPERATUREN.md); "false" stops it without a code change.
+  "vars": { "PAYMENT_MODE": "live", "AGENT_AI_MODEL": "claude-haiku-5-5", "AGENT_IMPORT_MODEL": "claude-sonnet-5-5", "BANNER_AI_MODEL": "gpt-image-2.5-sunburst-2026-09-08", "KITCHEN_HOSTS": "kueche.koefteman.example", "ADMIN_URL": "https://admin.koefteman.example", "HACCP_SENSORS_ENABLED": "true" },
+  // Integration outbox cron (HelloCash when INTEGRATION_SYNC_ENABLED is "true", docs/HELLOCASH.md;
+  // ad purchase events when ADS_EVENTS_ENABLED is "true", docs/WERBE_TRACKING.md; document jobs when
+  // RESEND_API_KEY or DOCUMENT_AI_PROVIDER is set, docs/BELEGE.md; the Chef-Briefing when RESEND_API_KEY and a sender
+  // are set, docs/CHEF_BRIEFING.md; Funk-Thermometer when HACCP_SENSORS_ENABLED is "true", docs/HACCP_TEMPERATUREN.md).
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Every request reaches the Worker first, the build files under /assets/ too: the kitchen host
+    // (docs/KUECHE_SUBDOMAIN.md) must refuse the admin page and every path outside its allowlist, which the asset server
+    // alone would hand out (its SPA fallback answers any unknown path, /assets/<missing> included, with the admin page).
+    // On the admin host the Worker passes them on to the assets unchanged. The restaurant's icons
+    // (docs/MANDANTEN_ICON.md) are answered by the Worker, not static files; the admin has no manifest.
+    "run_worker_first": true
+  },
+  // Staging: its own Worker with its own secrets and its own Supabase project (docs/STAGING.md).
+  // Deploy with `wrangler deploy --env staging`. Custom domains are attached in the dashboard and
+  // protected by Cloudflare Access, so no routes here. vars are not inherited and must be repeated.
+  "env": {
+    "staging": {
+      "name": "koefteman-admin-staging",
+      "workers_dev": false,
+      "preview_urls": false,
+      // Staging only ever uses Stripe test keys and the PayPal sandbox.
+      "vars": { "PAYMENT_MODE": "test", "AGENT_AI_MODEL": "claude-haiku-5-5", "AGENT_IMPORT_MODEL": "claude-sonnet-5-5", "BANNER_AI_MODEL": "gpt-image-2.5-sunburst-2026-09-08", "KITCHEN_HOSTS": "test-kueche.koefteman.example", "ADMIN_URL": "https://test-admin.koefteman.example", "HACCP_SENSORS_ENABLED": "true" },
+      "triggers": { "crons": ["*/5 * * * *"] }
+    }
+  }
+}

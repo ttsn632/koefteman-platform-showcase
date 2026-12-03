@@ -1,0 +1,416 @@
+/* Shop v2 – design system "Papier" (docs/DESIGN_SYSTEM.md, "Shop v2"). Loaded last, so it sets the shop's look over the
+   older stylesheets: Köfteman colours with the logo's red and indigo as sparing accents, Inter, square corners, nothing
+   under 12 px, touch targets from 44 px. Flat since 17.11.2026 (owner's call, approved preview): no frames or dark rules,
+   cards, buttons, boxes and images rounded 5 px; light grey lines only between the lines of the cart, the options and the
+   checkout. Layout: sticky header and category bar on every width, product cards in a grid
+   (2 / 3 / 4 / 3 columns on phone / tablet / tablet landscape / desktop plus the cart column), the menus as the only
+   swipe row, offers as pills. Widths: phone < 640 px, tablet 640–899 px, tablet landscape 900–1199 px, desktop ≥ 1200 px. */
+:root{
+  --ink:#121212;--paper:#fbf1dc;--muted:#6e6b65;--line:#d8d6d0;--red:#d92423;--indigo:#443284;
+  --paper-2:#fdf7ec;--paper-3:#efe5cf;--food-bg:#f1e4c8;--control:#8a857c;--ok:#13743a;--err:#b42318;--focus:var(--indigo);
+  --f:'Inter Variable','Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --head-h:64px;--nav-h:53px;
+  /* Corner radius tokens (docs/SHOP_DESIGN.md). Papier rounds everything 5 px; a preset (themes/*.css) changes these:
+     ctl = buttons and fields, card = cards, panels and sheets, pill = tabs, switches and small badges. */
+  --r-ctl:5px;--r-card:5px;--r-pill:5px;
+  /* The product window's close button and the allergen pills (food-info.css), per preset: in Papier without a frame. */
+  --close-bg:color-mix(in srgb,var(--paper) 92%,transparent);--close-line:transparent;--close-shadow:0 2px 8px rgb(18 18 18 / .18);
+  --pill-line:transparent;--pill-bg:var(--paper-3);
+  --step-current:var(--red);
+  /* Stamp cards (loyalty.css): an accent per card for the ring and the top edge, a badge per accent (text 4.5:1 or more on
+     its badge; rings 3:1 or more on the card), and the full card dark with a mustard "VOLL!" and the red button. */
+  --loyalty-accent-1:var(--red);--loyalty-accent-2:var(--indigo);--loyalty-accent-3:#13743a;--loyalty-accent-4:#1d5fa6;
+  --loyalty-badge-bg-1:#f5a300;--loyalty-badge-ink-1:var(--ink);--loyalty-badge-bg-2:var(--indigo);--loyalty-badge-ink-2:#fff;
+  --loyalty-badge-bg-3:#13743a;--loyalty-badge-ink-3:#fff;--loyalty-badge-bg-4:#1d5fa6;--loyalty-badge-ink-4:#fff;
+  --loyalty-card-bg:var(--paper-2);--loyalty-card-shadow:none;--loyalty-track:var(--paper-3);--loyalty-edge:6px;--loyalty-ring-cap:butt;
+  --loyalty-name-font:800 17px/1.25 var(--f);--loyalty-name-tracking:-.01em;--loyalty-name-case:none;
+  --loyalty-full-bg:var(--ink);--loyalty-full-ink:#fff;--loyalty-full-muted:#e5e1d8;--loyalty-full-badge-bg:#f5a300;--loyalty-full-badge-ink:var(--ink);
+  --loyalty-full-action-bg:var(--red);--loyalty-full-action-ink:#fff;
+  font-family:var(--f);
+}
+body{font:400 16px/24px var(--f);letter-spacing:-.011em;font-feature-settings:'cv11','calt';-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font-family:var(--f)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.shop-icon{display:block;flex:none}
+
+/* Header: logo, pickup/delivery, account and cart; glass over the content. */
+.site-header.shop-head{position:sticky;top:0;z-index:20;display:block;padding:0;background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:0}
+.shop-bar{display:flex;align-items:center;gap:8px;max-width:1240px;height:var(--head-h);margin:0 auto;padding:0 24px}
+.shop-head .site-logo{height:30px;max-width:180px}
+/* A business without a logo (or one that does not load): its name as the wordmark, in the logo's place. */
+.site-logo.site-wordmark{display:inline-flex;align-items:center;width:auto;max-width:240px;overflow:hidden;color:var(--ink);font:800 24px/1 var(--f-head,var(--f));letter-spacing:-.01em;white-space:nowrap;text-overflow:ellipsis}
+.shop-mode{margin-left:16px}
+.shop-head .header-actions{display:flex;align-items:center;gap:4px;margin-left:auto}
+.shop-head .customer-account-trigger,.shop-head .cart-icon-trigger{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);-webkit-text-fill-color:var(--ink);cursor:pointer}
+.shop-head .customer-account-trigger:hover,.shop-head .cart-icon-trigger:hover{background:var(--paper-3);text-decoration:none}
+.shop-head .customer-account-trigger .account-icon{width:22px;height:22px}
+.shop-head .customer-account-trigger>.account-online-dot{top:10px;right:10px;bottom:auto;width:8px;height:8px;border:0;background:var(--ok);box-shadow:0 0 0 2px var(--paper)}
+.shop-head .cart-count{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;-webkit-text-fill-color:#fff;font:700 11px/18px var(--f);letter-spacing:0;text-align:center}
+
+/* Pickup or delivery */
+.mode{display:inline-flex;padding:3px;border:0;border-radius:var(--r-ctl);background:var(--paper)}
+.mode button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:var(--r-ctl);background:transparent;color:var(--ink);-webkit-text-fill-color:var(--ink);font:600 14px/20px var(--f);letter-spacing:-.006em;cursor:pointer}
+.mode button[aria-checked='true']{background:var(--ink);color:var(--paper);-webkit-text-fill-color:var(--paper)}
+.mode button:disabled{opacity:.5;cursor:not-allowed}
+
+/* Category bar: under the header on every width, the current category in ink (scroll-spy, aria-current). */
+.category-nav{position:sticky;top:var(--head-h);z-index:15;background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:0}
+.cat-in{position:relative;display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px 24px;overflow-x:auto;scrollbar-width:none}
+.cat-in::-webkit-scrollbar{display:none}
+.category-nav a{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:var(--r-pill);color:var(--muted);text-decoration:none;font:600 13px/16px var(--f);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;transition:background-color 120ms,color 120ms}
+.category-nav a:hover{color:var(--ink);background:var(--paper-3)}
+.category-nav a.active,.category-nav a.active:hover{background:var(--ink);color:var(--paper)}
+
+/* Page: content and, on a desktop, the cart column */
+.shop-cont{max-width:1240px;margin:0 auto;padding:0 24px}
+.shop-cont main{max-width:none;margin:0;padding:0 0 64px;min-width:0}
+.menu-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+
+/* Start: line, notice, open state, offers */
+.hero{display:grid;gap:16px;padding:40px 0 32px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;color:var(--muted);font:400 14px/20px var(--f)}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.shop-cont .ordering-notice,.shop-cont .ordering-error{display:flex;gap:12px;align-items:flex-start;margin:24px 0 0;padding:14px 16px;border:0;border-radius:var(--r-card);background:var(--paper-2);font:400 16px/24px var(--f)}
+.hero .ordering-notice{margin:0}
+/* Phones hide the header switch (.shop-mode); while delivery is not offered yet its greyed note ("Lieferung ab 01.12.") shows here instead. */
+.hero-mode{display:none}
+.shop-cont .ordering-notice.is-closed{box-shadow:inset 3px 0 0 var(--err)}
+.ordering-notice .shop-icon{margin-top:2px}
+.ordering-notice p{margin:0}
+.ordering-notice strong{font-weight:650}
+.ordering-empty{margin:40px 0;color:var(--muted);font:400 16px/24px var(--f)}
+.ostrip{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:var(--r-pill);background:var(--paper-3);color:var(--ink);-webkit-text-fill-color:currentColor;font:500 14px/20px var(--f);text-decoration:none;cursor:pointer}
+.opill b{font-weight:800;font-variant-numeric:tabular-nums}
+.opill:hover{background:color-mix(in srgb,var(--paper-3) 88%,var(--ink))}
+.opill.red{background:var(--red);color:#fff}
+.opill.red:hover{background:#c41f1e}
+
+/* Sections */
+.catalog{display:block}
+.cat{padding-top:40px;scroll-margin-top:calc(var(--head-h) + var(--nav-h) + 8px)}
+.cat-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:12px}
+.cat-h .category-title{margin:0;font:700 24px/32px var(--f);letter-spacing:-.02em}
+.cat-count{flex:none;color:var(--muted);font:400 14px/20px var(--f)}
+.price-note,.food-footer{margin:32px 0 0;color:var(--muted);font:400 14px/20px var(--f)}
+.soon-ticker{background:#d92423;color:#fff8ec;overflow:hidden;font:600 14px/20px var(--f);padding:8px 0}
+.soon-ticker-track{display:flex;width:max-content;animation:soon-ticker 60s linear infinite}
+.soon-ticker-track span{flex:none;padding-right:64px;white-space:nowrap}
+.soon-ticker:hover .soon-ticker-track{animation-play-state:paused}
+@keyframes soon-ticker{from{transform:translateX(0)}to{transform:translateX(-25%)}}
+@media (prefers-reduced-motion:reduce){.soon-ticker{padding:8px 16px}.soon-ticker-track{display:block;animation:none;width:auto}.soon-ticker-track span{white-space:normal;padding:0}.soon-ticker-track span+span{display:none}}
+.soon-notice{margin:32px 0 0;padding:12px 14px;border-radius:var(--r-card);background:var(--paper-2);color:inherit;font:600 14px/20px var(--f);overflow-wrap:anywhere}
+.food-footer{margin-top:4px}
+.food-link{display:inline;height:auto;padding:0;border:0;background:none;color:var(--ink);-webkit-text-fill-color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+
+/* Product cards. The card's button covers it; "+" sits above. */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+/* No frame: the card's own paper sets it off; hover underlines the name, keyboard focus rings the card from inside (the
+   button that covers it) and the "+" on its own. */
+.pc{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:var(--r-card);overflow:hidden;background:var(--paper-2)}
+.pc-hit{position:absolute;inset:0;z-index:1;width:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer}
+.pc-hit:focus-visible{outline-offset:-3px}
+.pc-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--food-bg)}
+.pc-img .product-image{display:block;width:100%;height:100%;object-fit:cover}
+/* A product without a photo (owner 30.11.2026: 'ja wie die anderen produkte auch wie immer'): the same card as every
+   other, its picture slot the beige food ground with the shop's logo, muted, until a photo exists. */
+.pc-ph{display:grid;place-items:center;width:100%;height:100%;color:color-mix(in srgb,var(--muted) 55%,transparent)}
+.pc-ph .site-logo{width:auto;max-width:56%;height:auto;max-height:40%;object-fit:contain;opacity:.45;filter:grayscale(1)}
+.pc-ph .site-wordmark{max-width:80%;overflow:hidden;color:inherit;-webkit-text-fill-color:currentColor;font:800 18px/1.1 var(--f);text-align:center;text-overflow:ellipsis;white-space:nowrap}
+.pc-b{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;padding:12px 12px 12px 14px;overflow-wrap:anywhere}
+.pc-n{margin:0;font:650 17px/22px var(--f);letter-spacing:-.013em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc:hover .pc-n{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.pc-d{margin:0;color:var(--muted);font:400 14px/20px var(--f);letter-spacing:-.006em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-a{margin:2px 0 0}
+.pc .food-codes{display:block;margin:0;color:var(--muted);font:500 12px/16px var(--f);letter-spacing:.04em}
+/* The price on one height in every card of a row (owner 30.11.2026, "die preise müssen bei den kacheln immer auf gleicher
+   höhe sein"): the foot sits at the card's bottom and the price line keeps the same place in it, centred on the "+",
+   with or without a deposit note (that one stands above the price, growing the foot upwards). */
+.pc-f{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.price{font-weight:650;font-variant-numeric:tabular-nums}
+.pc-f .price{font-size:17px;line-height:24px;white-space:nowrap}
+/* Pfand (docs/PFAND.md): "zzgl. 0,25 € Pfand" right above the price, muted, in every theme. */
+.pc-pr{display:flex;flex-direction:column-reverse;min-width:0;padding-bottom:10px}
+.deposit-note{color:var(--muted);font:400 12px/16px var(--f)}
+.add{position:relative;z-index:2;display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-ctl);background:var(--paper-3);color:var(--ink);-webkit-text-fill-color:var(--ink);cursor:pointer;transition:background-color 120ms}
+.add:hover{background:var(--ink);color:var(--paper);-webkit-text-fill-color:var(--paper)}
+.add[aria-busy='true']{opacity:.55;cursor:progress}
+.pc.mini .pc-b{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 10px 10px 14px}
+.pc.mini .pc-n{flex:1 1 100%;font-size:15px;line-height:20px}
+.pc.mini .pc-a{flex:1 1 100%;min-width:0;margin:0}
+.pc.mini .pc-f{flex:1;margin:0;padding:0}
+/* "Bald verfügbar" (migration 202611032001): shown but not orderable. Greyed out, nothing to tap, the note on the image
+   ("Ab 01.12." / "Bald verfügbar") and "Noch nicht bestellbar" where the "+" would be. */
+.pc.is-soon:hover .pc-n{text-decoration:none}
+.pc.is-soon .pc-img img,.pc.is-soon .pc-ph{filter:grayscale(1);opacity:.5}
+.pc.is-soon .pc-n,.pc.is-soon .pc-d,.pc.is-soon .price{color:var(--muted)}
+.pc-soon{position:absolute;left:10px;top:10px;z-index:1;padding:4px 10px;border-radius:var(--r-pill);background:var(--ink);color:var(--paper);font:650 13px/18px var(--f);letter-spacing:.01em}
+.pc-soon-note{min-height:44px;display:flex;align-items:center;color:var(--muted);font:600 13px/18px var(--f);text-align:right}
+.pc.mini .pc-soon-note{min-height:0}
+
+/* The menus: the only swipe row (coupon banners) from 640 px, tiles below (.mgrid). */
+.mrow-wrap{position:relative;margin-top:16px;container-type:inline-size;--mc-w:calc((100cqw - 16px) / 2)}
+/* Cards keep their own height (align-items:start): a banner card is only its banner, a menu without banner is taller by its
+   caption, and neither stretches the other. */
+.mrow{display:grid;grid-auto-flow:column;grid-auto-columns:var(--mc-w);align-items:start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.mrow::-webkit-scrollbar{display:none}
+.mrow:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+/* The menu card itself (.mc, a tile .mc.tile) is shared with the kiosk: @koefteman/shop-ui menu-card.css, loaded right
+   after this file. */
+.mrow-btn{position:absolute;z-index:3;top:calc(var(--mc-w) * 9 / 32 - 22px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-ctl);background:var(--paper);color:var(--ink);-webkit-text-fill-color:var(--ink);box-shadow:0 4px 14px rgb(0 0 0 / .14);cursor:pointer}
+.mrow-btn.prev{left:-12px}
+.mrow-btn.next{right:-12px}
+.mrow-btn[disabled]{display:none}
+.mrow-btn:hover{background:var(--ink);color:var(--paper);-webkit-text-fill-color:var(--paper)}
+/* Phone (below 640 px, OrderingApp.tsx MenuTiles): the menus as tiles, two in a row, each card as high as its row. A
+   banner shows its card crop (4:3) whole, and every tile names menu, single prices and price below its picture; the name
+   wraps instead of being cut. A menu without banner keeps its tag and saving on the photo, its name moves to the caption. */
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+/* Buttons */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border:1px solid var(--ink);border-radius:var(--r-ctl);background:var(--ink);color:var(--paper);-webkit-text-fill-color:var(--paper);font:600 15px/20px var(--f);letter-spacing:-.009em;white-space:nowrap;cursor:pointer;transition:transform 120ms}
+.b:active{transform:scale(.98)}
+.b.lg{height:56px;padding:0 24px;font-size:16px}
+.b.block{display:flex;width:100%}
+.b .sum,.checkout-button .sum{margin-left:auto;font-variant-numeric:tabular-nums}
+.b[disabled]{background:var(--paper-3);border-color:var(--paper-3);color:var(--muted);-webkit-text-fill-color:var(--muted);cursor:not-allowed;transform:none}
+
+/* Cart column (desktop) */
+.cart-panel{position:sticky;top:calc(var(--head-h) + var(--nav-h) + 16px);display:grid;gap:16px;margin-top:40px;padding:20px;border-radius:var(--r-card);background:var(--paper-2)}
+.cp-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.cp-head h2{margin:0;font:700 16px/24px var(--f);letter-spacing:-.011em}
+.cp-head span,.cp-empty{margin:0;color:var(--muted);font:400 14px/20px var(--f)}
+.cline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.cline:first-child{border-top:0;padding-top:0}
+.cline .q{font-weight:650;font-variant-numeric:tabular-nums}
+.cline-edit{padding:0;border:0;background:none;color:var(--ink);-webkit-text-fill-color:var(--ink);font:600 16px/24px var(--f);text-align:left;cursor:pointer}
+.cline-edit:hover{text-decoration:underline;text-underline-offset:4px}
+.cline .o{grid-column:2/4;display:grid;gap:2px;color:var(--muted);font:400 14px/20px var(--f)}
+.cline .selection-error{grid-column:2/4;margin:0;padding:0;border:0}
+.totals{display:grid;gap:6px}
+.totals>div{display:flex;justify-content:space-between;gap:12px}
+.totals .t{padding-top:10px;margin-top:4px;border-top:1px solid var(--line);font:700 20px/28px var(--f);letter-spacing:-.017em}
+.totals .v{margin:0;color:var(--muted);font:400 12px/16px var(--f)}
+
+/* Cart bar (phone and tablet) and the "+" confirmation */
+.cartbar{position:fixed;left:12px;right:12px;bottom:max(16px,env(safe-area-inset-bottom));z-index:30;max-width:1216px;margin:0 auto}
+.cartbar .b{width:100%;box-shadow:0 8px 24px rgb(0 0 0 / .18)}
+.cartbar .cc{display:grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:var(--r-pill);background:var(--paper);color:var(--ink);-webkit-text-fill-color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.shop-toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translateX(-50%);pointer-events:none}
+.shop-toast span{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:var(--r-ctl);background:var(--ink);color:var(--paper);font:600 14px/20px var(--f);box-shadow:0 8px 24px rgb(0 0 0 / .2);white-space:nowrap;animation:shop-toast-in 220ms cubic-bezier(.2,.8,.2,1)}
+@keyframes shop-toast-in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.shop-toast span{animation:none}.b:active{transform:none}}
+
+/* Sheets: the product window centred (phone: from below), the cart from the right (phone: from below). */
+.overlay{z-index:50;background:rgb(18 18 18 / .5)}
+.drawer{z-index:60;background:var(--paper);color:var(--ink)}
+.drawer.product-drawer{top:50%;right:auto;bottom:auto;left:50%;width:min(640px,calc(100% - 64px));max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);padding:24px;border:0;border-radius:var(--r-card);opacity:0;visibility:hidden;transform:translate(-50%,-48%);transition:opacity 200ms,transform 220ms cubic-bezier(.2,.8,.2,1),visibility 0s linear 220ms}
+.drawer.product-drawer.is-open{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition-delay:0s}
+.drawer.cart-drawer{top:0;right:0;bottom:0;left:auto;width:min(440px,100%);max-height:none;padding:24px;border-left:0;transform:translateX(105%);transition:transform 240ms cubic-bezier(.2,.8,.2,1)}
+.drawer.cart-drawer.is-open{transform:translateX(0)}
+/* The close button: 44 x 44, top right over the image, and it stays there while the window scrolls: it hangs in a bar of
+   1 px that sticks to the top edge of the scrolling window and takes no room (its margins undo the window's padding,
+   --drawer-pad, and give it back, so the image still starts at the top edge; sticky offsets count from inside that
+   padding, hence the negative top). In the cart a near-solid,
+   blurred backdrop keeps the icon readable (the product window's bare X is set below); corners from --r-pill (square in Papier, round in a rounded preset). */
+.drawer{--drawer-pad:24px;--drawer-pad-x:24px}
+.drawer .drawer-close-bar{position:sticky;z-index:3;top:calc(-1 * var(--drawer-pad));height:1px;margin:calc(-1 * var(--drawer-pad)) 0 calc(var(--drawer-pad) - 1px)}
+.drawer .drawer-close,.cart-drawer .drawer-close{position:absolute;top:max(12px,env(safe-area-inset-top));right:calc(12px - var(--drawer-pad-x));display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:1px solid var(--close-line);border-radius:var(--r-pill);background:var(--close-bg);color:var(--ink);-webkit-text-fill-color:var(--ink);box-shadow:var(--close-shadow);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:background-color 120ms}
+.drawer .drawer-close:hover{background:var(--paper)}
+.drawer .drawer-close .shop-icon{width:22px;height:22px;stroke-width:2}
+/* The product window's X: only the glyph, no box, background or border (owner's call); the 44 x 44 tap target and the
+   focus ring stay. It sticks while the window scrolls, so it is white with a dark outline on all sides: readable on a
+   photo/video and on the plain window alike. */
+.drawer.product-drawer .drawer-close,.drawer.product-drawer .drawer-close:hover{border:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff;-webkit-text-fill-color:#fff}
+.drawer.product-drawer .drawer-close .shop-icon{width:26px;height:26px;stroke-width:2.5;filter:drop-shadow(0 0 1px rgb(0 0 0 / .9)) drop-shadow(0 0 1px rgb(0 0 0 / .9)) drop-shadow(0 1px 3px rgb(0 0 0 / .5))}
+.drawer.product-drawer .drawer-close:focus-visible{outline:2px solid #fff;outline-offset:-2px;box-shadow:0 0 0 4px var(--ink)}
+.drawer .drawer-product-image{width:calc(100% + 48px);height:240px;margin:-24px -24px 20px;object-fit:cover;background:var(--food-bg)}
+.drawer .drawer-product-image.is-banner{height:auto;aspect-ratio:16/9}
+.drawer .drawer-product-image.is-photo{height:auto;aspect-ratio:4/3}
+/* A menu with a banner: the X sits in a solid bar above the banner (it stays sticky), so it never covers the price circle
+   printed in the banner's top right; the banner follows the bar instead of starting at the window's top edge. */
+.drawer .drawer-close-bar.is-solid{height:56px;margin:calc(-1 * var(--drawer-pad)) calc(-1 * var(--drawer-pad-x)) 0;background:var(--paper)}
+.drawer.product-drawer .drawer-close-bar.is-solid .drawer-close{top:6px;right:6px;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.drawer.product-drawer .drawer-close-bar.is-solid .drawer-close .shop-icon{filter:none}
+.drawer.product-drawer .drawer-close-bar.is-solid .drawer-close:focus-visible{outline:2px solid var(--focus);box-shadow:none}
+.drawer .drawer-close-bar.is-solid~.drawer-product-image,.drawer .drawer-close-bar.is-solid~.drawer-video-start{margin-top:0}
+.drawer .drawer-label{margin:0;padding-right:56px;color:var(--muted);font:600 12px/16px var(--f);letter-spacing:.08em;text-transform:uppercase}
+.drawer h2{max-width:none;margin:6px 0 4px;padding-right:56px;font:650 24px/32px var(--f);letter-spacing:-.02em}
+.drawer-base-price{color:var(--ink);font:650 16px/24px var(--f);font-variant-numeric:tabular-nums}
+.drawer-base-price .vat-hint{margin-left:10px;color:var(--muted);font-weight:400;font-size:14px}
+.drawer-base-price .deposit-note{margin-left:10px;font-size:14px;line-height:inherit}
+.drawer-description{margin:10px 0 0;color:var(--muted);font:400 16px/24px var(--f)}
+.option-section{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.option-section h3{margin:0 0 6px;font:700 16px/24px var(--f);letter-spacing:-.011em}
+.option-section p{color:var(--muted);font:400 14px/20px var(--f)}
+.option-section textarea{width:100%;min-height:88px;padding:12px 14px;border:1px solid var(--control);border-radius:var(--r-ctl);background:var(--paper-2);color:var(--ink);font:400 16px/24px var(--f)}
+.option-section textarea:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.drawer .choice{min-height:52px;padding:0 4px;border-top:0;border-bottom:1px solid var(--line);font:400 16px/24px var(--f)}
+.drawer .choice input{width:22px;height:22px}
+.drawer .choice strong{color:var(--muted);font:400 16px/24px var(--f);font-variant-numeric:tabular-nums}
+.drawer-footer{bottom:-24px;margin:24px -24px -24px;padding:16px 24px;border-top:1px solid var(--line);background:var(--paper)}
+.drawer-total{font:700 16px/24px var(--f)}
+.drawer-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px;flex:1;min-width:0}
+.drawer-actions .add-button{flex:1 1 180px;min-width:0}
+/* The label of a dialog's main button (OptionGroups.tsx ActionLabel): one line, its words shortened with "…" when the
+   button is narrow, the price after them whole; never wider than the button. Below 360 px (iPhone SE 1st gen., small
+   Androids) the button leaves out the price, which "GESAMT" right above it already says, so its words fit. */
+.add-button .add-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.add-button .add-price{flex:none;margin-left:-3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:359px){.add-button .add-price{display:none}}
+.drawer-quantity{flex:none;height:56px}
+.drawer-quantity button{height:54px}
+.drawer-quantity button:disabled{color:var(--muted);-webkit-text-fill-color:var(--muted);cursor:not-allowed}
+.drawer-total .drawer-vat-hint{margin-left:8px;color:var(--muted);font-weight:400;font-size:14px}
+.add-button,.checkout-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 24px;border:1px solid var(--ink);border-radius:var(--r-ctl);background:var(--ink);color:var(--paper);-webkit-text-fill-color:var(--paper);font:600 16px/20px var(--f);letter-spacing:-.009em}
+.add-button:disabled,.checkout-button:disabled{opacity:1;background:var(--paper-3);border-color:var(--paper-3);color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.selection-error{border-color:var(--err);color:var(--err);font:600 14px/20px var(--f)}
+.not-orderable-note{font:600 14px/20px var(--f)}
+.cart-drawer h2{margin-bottom:12px}
+.cart-lines{margin-top:16px;border-top:1px solid var(--line)}
+.cart-line{padding:12px 0}
+.cart-line-top{font:600 16px/24px var(--f)}
+.cart-line-top span:last-child{font-weight:650;font-variant-numeric:tabular-nums}
+.cart-line-options{color:var(--muted);font:400 14px/20px var(--f)}
+.edit-hint{color:var(--muted);font:600 12px/16px var(--f);letter-spacing:.06em}
+.quantity-control button{display:grid;place-items:center;width:40px;height:40px;font:400 18px/1 var(--f)}
+.quantity-control span{min-width:24px;font:650 16px/24px var(--f)}
+.remove-line{min-height:40px;font:600 12px/16px var(--f);letter-spacing:.06em}
+.cart-total{margin:16px 0;padding-top:10px;border-top:1px solid var(--line);font:700 20px/28px var(--f);letter-spacing:-.017em}
+.cart-drawer .checkout-button{display:flex;width:100%;margin-top:8px}
+.cart-persist-note{text-align:center;font:400 12px/16px var(--f)}
+
+/* Checkout and pages after it: same type and corners as the menu. */
+.checkout-shell,.offers-page,.success-shell{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+.back-link{min-height:44px;font:600 14px/20px var(--f);letter-spacing:0}
+.checkout-heading{margin:8px 0 24px}
+.checkout-heading h1,.success-hero h1{font:750 32px/36px var(--f);letter-spacing:-.025em}
+.eyebrow{font:600 12px/16px var(--f);letter-spacing:.08em}
+.checkout-card{padding:20px 0 28px;border:0;border-top:1px solid var(--line);background:none}
+.checkout-column>aside .checkout-card,.checkout-grid>aside .checkout-card{padding:20px;border:0;border-radius:var(--r-card);background:var(--paper-2)}
+.section-heading{justify-content:flex-start;gap:12px;margin-bottom:16px;padding-bottom:0;border-bottom:0;font:700 20px/28px var(--f);letter-spacing:-.017em}
+.section-heading>span{color:var(--ink);font:700 16px/24px var(--f)}
+.section-heading>.section-no{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:var(--r-pill);background:var(--ink);color:var(--paper);font:700 13px/1 var(--f)}
+.section-heading>span+strong:last-child{margin-left:auto}
+.section-heading>.section-no+strong:last-child{margin-left:0}
+/* Choices (pickup or delivery, payment): paper cards without a frame, the chosen one ringed in ink. */
+.choice-card{min-height:0;padding:14px 16px;border-color:transparent;border-radius:var(--r-card);background:var(--paper-2)}
+.choice-card strong{font:650 16px/24px var(--f)}
+.choice-card span{font:400 14px/20px var(--f)}
+.choice-card.choice-card-off{opacity:.5;cursor:not-allowed}
+.account-tabs button{font:600 14px/20px var(--f);letter-spacing:0}
+.account-fields label span,.form-grid label span,.textarea-label span{font:600 14px/20px var(--f)}
+.account-fields input,.form-grid input,.textarea-label textarea{border-color:var(--control);border-radius:var(--r-ctl);background:var(--paper-2);font:400 16px/24px var(--f)}
+.account-fields input,.form-grid input{height:52px;padding:0 14px}
+.account-fields input:focus,.form-grid input:focus,.textarea-label textarea:focus{box-shadow:inset 0 0 0 1px var(--ink)}
+.small-action{min-height:48px;padding:0 20px;font:600 15px/20px var(--f);letter-spacing:0}
+.small-action{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:var(--r-ctl);color:var(--paper);-webkit-text-fill-color:var(--paper)}
+.small-action:disabled{opacity:1;background:var(--paper-3);border-color:var(--paper-3);color:var(--muted);-webkit-text-fill-color:var(--muted);cursor:not-allowed}
+.coupon-entry input{height:48px;border-color:var(--control);border-radius:var(--r-ctl);background:var(--paper-2);font:400 16px/24px var(--f)}
+.coupon-entry input:focus{box-shadow:inset 0 0 0 1px var(--ink)}
+.coupon-applied,.coupon-note{font:400 14px/20px var(--f)}
+.coupon-applied button{min-height:40px;font:600 12px/16px var(--f);letter-spacing:.06em}
+.form-message,.subtle-note{font:400 14px/20px var(--f)}
+.payment-row{border-color:transparent;border-radius:var(--r-card);background:var(--paper-2)}
+.payment-row strong{font:650 16px/24px var(--f)}
+.payment-row small{font:400 14px/20px var(--f)}
+.summary-line{font:400 16px/24px var(--f)}
+.summary-line span{font:400 14px/20px var(--f)}
+.summary-total span{font:700 16px/24px var(--f);letter-spacing:0}
+.summary-total strong{font:700 28px/32px var(--f);letter-spacing:-.03em}
+.place-order-button,.secondary-action{min-height:56px;padding:0 24px;border:1px solid var(--ink);border-radius:var(--r-ctl);font:600 16px/20px var(--f);letter-spacing:-.009em}
+.place-order-button,.place-order-button:hover:not(:disabled){background:var(--ink);color:var(--paper);-webkit-text-fill-color:var(--paper)}
+.legal-hint{font:400 12px/16px var(--f)}
+.checkout-error{font:400 14px/20px var(--f)}
+.site-footer{max-width:1240px;margin:64px auto 0;padding:32px 24px 48px;border-top:1px solid var(--line)}
+.site-footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font:600 14px/20px var(--f);letter-spacing:0}
+
+/* Flat (owner's call 17.11.2026): the frames and dark rules of the older stylesheets, in Papier's terms. Boxes and notes
+   on the card paper, secondary buttons and steppers in the darker paper, a chosen card ringed in ink, an error with the
+   red bar of the closed notice; light lines stay only between the lines of a list. */
+.quantity-control,.choice-stepper{border:0;border-radius:var(--r-ctl);background:var(--paper-3)}
+.choice-card.active,.payment-row.active,.checkout-shell .choice-card.active,.checkout-shell .payment-row.active{border-color:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
+.make-menu,.upsell-card{border:0;border-radius:var(--r-card)}
+.make-menu-button{border-radius:var(--r-ctl)}
+.menu-save{border:0;border-radius:var(--r-pill);background:var(--paper-3)}
+.menu-back-button,.newsletter-secondary,.referral-secondary,.account-dialog-cancel{border-color:transparent;border-radius:var(--r-ctl);background:var(--paper-3)}
+.reorder-all{border:0;border-radius:var(--r-ctl);background:var(--paper-3)}
+.coupon-applied,.reward-offer,.referral-invitation,.phone-verification-notice,.account-signed-in,.order-note,.offer-threshold{border:0;border-radius:var(--r-card);background:var(--paper-2)}
+.reward-offer-product{border-color:transparent;border-radius:var(--r-ctl);background:var(--paper-3)}
+.reward-offer-product.active{border-color:transparent;background:var(--paper-3);box-shadow:inset 0 0 0 2px var(--ink)}
+.offer-card{border-radius:var(--r-card)}
+.checkout-error{border:0;border-radius:var(--r-card);box-shadow:inset 3px 0 0 var(--err)}
+.order-number,.success-receipt,.account-order,.address-list article,.referral-list li,.allergen-legend,.allergen-section{border-color:var(--line)}
+.food-code{border:0;border-radius:var(--r-pill);background:var(--paper-3)}
+.drawer-media-thumb{border:0;border-radius:var(--r-ctl)}
+.address-suggestions{border:0;border-radius:var(--r-ctl);overflow:hidden}
+.account-dialog{border:0;border-radius:var(--r-card)}
+.consent-banner{border:0}
+.consent-category{border-color:transparent;background:var(--paper-3)}
+
+/* Tablet landscape and smaller: no cart column, the cart bar instead. */
+@media(max-width:1199px){
+  .menu-layout{grid-template-columns:minmax(0,1fr)}
+  .cart-panel{display:none}
+  .shop-cont main{padding-bottom:96px}
+  .shop-toast{bottom:96px}
+  .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mrow-wrap{--mc-w:calc((100cqw - 32px) / 2.6)}
+}
+@media(min-width:1200px){.cartbar{display:none}}
+@media(max-width:899px){
+  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mrow-wrap{--mc-w:calc((100cqw - 16px) / 1.6)}
+}
+@media(max-width:639px){
+  :root{--head-h:56px}
+  .shop-bar{padding:0 8px 0 16px}
+  .shop-head .site-logo{height:24px}
+  .shop-mode{display:none}
+  .hero-mode{display:block}
+  /* The pickup/delivery switch stands alone above the menus (OrderingApp.tsx, shop-top); the menus follow closely. */
+  .shop-top.has-mode{padding-top:20px}
+  .shop-top.has-mode + .catalog > .cat:first-child{padding-top:20px}
+  .hero-mode .mode button{padding:0 12px}
+  .shop-cont{padding:0 16px}
+  .cat-in{padding:6px 16px}
+  .category-nav a{padding:0 12px}
+  .hero{padding:24px 0 20px;gap:12px}
+  .cat{padding-top:32px}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pc-b{padding:10px 10px 10px 12px}
+  .pc-n{font-size:15px;line-height:20px}
+  .pc-d{font-size:13px;line-height:18px}
+  .pc-f .price{font-size:16px}
+  /* Phone: one menu whole, the next one hinted by a fixed strip of about 44 px (snap per card). */
+  .mrow{grid-auto-columns:calc(100% - 40px);gap:12px;margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
+  .mrow-btn{display:none}
+  .opill{min-height:40px;padding:0 12px;font-size:13px}
+  .drawer.product-drawer,.drawer.cart-drawer{--drawer-pad:20px;--drawer-pad-x:16px;top:auto;right:0;bottom:0;left:0;width:100%;max-height:calc(100% - 44px);padding:20px 16px;border:0;border-radius:var(--r-card) var(--r-card) 0 0;opacity:1;visibility:visible;transform:translateY(105%);transition:transform 260ms cubic-bezier(.2,.8,.2,1)}
+  .drawer.product-drawer.is-open,.drawer.cart-drawer.is-open{transform:translateY(0)}
+  .account-dialog{border-radius:var(--r-card) var(--r-card) 0 0}
+  .drawer .drawer-product-image{width:calc(100% + 32px);height:200px;margin:-20px -16px 16px}
+  .drawer-footer{bottom:-20px;margin:20px -16px -20px;padding:12px 16px max(30px,calc(12px + env(safe-area-inset-bottom,0px)))}
+  .drawer-total .drawer-vat-hint{display:inline}
+  .drawer-actions{width:100%;gap:8px;justify-content:flex-start}
+  .drawer-actions .menu-back-button{align-self:stretch}
+  .drawer-actions .add-button{padding:0 12px;font-size:14px;white-space:nowrap}
+  .drawer-quantity button{width:36px}
+  .checkout-shell,.offers-page,.success-shell{padding-left:16px;padding-right:16px}
+  .site-footer{padding:32px 16px 48px}
+}
+
+/* Below 360 px a card's price of 100 € or more still fits on one line next to the "+". */
+@media(max-width:359px){
+  .pc-b{padding:10px 8px 10px 10px}
+  .pc-f{gap:4px}
+  .pc-f .price{font-size:14px}
+}
+
+/* Service notes from the flyers (ServicePills.tsx): purple pills with clock and wifi icon. */
+.service-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.service-pills li{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:#443284;color:#fff;font:700 14px/20px var(--f,inherit)}
+.service-pills svg{flex:none}
+.schueler .service-pills{justify-content:center;margin-top:calc(var(--u)*3)}
+.schueler .service-pills li{font-size:max(14px,calc(var(--u)*2.8))}

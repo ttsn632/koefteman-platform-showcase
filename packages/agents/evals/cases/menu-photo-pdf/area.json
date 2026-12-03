@@ -1,0 +1,1 @@
+{ "title": "Speisekarte als Foto oder PDF", "agent": "import", "description": "Foto oder PDF der Karte (menuImport.ts, Import-Modell): Abschrift, derselbe Entwurf wie aus Text, Unlesbares wird gefragt statt geraten, keine Speisekarte → kein Entwurf." }

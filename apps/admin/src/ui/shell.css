@@ -1,0 +1,251 @@
+/* AppShell (ui/AppShell.tsx), UX v2. From 641 px on the shell is exactly one viewport high: sidebar and header stay
+   put and only .app-main scrolls. Phones keep the normal page scroll with a sticky one-line header; the sidebar opens
+   as a drawer from the menu button.
+   As in v2 the white surface carries the faint brand aura, and the layers over it (sidebar, header) are glass: the
+   page scrolls under the header. The glass sits on a ::before layer, because backdrop-filter on the element itself
+   would make it the containing block of fixed children (the header's chip panels on phones, any dialog opened from
+   the sidebar). Without backdrop-filter --glass is the solid panel (tokens.css). */
+.app-shell { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100vh; height: 100dvh; overflow: hidden; background-color: var(--color-surface); background-image: var(--aura); background-repeat: no-repeat; color: var(--color-text); font: var(--t-ui) var(--font-sans); letter-spacing: var(--tr-ui); }
+.app-shell.sidebar-rail, .app-shell.sidebar-overlay { grid-template-columns: var(--rail-width) minmax(0, 1fr); }
+@media (max-width: 1199px) { .app-shell { --page-gutter: var(--space-6); } }
+
+/* Sidebar: business, navigation, user (the search is in the header) */
+.app-sidebar { position: relative; isolation: isolate; grid-column: 1; grid-row: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; width: var(--sidebar-width); background: transparent; border-right: 1px solid var(--glass-line); overflow: hidden; }
+.app-sidebar::before, .app-topbar::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); pointer-events: none; }
+.sidebar-rail .app-sidebar { width: var(--rail-width); }
+/* Laid over the page (iPad overlay, phone drawer) the sidebar is a drawer: the stronger glass of the floating layers. */
+.sidebar-overlay .app-sidebar { position: fixed; inset: 0 auto 0 0; z-index: var(--z-sheet); box-shadow: var(--shadow-dialog), inset 0 0 0 1px var(--glass-line); }
+.sidebar-overlay .app-sidebar::before { background: var(--glass-strong); }
+.app-sidebar-backdrop { position: fixed; inset: 0; z-index: calc(var(--z-sheet) - 1); background: var(--color-overlay); }
+.app-brand { flex: none; display: flex; align-items: center; gap: var(--space-1); min-height: var(--topbar-height); padding: 0 var(--space-2) 0 var(--space-3); }
+.app-ws-wrap { flex: 1 1 auto; min-width: 0; }
+/* The business as a small card on fine lines (its switcher opens from it). */
+.app-ws { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-width: 0; min-height: 40px; margin: 0; padding: 0 var(--space-2); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-panel); color: var(--color-text); text-align: left; }
+.app-ws:hover:not(:disabled) { background: var(--color-panel); border-color: var(--color-line-strong); color: var(--color-text); }
+.app-ws.app-ws-static, .app-ws.app-ws-static:hover:not(:disabled) { border-color: transparent; background: transparent; cursor: default; }
+.app-ws > .icon { flex: none; color: var(--color-text-muted); }
+.brand-mark { display: flex; align-items: center; gap: var(--space-2); flex: 1 1 auto; min-width: 0; }
+.brand-tile { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--radius-sm); overflow: hidden; }
+.brand-monogram { background: var(--color-brand-red); color: var(--color-on-alarm); font: var(--font-weight-semibold) var(--t-caption) var(--font-sans); letter-spacing: 0; }
+/* An uploaded logo stands free (no tile, plate or frame) at the height of the brand row, in its own proportions; a wide
+   wordmark gets narrower before it would push the switcher caret out, never cropped. */
+.brand-logo { display: block; flex: 0 1 auto; min-width: 0; width: auto; height: 28px; max-width: 100%; object-fit: contain; object-position: left center; }
+.brand-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--font-weight-semibold); letter-spacing: var(--tr-title); }
+/* The header's search field ("Suchen oder Usta fragen … ⌘K"): a field-like button, not a field (it opens Usta or the
+   palette, which has the real input). */
+.app-search { flex: 1 1 auto; display: flex; align-items: center; gap: var(--space-2); max-width: 440px; min-width: 0; min-height: 40px; margin: 0; padding: 0 var(--space-2) 0 var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-panel); color: var(--color-text-muted); font-weight: var(--font-weight-regular); text-align: left; }
+.app-search:hover:not(:disabled) { background: var(--color-panel); border-color: var(--color-line-strong); color: var(--color-text-muted); }
+.app-search-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kbd { display: inline-flex; align-items: center; flex: none; min-height: 18px; padding: 0 var(--space-1); border: 1px solid var(--color-line); border-bottom-width: 1.5px; border-radius: var(--radius-xs); background: var(--color-panel); color: var(--color-text-muted); font: var(--font-weight-medium) var(--t-micro) var(--font-sans); letter-spacing: 0; }
+.app-drawer-status { flex: none; padding: 0 var(--space-2) var(--space-2); }
+.app-drawer-status .topbar-chip { width: 100%; justify-content: flex-start; }
+.app-drawer-status .topbar-chip-caret { margin-left: auto; }
+.app-palette-btn { flex: none; width: auto; margin: var(--space-2) var(--space-2) 0; color: var(--color-text-muted); }
+.app-nav { flex: 1 1 auto; min-height: 0; display: grid; align-content: start; gap: var(--space-4); padding: var(--space-2) var(--space-2) var(--space-4); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.app-nav-group { display: grid; gap: 2px; }
+.app-nav-group-label { display: flex; align-items: center; min-height: 24px; padding: 0 var(--space-2); color: var(--color-text-muted); font: var(--font-weight-semibold) var(--t-micro) var(--font-sans); letter-spacing: 0.04em; }
+.nav-item { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--nav-item-height); margin: 0; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-text); font-weight: var(--font-weight-medium); text-align: left; white-space: nowrap; }
+.nav-item:hover:not(:disabled) { background: var(--color-hover); color: var(--color-text); }
+/* The current page: a white card on a fine line, as the business above it. */
+.nav-item.active, .nav-item.active:hover:not(:disabled) { background: var(--color-panel); box-shadow: 0 0 0 1px var(--color-line); color: var(--color-text); font-weight: var(--font-weight-semibold); }
+.nav-item .icon { flex: none; color: var(--color-text-muted); }
+.nav-item.active .icon { color: var(--color-text); }
+.nav-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Badge kinds: neutral outlined (waits), alarm red (rings), agent indigo (suggestions, approvals). */
+.nav-badge { flex: none; margin-left: auto; min-width: 18px; padding: 0 5px; border-radius: var(--radius-pill); background: transparent; box-shadow: inset 0 0 0 1px var(--color-line-strong); color: var(--color-text-muted); font: var(--font-weight-semibold) var(--t-micro) var(--font-sans); letter-spacing: 0; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.nav-badge-alarm { background: var(--color-alarm); box-shadow: none; color: var(--color-on-alarm); }
+.nav-badge-agent { background: var(--color-accent); box-shadow: none; color: var(--color-on-accent); }
+.app-sidebar-foot { flex: none; padding: var(--space-2); border-top: 1px solid var(--color-line); }
+.app-user { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 40px; margin: 0; padding: 0 6px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-text); text-align: left; }
+.app-user:hover:not(:disabled) { background: var(--color-hover); color: var(--color-text); }
+.app-user > .icon { flex: none; color: var(--color-text-muted); }
+.app-user-who { display: grid; flex: 1 1 auto; min-width: 0; }
+.app-user-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--font-weight-medium); }
+.app-user-who small { color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.avatar { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--color-panel); box-shadow: inset 0 0 0 1px var(--color-line); color: var(--color-text); font: var(--font-weight-semibold) var(--t-micro) var(--font-sans); letter-spacing: 0; }
+.avatar-lg { width: 32px; height: 32px; font: var(--font-weight-semibold) var(--t-caption) var(--font-sans); }
+
+/* Icon rail: labels stay the accessible names (and tooltips), groups become dividers. */
+.sidebar-rail .app-sidebar { align-items: stretch; }
+.sidebar-rail .app-brand { flex-direction: column; justify-content: center; gap: var(--space-1); padding: var(--space-2) 0; }
+.sidebar-rail .app-ws-wrap { flex: none; }
+.sidebar-rail .app-ws { width: auto; margin: 0; padding: 0 var(--space-1); }
+/* In the rail only the logo (or the monogram tile), centred, scaled to fit the rail. */
+.sidebar-rail .brand-mark { flex: none; justify-content: center; }
+.sidebar-rail .brand-logo { flex: none; width: 40px; height: 28px; object-position: center; }
+.sidebar-rail .app-ws { border-color: transparent; background: transparent; }
+.sidebar-rail .app-ws > .icon, .sidebar-rail .app-user-who, .sidebar-rail .app-user > .icon { display: none; }
+.sidebar-rail .brand-name, .sidebar-rail .app-nav-group-label, .sidebar-rail .app-sidebar .nav-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sidebar-rail .app-nav-group + .app-nav-group { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--color-line); }
+.sidebar-rail .app-sidebar .nav-item { justify-content: center; padding: 0; min-height: 40px; }
+.sidebar-rail .app-sidebar .nav-badge { position: absolute; top: 2px; right: 2px; margin: 0; min-width: 16px; line-height: 16px; padding: 0 4px; font-size: var(--font-size-micro); }
+.sidebar-rail .app-user { justify-content: center; padding: 0; }
+
+/* Main area: one-line header (search left, actions right), page centred at --page-max unless wide. The header lies
+   over the top of .app-main; the page starts below it (--topbar-offset is the header's measured height) and scrolls
+   under it. Sticky page parts keep their top offsets: a sticky box stops at the scroller's padding edge. */
+.app-frame { position: relative; grid-column: 2; grid-row: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; font: var(--t-ui) var(--font-sans); letter-spacing: var(--tr-ui); }
+.app-topbar { position: absolute; inset: 0 0 auto 0; z-index: var(--z-sticky); display: flex; align-items: center; gap: var(--space-3); min-height: var(--topbar-height); padding: var(--space-2) var(--space-6) var(--space-2) var(--page-gutter); background: transparent; border-bottom: 1px solid var(--glass-line); }
+.app-crumb { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--color-text-muted); }
+.app-crumb-group { white-space: nowrap; }
+.app-crumb-sep { display: inline-flex; opacity: 0.6; }
+.app-crumb-page { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); font-weight: var(--font-weight-medium); }
+.app-topbar-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; margin-left: auto; }
+.app-topbar-status { display: flex; align-items: center; min-width: 0; }
+.app-topbar-alerts, .topbar-alerts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
+.app-topbar-alerts:empty { display: none; }
+.agent-btn { gap: 6px; }
+.agent-btn-on, .agent-btn-on:hover:not(:disabled) { background: var(--color-primary); color: var(--color-on-primary); border-color: transparent; }
+.app-topbar .agent-btn { min-height: var(--control-height); padding: 0 var(--space-3); }
+/* Narrower than the full sidebar: the header stays one line; the page name keeps its room and the group gives way. */
+@media (max-width: 1199px) {
+  .app-crumb { flex: none; max-width: 40%; }
+  .app-crumb-group, .app-crumb-sep { display: none; }
+  .app-topbar-status { flex: none; }
+  .app-topbar-alerts, .topbar-alerts { flex-wrap: nowrap; }
+  .topbar-alerts > .error-banner { position: fixed; top: calc(var(--topbar-height) + var(--space-2)); left: calc(var(--rail-width) + var(--space-2)); right: var(--space-2); z-index: var(--z-popover); margin: 0; }
+}
+.app-main { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--topbar-offset, var(--topbar-height)) + var(--space-6)) var(--page-gutter) var(--space-12); scroll-padding-top: calc(var(--topbar-offset, var(--topbar-height)) + var(--space-2)); }
+.app-page { max-width: var(--page-max); margin: 0 auto; }
+.app-page-wide { max-width: none; }
+.app-menu-btn { display: none; }
+
+@media (max-width: 640px) {
+  .app-shell, .app-shell.sidebar-drawer { display: block; height: auto; min-height: 100dvh; overflow: visible; }
+  .app-sidebar { display: none; }
+  .drawer-open .app-sidebar { display: flex; position: fixed; inset: 0 auto 0 0; z-index: var(--z-sheet); width: min(320px, 86vw); border-right: 0; box-shadow: var(--shadow-dialog), inset 0 0 0 1px var(--glass-line); }
+  .drawer-open .app-sidebar::before { background: var(--glass-strong); }
+  .drawer-open .app-brand { padding: 0 var(--space-2) 0 var(--space-3); }
+  .drawer-open .nav-item { min-height: 40px; }
+  .app-frame { display: block; }
+  .app-topbar { position: sticky; inset: 0 auto auto; flex-wrap: nowrap; gap: var(--space-1); min-height: 56px; padding: 0 var(--space-2); }
+  .app-menu-btn { display: inline-grid; }
+  .app-search { min-height: var(--control-height); padding: 0 var(--space-2); }
+  .app-search .kbd { display: none; }
+  .app-crumb { flex: 1 1 auto; max-width: none; }
+  .app-crumb-group, .app-crumb-sep { display: none; }
+  .app-crumb-page { font: var(--font-weight-semibold) var(--t-title) var(--font-sans); letter-spacing: var(--tr-title); }
+  .app-topbar-actions { flex: none; gap: var(--space-1); }
+  .agent-btn { width: var(--control-height); min-width: var(--control-height); padding: 0; }
+  .agent-btn-label { display: none; }
+  .app-main { overflow: visible; padding: var(--space-4) var(--space-4) var(--space-8); }
+}
+
+/* Tabs (AppShell, the kitchen role): no sidebar on any screen. The header has the business, the user and Abmelden in
+   its line and below it the views as big tabs (high-contrast height, data-contrast="high"): a soft fill, the current
+   one in ink (--kitchen-* as on the kitchen host), badges as in the sidebar; they share the width and scroll sideways when they do not fit. The page and the
+   agent column take the full width. */
+.app-shell.app-shell-tabs { grid-template-columns: minmax(0, 1fr); }
+.app-shell.app-shell-tabs.agent-layout-column { grid-template-columns: minmax(0, 1fr) var(--agent-width); }
+.app-shell-tabs .app-frame { grid-column: 1; }
+.app-shell-tabs .agent-panel-column { grid-column: 2; }
+.app-topbar.app-topbar-tabs { flex-direction: column; align-items: stretch; gap: var(--space-2); padding-right: var(--page-gutter); }
+.app-topbar-line { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.app-topbar-tabs .app-brand { flex: 0 1 auto; min-width: 0; max-width: 240px; min-height: 0; padding: 0; }
+/* The user gives way after the search: the name truncates, and in a narrow header (app-topbar-compact, e.g. 1280 px with
+   the agent column open) only the avatar stays, so the line never runs under the agent panel. */
+.app-topbar-tabs .app-user-wrap { flex: 0 1 auto; min-width: 0; }
+.app-topbar-tabs .app-user-who { max-width: 180px; }
+.app-topbar-compact.app-topbar-tabs .app-user-who { display: none; }
+.app-tabs { display: flex; gap: 6px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.app-tabs::-webkit-scrollbar { display: none; }
+.app-tab {
+  flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-height);
+  margin: 0; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-md); background: var(--kitchen-tab); color: var(--kitchen-ink);
+  font: var(--font-weight-semibold) var(--t-title) var(--font-sans); letter-spacing: var(--tr-title); white-space: nowrap; touch-action: manipulation;
+}
+.app-tab:hover:not(:disabled) { background: var(--kitchen-tab-hover); color: var(--kitchen-ink); }
+.app-tab.active, .app-tab.active:hover:not(:disabled) { background: var(--kitchen-ink); color: var(--kitchen-on-ink); }
+.app-tabs-signout {
+  flex: none; min-height: var(--control-height); margin: 0; padding: 0 var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-md);
+  background: transparent; color: var(--color-text-muted); font: var(--font-weight-semibold) var(--t-body) var(--font-sans); white-space: nowrap;
+}
+.app-tabs-signout:hover:not(:disabled) { background: var(--kitchen-tab); color: var(--kitchen-ink); }
+.app-tab .nav-badge { margin-left: 0; min-width: 24px; padding: 0 7px; line-height: 24px; font-size: var(--font-size-sm); }
+@media (max-width: 1000px) { .app-tab { padding: 0 var(--space-2); } }
+@media (max-width: 640px) {
+  .app-shell.app-shell-tabs { display: block; }
+  .app-topbar.app-topbar-tabs { padding: var(--space-2); }
+  .app-topbar-tabs .app-topbar-line { gap: var(--space-1); }
+  .app-topbar-tabs .app-user-who { display: none; }
+  .app-tab { flex: none; padding: 0 var(--space-3); }
+}
+
+/* Popover menus (ui/Popover.tsx): business switcher and user menu. */
+.popover { min-width: 0; }
+.popover-panel { position: fixed; z-index: calc(var(--z-sheet) + 1); display: grid; gap: 1px; min-width: 220px; max-width: calc(100vw - 16px); padding: var(--space-1); border: 0; border-radius: var(--radius-md); background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--shadow-pop), inset 0 0 0 1px var(--glass-line); color: var(--color-text); }
+.ws-menu { width: 240px; }
+.user-menu { width: 260px; }
+.menu-caption { padding: 6px var(--space-2); color: var(--color-text-muted); font: var(--font-weight-medium) var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.menu-item { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 30px; margin: 0; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--color-text); font-weight: var(--font-weight-regular); text-align: left; }
+.menu-item:hover:not(:disabled) { background: var(--color-hover); color: var(--color-text); }
+.menu-item > .icon { flex: none; color: var(--color-text-muted); }
+.menu-item-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-item-danger, .menu-item-danger:hover:not(:disabled), .menu-item-danger > .icon { color: var(--color-danger); }
+.menu-item .brand-tile { width: 20px; height: 20px; font-size: var(--font-size-micro); }
+.menu-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 36px; padding: 0 var(--space-1) 0 var(--space-2); }
+.menu-row-label { display: inline-flex; align-items: center; gap: var(--space-2); }
+.menu-row-label .icon { color: var(--color-text-muted); }
+.menu-sep { height: 1px; margin: var(--space-1) calc(var(--space-1) * -1); border: 0; background: var(--color-line); }
+
+/* The shortcuts (the agent panel has its own stylesheet, ui/agent.css). */
+.shortcut-list { display: grid; gap: var(--space-2); margin: 0; }
+.shortcut-list div { display: flex; align-items: center; gap: var(--space-3); }
+.shortcut-list dt { flex: none; min-width: 112px; }
+.shortcut-list dd { margin: 0; }
+
+/* Header chips: order acceptance (status slot) and the alarm (alert slot); their panels open over the page. */
+.topbar-popover { position: relative; min-width: 0; }
+.topbar-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: var(--chip-height); margin: 0; padding: 0 10px; border-radius: var(--radius-pill); background: var(--glass-strong); color: var(--color-text); border: 1px solid var(--color-line); font-size: var(--font-size-md); font-weight: var(--font-weight-medium); white-space: nowrap; }
+.topbar-chip:hover:not(:disabled) { background: var(--glass-strong); border-color: var(--color-line-strong); }
+.topbar-chip-caret { display: inline-flex; opacity: 0.7; }
+.chip-short { display: none; }
+/* The header never wraps: its actions keep their size and the search gives way (it truncates its text). A narrow header
+   (AppShell measures it: app-topbar-compact, e.g. 1440 px with the agent panel open, or an iPad) turns the acceptance
+   chip, the alarm and the Agent button into icon buttons (the alarm keeps its count); their full texts stay their
+   accessible names, the tooltips (title) show them. */
+@media (min-width: 641px) {
+  .app-topbar-actions { flex-shrink: 0; }
+  .app-topbar .app-topbar-alerts, .app-topbar .topbar-alerts { flex-wrap: nowrap; }
+  .app-topbar .topbar-alerts > .error-banner { position: absolute; top: calc(100% + var(--space-2)); left: var(--page-gutter); right: var(--space-6); z-index: var(--z-popover); margin: 0; }
+}
+.app-topbar-compact .acceptance-chip .chip-long, .app-topbar-compact .alarm-pill .chip-long, .app-topbar-compact .agent-btn-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.app-topbar-compact .alarm-pill .chip-short { display: inline; }
+.app-topbar-compact .agent-btn { width: var(--control-height); min-width: var(--control-height); padding: 0; }
+.acceptance-dot, .alarm-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--color-text-muted); }
+.acceptance-chip.open .acceptance-dot { background: var(--color-ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-ok) 18%, transparent); }
+.acceptance-chip.closed { background: var(--color-warn-bg); border-color: var(--color-warn-line); color: var(--color-warn); }
+.acceptance-chip.closed .acceptance-dot { background: var(--color-warn); }
+.alarm-pill, .alarm-pill:hover:not(:disabled) { background: var(--color-alarm); border-color: var(--color-alarm); color: var(--color-on-alarm); font-weight: var(--font-weight-semibold); animation: alarm-pulse var(--d-pulse) var(--ease-in-out) infinite; }
+.sound-chip, .sound-chip:hover:not(:disabled) { background: var(--color-warn-bg); border-color: var(--color-warn-line); color: var(--color-warn); }
+/* "Ton aktivieren" (v2): a round icon button, no text pill; its name and explanation are label and tooltip. */
+.sound-chip { justify-content: center; width: var(--chip-height); padding: 0; }
+.hint-chip { color: var(--color-text-muted); }
+/* Popover: the strong glass of the floating layers, edged by a glass hairline. */
+.topbar-panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: var(--z-popover); width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 140px); overflow: auto; border: 0; border-radius: var(--radius-lg); background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--shadow-pop), inset 0 0 0 1px var(--glass-line); }
+.app-topbar-actions .topbar-panel { left: auto; right: 0; }
+.alarm-panel { display: grid; gap: var(--space-4); padding: var(--space-4); }
+.alarm-section { display: grid; gap: var(--space-2); }
+.alarm-section + .alarm-section { padding-top: var(--space-4); border-top: 1px solid var(--color-line); }
+.alarm-section-title { font-weight: var(--font-weight-semibold); }
+.alarm-panel-hint { font-size: var(--font-size-md); color: var(--color-text-muted); }
+.new-order-alert-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.new-order-alert-list li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-alarm-soft); border: 1px solid color-mix(in srgb, var(--color-alarm) 25%, transparent); }
+.new-order-alert-list li > div { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.new-order-alert-list strong { font-size: var(--font-size-md); }
+.new-order-alert-list span { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.new-order-alert-list button { flex: 0 0 auto; }
+.new-order-alert-error { margin: 0; font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); color: var(--color-danger); }
+.topbar-hints { display: grid; gap: var(--space-2); margin: 0; padding: var(--space-4) var(--space-4) var(--space-4) var(--space-8); font-size: var(--font-size-md); line-height: var(--line-height-base); color: var(--color-warn); }
+.topbar-alerts > .error-banner { flex-basis: 100%; margin-top: 2px; }
+@keyframes alarm-pulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-alarm) 20%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .alarm-pill, .alarm-pill:hover:not(:disabled) { animation: none; } }
+
+@media (max-width: 640px) {
+  .topbar-chip { padding: 0 var(--space-3); font-size: var(--font-size-sm); }
+  .app-topbar-alerts, .topbar-alerts { display: contents; }
+  .chip-long { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .chip-short { display: inline; }
+  .topbar-alerts > .error-banner { top: 56px; left: var(--space-2); }
+  .topbar-panel, .app-topbar-actions .topbar-panel { position: fixed; top: auto; left: var(--space-2); right: var(--space-2); width: auto; max-height: calc(100dvh - 200px - env(safe-area-inset-bottom)); }
+}

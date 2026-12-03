@@ -1,0 +1,22 @@
+/* E-Mails (UstaMail.tsx, docs/USTA_MAIL.md): Eingang as a list of mails with Usta's summary, Entwürfe as draft cards
+   (MailDraftCard, agent.css), Gesendet as the send log table. */
+.usta-mail { display: grid; gap: var(--space-4); }
+.usta-mail-compose { display: flex; align-items: flex-end; gap: var(--space-2); margin-bottom: var(--space-3); }
+.usta-mail-instruction { display: grid; flex: 1 1 auto; gap: 2px; font: var(--t-caption) var(--font-sans); color: var(--color-text-muted); }
+.usta-mail-instruction textarea { width: 100%; padding: 6px var(--space-2); border: 1px solid var(--color-line-strong); border-radius: var(--radius-sm); background: var(--color-panel); color: var(--color-text); font: var(--t-body) var(--font-sans); resize: vertical; }
+.usta-mail-silent { display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--space-2); color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); }
+.usta-mail-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.usta-mail-item { display: grid; gap: 4px; padding: var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-panel); }
+.usta-mail-item.is-done { border-style: dashed; }
+.usta-mail-item.is-done .usta-mail-subject, .usta-mail-item.is-done .usta-mail-summary { color: var(--color-text-muted); }
+.usta-mail-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.usta-mail-item-head b { min-width: 0; overflow-wrap: anywhere; font-weight: var(--font-weight-semibold); }
+.usta-mail-item-head small { margin-left: auto; color: var(--color-text-muted); }
+.usta-mail-subject { font-weight: var(--font-weight-medium); overflow-wrap: anywhere; }
+.usta-mail-summary { display: flex; gap: 6px; margin: 0; color: var(--color-text); }
+.usta-mail-summary .icon { flex: none; margin-top: 3px; color: var(--color-accent-text); }
+.usta-mail-note { margin: 0; color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.usta-mail-error { margin: 0; color: var(--color-status-cancelled); font: var(--t-caption) var(--font-sans); }
+.usta-mail-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-1); }
+.usta-mail-item .mail-card-body { margin: var(--space-1) 0; }
+.usta-mail-drafts { display: grid; gap: var(--space-3); max-width: 720px; }

@@ -1,0 +1,32 @@
+/* Platform console (PlatformConsole.tsx): the second-factor gate and the two read-only pages. */
+.platform-page { display: grid; gap: var(--space-4); align-content: start; }
+.platform-page > * { margin-top: 0; }
+.platform-gate { max-width: 560px; }
+.platform-gate-body { display: grid; gap: var(--space-4); padding: 0 var(--space-5) var(--space-5); }
+.platform-gate-start { display: grid; gap: var(--space-3); justify-items: start; }
+.platform-gate-start p { margin: 0; color: var(--color-text-muted); }
+.platform-steps { display: grid; gap: var(--space-1); margin: 0; padding-left: var(--space-5); }
+.platform-enrol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.platform-qr { width: 176px; height: 176px; padding: var(--space-2); background: var(--color-code-plate); border: 1px solid var(--color-line); border-radius: var(--radius-sm); }
+.platform-secret { padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); font-variant-numeric: tabular-nums; letter-spacing: var(--tr-ui); overflow-wrap: anywhere; user-select: all; }
+.platform-code { display: grid; gap: var(--space-3); justify-items: start; max-width: 320px; }
+.platform-code .field { justify-self: stretch; margin: 0; }
+.platform-code input { letter-spacing: var(--tr-ui); font-variant-numeric: tabular-nums; }
+.platform-signals { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.platform-theme { white-space: nowrap; }
+.platform-theme + .btn { margin-left: 8px; }
+/* Betrieb anlegen (ship B): the form in the side sheet and the result notice. */
+.platform-form { display: grid; gap: var(--space-4); }
+.platform-form .field { margin: 0; }
+.platform-form-note { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.platform-logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.platform-logo-name { color: var(--color-text-muted); overflow-wrap: anywhere; }
+.platform-created { display: grid; gap: var(--space-2); justify-items: start; }
+.platform-error { color: var(--color-danger); }
+/* Was fehlt (ship D): the readiness checklist of one business in the side sheet. */
+.platform-readiness { display: grid; gap: var(--space-4); }
+.platform-readiness-info { margin: 0; padding-top: var(--space-3); border-top: 1px solid var(--color-line-subtle); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+/* Usta-Testküche: candidates from operation (scrubbed text, wrapped, never wider than the panel). */
+.usta-candidate .panel-head { flex-wrap: wrap; gap: var(--space-2); }
+.usta-candidate-text { margin: 0; max-height: 240px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: var(--font-size-sm); }
+.usta-candidate-history { margin: 0 0 8px; padding: 0; list-style: none; display: grid; gap: var(--space-1); font-size: var(--font-size-sm); overflow-wrap: anywhere; }

@@ -1,0 +1,14 @@
+{
+  "name": "@koefteman/orders",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./vat": "./src/vat.ts",
+    "./options": "./src/options.ts",
+    "./food": "./src/food.ts",
+    "./menus": "./src/menus.ts",
+    "./receipt": "./src/receipt.ts",
+    "./coming-soon": "./src/coming-soon.ts"
+  }
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="de">
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Bestellen</title>
+    <!-- The design this host showed last time (src/shopBrand.ts, docs/SHOP_DESIGN.md), set before the first paint. -->
+    <script>try{var t=localStorage.getItem('koefteman.shopTheme');if(t==='papier'||t==='mint')document.documentElement.dataset.shopTheme=t}catch(e){}</script>
+    <!-- The shop's start data (src/storefront.ts, docs/SHOP_LADEZEIT.md), asked for while the app's code still loads; on the
+         start page the pictures of the first screen are preloaded as soon as it is in, the very first one ahead of the rest. The app reads window.__storefront. -->
+    <script>(function(){try{var s='%VITE_TENANT_SLUG%';s=s.charAt(0)==='%'?'':s.trim();var home=location.pathname==='/'&&!/[?&]account=1(&|$)/.test(location.search);
+      window.__storefront=fetch('/api/storefront'+(s?'?slug='+encodeURIComponent(s):'')).then(function(r){if(!r.ok)return null;var age=r.headers.get('x-storefront-age');return r.json().then(function(d){
+        if(home&&d&&d.preload&&d.preload.forEach)d.preload.forEach(function(p,i){if(!p||typeof p.href!=='string')return;var l=document.createElement('link');l.rel='preload';l.as='image';l.href=p.href;if(p.srcset){l.setAttribute('imagesrcset',p.srcset);l.setAttribute('imagesizes',p.sizes||'')}if(typeof p.media==='string')l.media=p.media;if(i===0||p.lead===true)l.setAttribute('fetchpriority','high');document.head.appendChild(l)});
+        return {data:d,age:age}})}).catch(function(){return null})}catch(e){}})();</script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" /><link rel="manifest" href="/manifest.webmanifest" />
+  </head>
+  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

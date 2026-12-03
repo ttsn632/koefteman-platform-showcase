@@ -1,0 +1,251 @@
+/* The agent (UX v2): panel (ui/AgentPanel.tsx), messages and approval card (ui/AgentMessages.tsx), table suggestions
+   (ui/AgentSuggestions.tsx), the change history (ui/Timeline.tsx) and the inline hints. Glass as in v2: the column is
+   the light glass next to the page, floating panel, phone sheet, composer and phone bar the strong glass. */
+
+/* Shell: the panel as a third column from 1200 px on, laid over the page below, the bar on phones. */
+.app-shell.agent-layout-column { grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--agent-width); }
+.app-shell.sidebar-rail.agent-layout-column { grid-template-columns: var(--rail-width) minmax(0, 1fr) var(--agent-width); }
+.agent-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; outline: none; color: var(--color-text); }
+.agent-panel-column { grid-column: 3; grid-row: 1; width: var(--agent-width); border-left: 1px solid var(--glass-line); background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); animation: agent-in-right var(--d-3) var(--ease-out); }
+.agent-panel-floating, .agent-panel-sheet { position: fixed; z-index: var(--z-sheet); background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--shadow-dialog), inset 0 0 0 1px var(--glass-line); }
+.agent-panel-floating { inset: 0 0 0 auto; width: min(var(--agent-width), 100%); animation: agent-in-right var(--d-3) var(--ease-out); }
+.agent-panel-sheet { inset: var(--space-10) 0 0 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; animation: agent-in-up var(--d-3) var(--ease-out); }
+.agent-scrim { position: fixed; inset: 0; z-index: calc(var(--z-sheet) - 1); background: color-mix(in srgb, var(--color-overlay) 50%, transparent); }
+@keyframes agent-in-right { from { transform: translateX(100%); } }
+@keyframes agent-in-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .agent-panel { animation: none; } }
+
+/* Head, tabs */
+.agent-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--topbar-height); padding: 0 var(--space-2) 0 14px; border-bottom: 1px solid var(--glass-line); background-image: var(--glow); background-repeat: no-repeat; background-size: 200% 300%; }
+.agent-head-who { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.agent-head-who b { display: block; font-weight: var(--font-weight-semibold); }
+.agent-status { display: flex; align-items: center; gap: var(--space-1); color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.agent-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-text-muted); }
+.agent-dot-live { background: var(--color-ok); }
+.agent-head-actions { display: flex; gap: 2px; }
+.icon-btn-sm { width: var(--control-height-sm); height: var(--control-height-sm); }
+.icon-btn[aria-pressed='true'] { color: var(--color-accent-text); }
+.agent-tabs { flex: none; gap: var(--space-4); margin: 0; padding: 0 14px; border-bottom-color: var(--glass-line); }
+.agent-tabs .tab { min-height: 36px; }
+.agent-tabs .tab-count { display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--color-line-strong); font: var(--font-weight-semibold) var(--t-micro) var(--font-sans); letter-spacing: 0; }
+.agent-body > .empty-state { margin-top: var(--space-2); }
+
+/* Body: chat, approvals, history */
+.agent-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; display: grid; align-content: start; gap: 14px; padding: var(--space-4) 14px; scrollbar-width: thin; }
+.agent-empty { display: flex; align-items: flex-start; gap: 10px; color: var(--color-text-muted); font: var(--t-body) var(--font-sans); letter-spacing: var(--tr-body); }
+.agent-empty .agent-av { margin-top: 2px; }
+.agent-note, .timeline-note { margin: 0; color: var(--color-text-muted); font: var(--t-body) var(--font-sans); letter-spacing: var(--tr-body); }
+.agent-stack { display: grid; gap: var(--space-3); }
+.agent-av { display: inline-grid; place-items: center; flex: none; border-radius: var(--radius-sm); background: var(--color-accent-soft); color: var(--color-accent-text); }
+.agent-av-sm { width: 20px; height: 20px; }
+.agent-av-md { width: 24px; height: 24px; }
+.agent-grow { flex: 1 1 auto; min-width: 0; }
+
+/* Messages */
+.agent-msg { display: flex; gap: 10px; min-width: 0; }
+.agent-msg-user { justify-content: flex-end; }
+.agent-bubble { max-width: 85%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg) var(--radius-lg) var(--radius-xs) var(--radius-lg); background: var(--color-accent-soft); font: var(--t-body) var(--font-sans); letter-spacing: var(--tr-body); overflow-wrap: anywhere; }
+.agent-msg-agent .agent-av { margin-top: 2px; }
+.agent-msg-body { flex: 1 1 auto; min-width: 0; }
+.agent-text { font: var(--t-body) var(--font-sans); letter-spacing: var(--tr-body); overflow-wrap: anywhere; white-space: pre-line; }
+.agent-text b { font-weight: var(--font-weight-semibold); }
+.agent-cite { display: inline-grid; place-items: center; min-width: 16px; height: 16px; margin: 0 1px; padding: 0 4px; border-radius: var(--radius-xs); background: var(--color-accent-soft); color: var(--color-accent-text); font: var(--font-weight-semibold) var(--t-micro) var(--font-sans); letter-spacing: 0; vertical-align: 2px; }
+.agent-sources { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.agent-source { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 24px; padding: 0 var(--space-2); border: 1px solid var(--color-line); border-radius: var(--radius-pill); background: var(--color-panel); color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.agent-source sup { color: var(--color-accent-text); font-weight: var(--font-weight-semibold); }
+.agent-replies { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-2); }
+.agent-msg-actions { display: flex; margin: 2px 0 0 -6px; opacity: 0; transition: opacity var(--d-1); }
+.agent-msg-agent:hover .agent-msg-actions, .agent-msg-agent:focus-within .agent-msg-actions { opacity: 1; }
+@media (hover: none) { .agent-msg-actions { opacity: 1; } }
+.agent-msg-tool { align-items: center; gap: 6px; padding-left: 30px; color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.agent-msg-tool .icon { color: var(--color-ok); }
+.agent-sugg-card { display: flex; flex: 1 1 auto; align-items: center; gap: 10px; min-width: 0; margin-left: 30px; padding: 10px 10px 10px var(--space-3); border: 1px solid color-mix(in srgb, var(--color-accent) 30%, var(--color-line)); border-radius: var(--radius-md); background: color-mix(in srgb, var(--color-accent-soft) 60%, var(--color-panel)); }
+.agent-sugg-card > .icon { color: var(--color-accent-text); }
+.agent-sugg-card b { display: block; font-weight: var(--font-weight-semibold); }
+.agent-sugg-card small { color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.agent-msg-card .approval { flex: 1 1 auto; width: auto; min-width: 0; margin-left: 30px; }
+
+/* Approval card ("Freigabe nötig") */
+.approval { width: 100%; border: 1px solid var(--color-line-strong); border-radius: var(--radius-md); background: var(--color-panel); overflow: hidden; }
+.approval-head { display: flex; align-items: center; gap: var(--space-2); padding: 10px var(--space-3); border-bottom: 1px solid var(--color-line); background: color-mix(in srgb, var(--color-accent-soft) 35%, var(--color-panel)); }
+.approval-head > .icon { color: var(--color-accent-text); }
+.approval-head b { font-weight: var(--font-weight-semibold); }
+.approval-risk { margin-left: auto; }
+.approval-muted { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-muted); }
+.approval-action { padding: 10px var(--space-3) var(--space-1); }
+.approval-action small { display: block; color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.approval-title { margin: 2px 0; font: var(--font-weight-semibold) var(--t-section) var(--font-sans); letter-spacing: var(--tr-section); }
+.approval-diff { width: calc(100% - var(--space-6)); margin: var(--space-2) var(--space-3); border-collapse: collapse; font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.approval-diff th { padding: 0 var(--space-2) var(--space-1) 0; color: var(--color-text-muted); font-weight: var(--font-weight-medium); text-align: left; }
+.approval-diff td { padding: 5px var(--space-2) 5px 0; border-top: 1px solid var(--color-line-subtle); vertical-align: top; }
+.approval-before, .sug-old { color: var(--color-text-muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-text-muted) 60%, transparent); }
+.approval-after, .sug-new { color: var(--color-accent-text); font-weight: var(--font-weight-semibold); }
+.approval-why { display: flex; gap: 6px; margin: 0 var(--space-3) var(--space-2); color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.approval-why .icon { margin-top: 1px; }
+.approval-buttons { display: flex; gap: 6px; padding: 10px var(--space-3); border-top: 1px solid var(--color-line); }
+.approval-buttons .approval-approve { flex: 1 1 auto; }
+.approval-done { border-color: var(--color-ok-line); }
+.approval-done .approval-head { border-bottom: 0; background: var(--color-ok-bg); }
+.approval-done .approval-head > .icon, .approval-done .approval-head b { color: var(--color-ok); }
+/* Usta in Angebote, Treueprogramm, Liefergebiet: a decided card keeps its title on one line, the details line gets the ellipsis. */
+.change-card.approval-done .approval-head b { flex-shrink: 0; max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.approval-rejected { border-color: var(--color-line); }
+.approval-rejected .approval-head { background: var(--color-panel); }
+.time-card.approval-done .approval-head b, .alarm-card.approval-done .approval-head b { flex-shrink: 0; } /* the title stays whole, the details line gets the ellipsis */
+.approval-rejected .approval-head > .icon, .approval-rejected .approval-head b { color: var(--color-text-muted); }
+.approval-meta { padding: 6px var(--space-3) 10px; color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.approval-meta .text-link { color: var(--color-accent-text); text-decoration: none; }
+/* A new order in Usta's chat (AgentMessages.tsx OrderCardView): the approval card's frame with items, Annehmen and Öffnen. */
+.order-card-items { margin: var(--space-1) var(--space-3) var(--space-2); padding: 0; list-style: none; font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.order-card-items li { padding: 3px 0; border-top: 1px solid var(--color-line-subtle); }
+.order-card-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+/* A receipt attached in Usta's chat (AgentMessages.tsx ReceiptCardView): what was read, Bestätigen / Korrigieren / In Belege. */
+.receipt-rows td:first-child { width: 38%; color: var(--color-text-muted); }
+.receipt-value { font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.receipt-empty { text-decoration: none; }
+.receipt-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-2); padding: var(--space-1) var(--space-3) var(--space-2); }
+.receipt-field { display: grid; gap: 2px; min-width: 0; font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); color: var(--color-text-muted); }
+.receipt-field input, .receipt-field select, .receipt-field textarea { min-width: 0; min-height: 36px; padding: 4px var(--space-2); border: 1px solid var(--color-line-strong); border-radius: var(--radius-sm);
+  background: var(--color-panel); color: var(--color-text); font: var(--t-body) var(--font-sans); }
+/* Usta in Arbeitszeiten and HACCP: a reason or a corrective action takes the whole row. */
+.receipt-field-wide { grid-column: 1 / -1; }
+.receipt-field textarea { resize: vertical; min-height: 56px; }
+.receipt-duplicate { align-items: flex-start; color: var(--color-warn); cursor: pointer; }
+.receipt-duplicate input { margin-top: 2px; }
+.receipt-error { color: var(--color-danger); }
+.receipt-card .approval-buttons { flex-wrap: wrap; }
+/* A letter in Usta's chat (LetterCardView): Usta's briefing, the reply by post. */
+.letter-brief, .letter-reply { margin: 0 var(--space-3) var(--space-2); padding: 0 var(--space-2); border-left: 2px solid var(--color-line-strong);
+  font: var(--t-body) var(--font-sans); }
+.letter-brief b, .letter-reply b { display: block; font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); color: var(--color-text-muted); }
+.letter-brief p, .letter-reply p { margin: 2px 0 var(--space-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.letter-brief p:last-child, .letter-reply p:last-child { margin-bottom: 0; }
+.letter-reply { max-height: 260px; overflow: auto; }
+/* A change of the opening hours Usta drafted (HoursCardView): rows "Vorher → Nachher". */
+.hours-card .approval-buttons { flex-wrap: wrap; }
+.hours-card .approval-diff td:first-child { white-space: nowrap; }
+
+/* A mail draft of Usta (MailDraftCard.tsx, docs/USTA_MAIL.md): the approval card's frame with sender, recipients, the
+   sent-log copy, subject, text and attachments; in the chat and on the page E-Mails. */
+.mail-card-head { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px var(--space-2); margin: 0; padding: 10px var(--space-3) var(--space-1); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.mail-card-head dt { color: var(--color-text-muted); }
+.mail-card-head dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.mail-card-body { margin: var(--space-1) var(--space-3) var(--space-2); padding: var(--space-2); max-height: 280px; overflow: auto; border: 1px solid var(--color-line-subtle); border-radius: var(--radius-sm); background: var(--color-panel); white-space: pre-wrap; overflow-wrap: anywhere; font: var(--t-body) var(--font-sans); }
+.mail-card-attachments, .mail-card-files ul { margin: 0 var(--space-3) var(--space-2); padding: 0; list-style: none; font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.mail-card-attachments li, .mail-card-files li { display: flex; align-items: center; gap: 6px; padding: 3px 0; }
+.mail-card-attachments small { margin-left: auto; color: var(--color-text-muted); }
+.mail-card-form { display: grid; gap: var(--space-2); padding: 10px var(--space-3); }
+.mail-card-form label { display: grid; gap: 2px; font: var(--t-caption) var(--font-sans); color: var(--color-text-muted); }
+.mail-card-form input, .mail-card-form textarea, .mail-card-files select { width: 100%; padding: 6px var(--space-2); border: 1px solid var(--color-line-strong); border-radius: var(--radius-sm); background: var(--color-panel); color: var(--color-text); font: var(--t-body) var(--font-sans); }
+.mail-card-form textarea { resize: vertical; }
+.mail-card-files { display: grid; gap: 4px; font: var(--t-caption) var(--font-sans); color: var(--color-text-muted); }
+.mail-card-files ul { margin: 0; }
+.mail-card-files li span { flex: 1 1 auto; color: var(--color-text); }
+
+/* Foot: context, prompt chips, composer, rule line */
+.agent-foot { flex: none; padding: var(--space-2) var(--space-3) var(--space-3); border-top: 1px solid var(--glass-line); }
+.agent-panel-sheet .agent-foot { padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); }
+.agent-ctx-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: var(--space-2); scrollbar-width: none; }
+.agent-ctx, .agent-prompt { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-pill); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); white-space: nowrap; }
+.agent-ctx, .agent-ctx:hover:not(:disabled) { border: 1px solid transparent; background: var(--color-accent-soft); color: var(--color-accent-text); font-weight: var(--font-weight-medium); }
+.agent-ctx-off, .agent-ctx-off:hover:not(:disabled) { border-color: var(--color-line); background: transparent; color: var(--color-text-muted); text-decoration: line-through; }
+.agent-prompt { border: 1px solid var(--color-line); background: var(--color-panel); color: var(--color-text-muted); }
+.agent-prompt:hover:not(:disabled) { border-color: var(--color-line-strong); background: var(--color-panel); color: var(--color-text); }
+.agent-composer { display: grid; gap: var(--space-1); padding: var(--space-2); border: 1px solid var(--color-line-strong); border-radius: var(--radius-lg); background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); transition: border-color var(--d-1), box-shadow var(--d-1); }
+.agent-composer:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 16%, transparent); }
+.agent-composer textarea { min-height: 40px; max-height: 120px; margin: 0; padding: 2px var(--space-1); border: 0; border-radius: 0; resize: none; background: transparent; box-shadow: none; font: var(--t-body) var(--font-sans); letter-spacing: var(--tr-body); }
+.agent-composer textarea:disabled { background: transparent; cursor: not-allowed; }
+.agent-composer-bar { display: flex; align-items: center; justify-content: space-between; }
+.agent-composer-tools { display: flex; gap: 2px; }
+.agent-send { width: var(--control-height-sm); padding: 0; }
+.agent-legal { margin: 6px 0 0; color: var(--color-text-muted); font: var(--t-micro) var(--font-sans); letter-spacing: var(--tr-micro); text-align: center; }
+
+/* Phone: the agent bar at the bottom of a page; the page keeps room for it. */
+.agent-bar { position: fixed; inset: auto 0 0 0; z-index: var(--z-sticky); padding: var(--space-2) var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom)); pointer-events: none; }
+.agent-bar button { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 44px; padding: 0 6px 0 14px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--shadow-pop); color: var(--color-text-muted); font-weight: var(--font-weight-regular); text-align: left; cursor: text; pointer-events: auto; }
+.agent-bar button:hover:not(:disabled) { background: var(--glass-strong); color: var(--color-text); }
+.agent-bar button > .icon { color: var(--color-accent-text); }
+.agent-bar-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-bar-send { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); }
+@media (max-width: 640px) { .app-shell.agent-layout-bar .app-main { padding-bottom: calc(var(--space-8) + 64px); } }
+
+/* Inline hints of the agent in a page (order detail, Belege) */
+.agent-inline { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) 10px; border-radius: var(--radius-md); background: var(--color-accent-soft); color: var(--color-text); }
+.agent-inline > .icon { flex: none; color: var(--color-accent-text); }
+.agent-inline b { color: var(--color-accent-text); font-weight: var(--font-weight-semibold); }
+
+/* Table suggestions (Sortiment) */
+.sug-bar { display: flex; align-items: center; gap: 10px; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-line); background: color-mix(in srgb, var(--color-accent-soft) 70%, var(--color-panel)); color: var(--color-text); }
+.sug-bar > .icon { flex: none; color: var(--color-accent-text); }
+.sug-bar b { font-weight: var(--font-weight-semibold); }
+.sug-bar-reason { color: var(--color-text-muted); }
+tr.sug { background: color-mix(in srgb, var(--color-accent-soft) 55%, var(--color-panel)); }
+tr.sug:hover { background: color-mix(in srgb, var(--color-accent-soft) 80%, var(--color-panel)); }
+tr.sug > td:first-child { box-shadow: inset 2px 0 0 var(--color-accent); }
+.sug-change { white-space: nowrap; }
+.sug-why { display: inline-flex; align-items: center; gap: 4px; color: var(--color-accent-text); }
+.sug-acts { display: flex; justify-content: flex-end; gap: var(--space-1); }
+.sug-acts button { display: inline-grid; place-items: center; width: 28px; min-height: 28px; height: 28px; padding: 0; border: 1px solid var(--color-line); border-radius: var(--radius-sm); }
+.sug-yes { background: var(--color-ok-bg); border-color: var(--color-ok-line); color: var(--color-ok); }
+.sug-acts .sug-yes:hover:not(:disabled) { background: var(--color-ok); color: var(--color-on-primary); }
+.sug-no { background: var(--color-panel); color: var(--color-text-muted); }
+.sug-acts .sug-no:hover:not(:disabled) { background: var(--color-panel); border-color: var(--color-danger-line); color: var(--color-danger); }
+@media (max-width: 640px) { .tbl-stack tr.sug { box-shadow: inset 2px 0 0 var(--color-accent); } .tbl-stack tr.sug > td:first-child { box-shadow: none; } }
+@media (max-width: 640px) { .sug-bar { flex-wrap: wrap; } .sug-bar .agent-grow { flex: 1 1 calc(100% - 32px); } .sug-bar .btn { flex: 1 1 auto; } }
+
+/* Change history "Mensch oder Agent" */
+.timeline { position: relative; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.timeline-item { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.timeline-item::before { content: ''; position: absolute; left: 11.5px; top: 26px; bottom: -14px; width: 1px; background: var(--color-line); }
+.timeline-item:last-child::before { display: none; }
+.timeline-item > .agent-av, .timeline-item > .avatar { justify-self: center; margin-top: 1px; }
+.avatar-sm { width: 20px; height: 20px; }
+.timeline-what { min-width: 0; overflow-wrap: anywhere; }
+.timeline-what b { font-weight: var(--font-weight-medium); }
+.timeline-diff { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: var(--space-1); }
+.timeline-by { margin-top: 2px; color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.timeline time { color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Übersicht: "Agent-Briefing" */
+.agent-briefing { background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent-soft) 70%, var(--color-panel)), var(--color-panel) 65%); }
+.agent-briefing .panel-title { display: flex; align-items: center; gap: var(--space-2); }
+.agent-briefing .panel-title .icon { color: var(--color-accent-text); }
+.agent-briefing p { margin: 0 0 var(--space-3); color: var(--color-text-muted); }
+/* The draft of a menu in Usta's chat (AgentMessages.tsx DraftView): sections per category, rows with "Allergene offen",
+   the 7 % / 19 % choice where the VAT is open, the outcome once decided. */
+.agent-msg-card .draft { flex: 1 1 auto; width: auto; min-width: 0; margin-left: 30px; }
+.draft-questions { margin: 0; padding: var(--space-2) var(--space-3); list-style: none; border-bottom: 1px solid var(--color-line); background: var(--color-warn-bg); color: var(--color-warn); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.draft-questions li { display: flex; gap: 6px; padding: 2px 0; }
+.draft-questions .icon { flex: none; margin-top: 1px; }
+.draft-sec { border-bottom: 1px solid var(--color-line); }
+.draft-sec-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: color-mix(in srgb, var(--color-accent-soft) 20%, var(--color-panel)); }
+.draft-sec-head b { display: block; font-weight: var(--font-weight-semibold); }
+.draft-sec-head small, .draft-row small { display: block; color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.draft-rows { margin: 0; padding: 0; list-style: none; }
+.draft-row { display: flex; align-items: flex-start; gap: var(--space-2); padding: 6px var(--space-3); border-top: 1px solid var(--color-line-subtle); }
+.draft-row-main { flex: 1 1 auto; min-width: 0; }
+.draft-row-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-weight: var(--font-weight-medium); overflow-wrap: anywhere; }
+.draft-row .draft-note { font-style: italic; overflow-wrap: anywhere; }
+.draft-row .draft-calc { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.draft-open .draft-row-title { color: var(--color-text-muted); }
+.draft-row-acts { display: flex; flex: none; align-items: center; gap: 4px; }
+.draft-tax { display: inline-flex; gap: 4px; margin-top: 4px; }
+.draft-tax-btn { min-width: 44px; padding: 2px var(--space-2); border: 1px solid var(--color-line-strong); border-radius: var(--radius-sm); background: var(--color-panel); color: var(--color-text); font: var(--t-caption) var(--font-sans); cursor: pointer; }
+.draft-tax-btn[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent-soft); color: var(--color-accent-text); font-weight: var(--font-weight-semibold); }
+.draft-tax-btn:disabled { cursor: default; opacity: .6; }
+/* The choice on the card of a category to delete: what happens to its products. */
+.approval-choice { display: flex; flex-direction: column; gap: 4px; margin-top: var(--space-2); font: var(--t-caption) var(--font-sans); color: var(--color-text); }
+.approval-choice select { max-width: 100%; padding: 4px var(--space-2); border: 1px solid var(--color-line-strong); border-radius: var(--radius-sm); background: var(--color-panel); color: var(--color-text); font: var(--t-caption) var(--font-sans); }
+.draft-approved .draft-row-title, .draft-rejected .draft-row-title { color: var(--color-text-muted); }
+.draft-row .draft-outcome { display: flex; align-items: center; gap: 4px; }
+.draft-approved .draft-outcome { color: var(--color-ok); }
+
+/* Geführter Ablauf (GuideCardView): the steps of a critical thing the person does themself, each ticked off by them. */
+.guide-steps { margin: 0; padding: 0 var(--space-3) var(--space-2) calc(var(--space-3) + 14px); }
+.guide-step { padding: 6px 0; border-top: 1px solid var(--color-line-subtle); }
+.guide-step:first-child { border-top: 0; }
+.guide-step-head { display: flex; align-items: center; gap: 6px; font-weight: var(--font-weight-medium); overflow-wrap: anywhere; cursor: pointer; }
+.guide-step small { display: block; color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); overflow-wrap: anywhere; }
+.guide-step-done .guide-step-head b { color: var(--color-text-muted); text-decoration: line-through; }
+.guide-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--space-2); margin-top: 4px; }
+.approval-blocked { color: var(--color-text); }

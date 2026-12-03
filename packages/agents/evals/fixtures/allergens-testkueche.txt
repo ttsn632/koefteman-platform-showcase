@@ -1,0 +1,7 @@
+Allergenliste (Testdaten)
+Hähnchen-Bowl: A, G + Soße nach Wahl
+Tofu-Bowl: F, K + Soße nach Wahl
+Chicken-Wrap: A, C, J
+Tomatensuppe: I
+Chilisoße: J (L, je nach Lieferung)
+Eistee: keine

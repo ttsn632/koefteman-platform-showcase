@@ -1,0 +1,22 @@
+:root{--ink:#121212;--paper:#fbf1dc;--muted:#5e5b55;--line:#d8d6d0;color-scheme:light;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:16px;top:16px;padding:8px 12px;background:var(--ink);color:var(--paper)}
+.site-header{padding:20px 18px}
+.wordmark{display:inline-block}
+.site-logo{display:block;width:auto;height:30px;max-width:180px}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:24px 18px 64px}
+.eyebrow{margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:.11em}
+.hero h1{margin:0;font-size:clamp(48px,14vw,104px);font-weight:800;letter-spacing:-.035em;line-height:.92;overflow-wrap:anywhere}
+.lead{margin:28px 0 0;max-width:34em;font-size:18px}
+.contact{margin:40px 0 0;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:16px}
+.contact a{font-weight:800}
+.legal h1{margin:0 0 28px;font-size:clamp(36px,9vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.legal h2{margin:32px 0 8px;font-size:18px}
+.legal p,.legal li{font-size:16px}
+.legal address{font-style:normal}
+.site-footer{padding:20px 18px;border-top:1px solid var(--line);font-size:14px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}

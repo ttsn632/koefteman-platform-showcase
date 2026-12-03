@@ -1,0 +1,102 @@
+/* Element defaults and the shared classes older pages still use (.secondary, .ghost, .error-banner, .modal, …),
+   all on the tokens, so every page picks up the palette and type. New code uses the components. */
+* { box-sizing: border-box; }
+:root { font: var(--font-weight-regular) var(--t-ui) var(--font-sans); letter-spacing: var(--tr-ui); color: var(--color-text); background: var(--color-surface); -webkit-font-smoothing: antialiased; font-feature-settings: 'cv11', 'calt'; font-optical-sizing: auto; }
+html { -webkit-text-size-adjust: 100%; background: var(--color-surface); }
+body { margin: 0; min-width: 320px; background: var(--color-surface); color: var(--color-text); }
+button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--ring); }
+
+h1 { margin: var(--space-2) 0; font: var(--font-weight-semibold) var(--t-h1) var(--font-sans); letter-spacing: var(--tr-h1); }
+h2 { margin: 0 0 var(--space-2); font: var(--font-weight-semibold) var(--t-title) var(--font-sans); letter-spacing: var(--tr-title); }
+h3 { margin: var(--space-4) 0 var(--space-2); font: var(--font-weight-semibold) var(--t-section) var(--font-sans); letter-spacing: var(--tr-section); }
+p { color: var(--color-text-muted); }
+small { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+a { color: var(--color-accent-text); }
+code { padding: 1px 5px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-xs); background: transparent; font-size: 0.92em; }
+.eyebrow { font: var(--font-weight-medium) var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); color: var(--color-text-muted); }
+.muted { color: var(--color-text-muted); font-size: var(--font-size-md); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Buttons: a bare <button> is the primary action; the legacy modifiers map onto the Button variants. */
+button { cursor: pointer; touch-action: manipulation; min-height: var(--control-height); border: 1px solid transparent; border-radius: var(--radius-sm); padding: 0 var(--space-3); background: var(--color-primary); color: var(--color-on-primary); font-weight: var(--font-weight-medium); transition: background-color var(--d-1), border-color var(--d-1), color var(--d-1), box-shadow var(--d-1); }
+button:hover:not(:disabled) { background: var(--color-primary-hover); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+/* A bare <button> (no class) is a primary action: the v2 sheen and glow, the ring when focused. */
+button:not([class]) { border-radius: var(--radius-button); }
+button:not([class]):not(:disabled) { box-shadow: var(--shadow-primary); }
+button:not([class]):focus-visible { box-shadow: var(--ring); }
+.secondary, .secondary-action { background: var(--color-panel); color: var(--color-text); border-color: var(--color-line-strong); }
+.secondary:hover:not(:disabled), .secondary-action:hover:not(:disabled) { background: var(--color-hover); }
+.ghost { background: transparent; color: var(--color-text-muted); border-color: transparent; }
+.ghost:hover:not(:disabled) { background: var(--color-hover); color: var(--color-text); }
+.danger-secondary { background: var(--color-panel); color: var(--color-danger); border-color: var(--color-danger-line); }
+.danger-secondary:hover:not(:disabled) { background: var(--color-danger-bg); }
+.text-link { min-height: 0; padding: 0; background: transparent; color: var(--color-text-muted); font-weight: var(--font-weight-medium); text-decoration: underline; text-underline-offset: 3px; }
+.text-link:hover:not(:disabled) { background: transparent; color: var(--color-text); }
+
+/* Form controls: the edge has 3:1 contrast (--color-control-line), focus is the accent edge with a halo. */
+label { display: block; font-size: var(--font-size-md); font-weight: var(--font-weight-medium); color: var(--color-text); }
+input, select, textarea { width: 100%; min-height: var(--control-height); border: 1px solid var(--color-control-line); border-radius: var(--radius-sm); padding: var(--space-1) var(--space-3); margin-top: var(--space-2); outline: none; background: var(--color-panel); color: var(--color-text); font-size: var(--font-size-md); font-weight: var(--font-weight-regular); transition: border-color var(--d-1), box-shadow var(--d-1); }
+textarea { resize: vertical; padding-top: var(--space-2); padding-bottom: var(--space-2); }
+input::placeholder, textarea::placeholder { color: var(--color-text-muted); opacity: 0.75; }
+input:hover:not(:disabled), select:hover:not(:disabled), textarea:hover:not(:disabled) { border-color: var(--color-text-muted); }
+input:focus, select:focus, textarea:focus { border-color: var(--color-accent); box-shadow: var(--focus-ring); }
+input:disabled, select:disabled, textarea:disabled { background: var(--color-panel-muted); color: var(--color-text-muted); }
+input[type='range'] { accent-color: var(--color-primary); }
+input[type='checkbox'], input[type='radio'] { width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; accent-color: var(--color-primary); flex: none; }
+/* Sliders (crop zoom) in the brand colour instead of the browser blue. */
+input[type='range'] { accent-color: var(--color-primary); }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.span-2 { grid-column: 1 / -1; }
+.form-section { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-line); }
+.form-section > strong { display: block; margin-bottom: var(--space-3); font-weight: var(--font-weight-semibold); }
+.form-section-description { margin: calc(-1 * var(--space-2)) 0 var(--space-3); color: var(--color-text-muted); font-size: var(--font-size-md); }
+.check, .checkbox-label { display: flex; align-items: center; gap: var(--space-2); font-weight: var(--font-weight-medium); min-height: var(--control-height); font-size: var(--font-size-md); }
+.check input, .checkbox-label input { margin: 0; }
+strong, b { font-weight: var(--font-weight-semibold); }
+
+/* Page structure shared by the views */
+main > header, .page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-5); }
+main > header h1, .page-head h1 { margin-top: var(--space-1); font: var(--font-weight-page) var(--t-page) var(--font-display); letter-spacing: var(--tr-page); }
+.page-head p { margin: var(--space-1) 0 0; max-width: 720px; }
+.head-actions { display: flex; gap: var(--space-2); flex-shrink: 0; }
+.head-actions button { width: auto; }
+.user { color: var(--color-text-muted); font-size: var(--font-size-md); overflow-wrap: anywhere; }
+
+/* Legacy messages and empty boxes, same look as Notice and EmptyState */
+.error-banner { margin-top: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-danger-bg); border: 1px solid var(--color-danger-line); color: var(--color-danger); font-size: var(--font-size-md); }
+.empty, .catalog-empty { margin-top: var(--space-4); padding: var(--space-10) var(--space-6); display: grid; place-content: center; text-align: center; gap: 6px; color: var(--color-text-muted); }
+.empty strong, .catalog-empty strong { color: var(--color-text); }
+.empty h2 { margin: 0; }
+
+/* Sign-in, invitation and recovery pages: the white surface with the faint brand aura */
+.shell { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: var(--space-6); background-color: var(--color-surface); background-image: var(--aura); background-repeat: no-repeat; }
+.card { width: min(440px, 100%); background: var(--color-panel); border: 1px solid var(--color-line); border-radius: var(--radius-md); padding: var(--space-10) var(--space-8); }
+.card h1 { font: var(--font-weight-page) var(--t-display) var(--font-display); letter-spacing: var(--tr-display); }
+.auth-card label { margin: var(--space-6) 0 var(--space-2); }
+.auth-card button { width: 100%; min-height: var(--control-height-lg); margin-top: var(--space-3); }
+.auth-card small { display: block; margin-top: var(--space-3); }
+.auth-card .text-link { width: auto; min-height: 0; margin: var(--space-2) 0 0; }
+
+/* Legacy modal (product and option editors), in the glass of the floating layers like Sheet */
+.modal-backdrop { position: fixed; inset: 0; background: var(--color-overlay); display: grid; place-items: center; padding: var(--space-5); z-index: var(--z-sheet); }
+.modal { width: min(520px, 100%); max-height: 90dvh; overflow: auto; background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 0; border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-dialog), inset 0 0 0 1px var(--glass-line); }
+.modal.wide { width: min(760px, 100%); }
+.modal-head { display: flex; justify-content: space-between; gap: var(--space-4); align-items: flex-start; margin-bottom: var(--space-5); }
+.modal-head h2 { margin: var(--space-2) 0 0; }
+.close { width: var(--control-height); height: var(--control-height); padding: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-text-muted); font-size: var(--font-size-xl); }
+.close:hover:not(:disabled) { background: var(--color-hover); color: var(--color-text); }
+.modal-foot { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--glass-line); display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
+.modal-foot > div { display: flex; gap: var(--space-2); }
+
+@media (max-width: 640px) {
+  .page-head, main > header { flex-direction: column; }
+  .head-actions { width: 100%; }
+  .head-actions button { flex: 1; }
+  .form-grid { grid-template-columns: 1fr; }
+  .span-2 { grid-column: auto; }
+  .card { padding: var(--space-8) var(--space-5); }
+  .modal-backdrop { padding: 0; align-items: end; }
+  .modal, .modal.wide { width: 100%; max-height: 92dvh; border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: var(--space-5) var(--space-4); }
+}

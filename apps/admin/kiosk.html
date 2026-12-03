@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de" data-app="kiosk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- Installed as an app (Chrome: "Installieren") or started in Chrome kiosk mode: full screen, no browser bar. -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Kiosk" />
+    <title>Kiosk</title>
+    <link rel="manifest" href="/kiosk.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/kioskMain.tsx"></script>
+  </body>
+</html>

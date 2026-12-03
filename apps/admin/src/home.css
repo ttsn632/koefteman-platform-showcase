@@ -1,0 +1,83 @@
+/* The admin's start page "Übersicht" (Home.tsx), stage 1 of the redesign: white cards on fine lines over the off-white
+   page, the greeting in the serif with the soft gradient as its only colour, four key figures, the live orders beside
+   "Usta · braucht dich". Spacing on the 8 px grid (8, 16, 24, 32). */
+.home { display: grid; gap: var(--space-4); container-type: inline-size; }
+
+/* Greeting card: date, the serif greeting, the day in one line, the ways into the day. */
+.home-hero { position: relative; overflow: hidden; display: grid; justify-items: start; gap: var(--space-2); padding: var(--space-8); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background-color: var(--color-panel); background-image: var(--glow); background-repeat: no-repeat; }
+.home-date { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); font: var(--font-weight-semibold) var(--t-caption) var(--font-sans); letter-spacing: 0.02em; }
+.home-hero h1 { margin: 0; font: var(--font-weight-page) var(--t-hero) var(--font-display); letter-spacing: var(--tr-page); }
+.home-hero p { margin: 0; max-width: 60ch; color: var(--color-text-muted); font: var(--t-body) var(--font-sans); letter-spacing: var(--tr-body); }
+.home-hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* Key figures: four cards side by side, two by two on phones. */
+.home-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
+.home-kpi { display: grid; align-content: start; gap: var(--space-1); min-width: 0; padding: var(--space-4) var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-panel); }
+.home-kpi-label { color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); }
+.home-kpi-value { color: var(--color-text); font: var(--font-weight-semibold) var(--t-kpi) var(--font-sans); letter-spacing: var(--tr-kpi); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.home-kpi-hint { color: var(--color-text-muted); font: var(--font-weight-semibold) var(--t-caption) var(--font-sans); }
+.home-kpi-up .home-kpi-hint { color: var(--color-ok); }
+.home-kpi-down .home-kpi-hint, .home-kpi-danger .home-kpi-hint, .home-kpi-danger .home-kpi-value { color: var(--color-danger); }
+
+/* Cards: a head with the title on a hairline, content below. */
+.home-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.home-grid-lower { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.home-side { display: grid; gap: var(--space-4); min-width: 0; }
+.home-card { min-width: 0; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-panel); }
+.home-card-head { display: flex; align-items: center; gap: var(--space-3); min-height: 56px; padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--color-line); }
+.home-card-head h2 { margin: 0; font: var(--font-weight-semibold) var(--t-section) var(--font-sans); letter-spacing: var(--tr-section); }
+.home-card-more { margin-left: auto; }
+.home-card-body { padding: var(--space-4) var(--space-5); }
+.home-card .empty-state { margin-top: 0; }
+.home-sub { color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); }
+.home-card-head .home-sub { margin-left: auto; }
+.home-count { margin-left: auto; padding: 2px var(--space-2); border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-text); font: var(--font-weight-semibold) var(--t-caption) var(--font-sans); }
+.home-live { display: inline-flex; align-items: center; gap: 6px; color: var(--color-text-muted); font: var(--font-weight-semibold) var(--t-caption) var(--font-sans); }
+.home-live i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-ok) 18%, transparent); }
+
+/* Live orders */
+.home-table-wrap { overflow-x: auto; }
+.home-table { width: 100%; border-collapse: collapse; }
+.home-table th { padding: var(--space-2) var(--space-5); border-bottom: 1px solid var(--color-line); color: var(--color-text-muted); font: var(--font-weight-semibold) var(--t-caption) var(--font-sans); text-align: left; white-space: nowrap; }
+.home-table td { padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--color-line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.home-table tbody tr:last-child td { border-bottom: 0; }
+.home-table tbody tr:hover { background: var(--color-hover); }
+.home-table .home-num { text-align: right; }
+.home-order-link { min-height: 0; margin: 0; padding: 0; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--color-text); font-weight: var(--font-weight-semibold); text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: 3px; }
+.home-order-link:hover:not(:disabled) { background: transparent; color: var(--color-text); text-decoration-color: currentColor; }
+.home-late { color: var(--color-danger); font-weight: var(--font-weight-semibold); }
+
+/* Usta · braucht dich: one entry per thing, its icon tile, what it is and its one step (the black button). */
+.home-events { display: grid; margin: 0; padding: 0; list-style: none; }
+.home-event { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--color-line); }
+.home-event:last-child { border-bottom: 0; }
+.home-event-icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--color-accent-soft); color: var(--color-text); }
+.home-event-danger .home-event-icon { background: var(--color-danger-bg); color: var(--color-danger); }
+.home-event-new .home-event-icon { background: var(--color-alarm-soft); color: var(--color-status-new); }
+.home-event-warn .home-event-icon { background: var(--color-warn-bg); color: var(--color-warn); }
+.home-event-body { display: grid; justify-items: start; gap: 2px; min-width: 0; }
+.home-event-body strong { font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.home-event-body p { margin: 0 0 var(--space-2); color: var(--color-text-muted); font: var(--t-ui) var(--font-sans); overflow-wrap: anywhere; }
+.home-events-more { padding: var(--space-3) var(--space-5); color: var(--color-text-muted); }
+
+/* Ask Usta: a field-like button that opens Usta's panel. */
+.home-ask { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3); }
+.home-ask-field { display: flex; align-items: center; gap: var(--space-2); flex: 1 1 auto; min-width: 0; min-height: var(--control-height); margin: 0; padding: 0 var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text-muted); font-weight: var(--font-weight-regular); text-align: left; }
+.home-ask-field:hover:not(:disabled) { background: var(--color-surface); border-color: var(--color-line-strong); color: var(--color-text-muted); }
+.home-ask-field span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.home .board-tiles { border-top: 0; }
+
+/* Side by side only where the page itself is wide enough (Usta's panel open takes width from it). */
+@container (max-width: 879px) {
+  .home-grid, .home-grid-lower { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .home-hero { padding: var(--space-6) var(--space-5); }
+  .home-hero h1 { font: var(--font-weight-page) var(--t-page) var(--font-display); }
+  .home-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .home-kpi { padding: var(--space-3) var(--space-4); }
+  .home-card-head, .home-event, .home-events-more { padding-left: var(--space-4); padding-right: var(--space-4); }
+  .home-table th, .home-table td { padding-left: var(--space-3); padding-right: var(--space-3); }
+  .home-col-time, .home-table .home-sub { display: none; }
+}

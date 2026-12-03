@@ -1,0 +1,6 @@
+Neue Produkte (EK = Netto-Einkaufspreis)
+
+Produkt	Kategorie	EK
+Ofenfeta	Bowls	1,50
+Kürbis-Bowl	Bowls	2,00
+Minzlimonade	Getränke	0,60

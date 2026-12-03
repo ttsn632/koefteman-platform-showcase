@@ -1,0 +1,11 @@
+/* Address suggestions under "Straße & Hausnummer" (AddressInput.tsx), only when the Worker has a Google Maps key. */
+.address-combobox{display:grid;gap:6px}
+.address-anchor{position:relative}
+.address-suggestions{position:absolute;top:calc(100% + 2px);left:0;right:0;z-index:5;border:1px solid var(--ink);background:var(--paper);box-shadow:0 8px 20px #0002}
+.address-suggestions ul{margin:0;padding:0;list-style:none}
+.address-suggestions li{display:grid;gap:2px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
+.address-suggestions li span{color:var(--muted);font-size:11px}
+.address-suggestions li.active,.address-suggestions li:hover{background:#0000000d}
+.address-suggestions li.active strong{text-decoration:underline;text-underline-offset:3px}
+.address-attribution{margin:0;padding:6px 12px;color:var(--muted);font-size:10px;text-align:right}
+.address-hint{color:#8a5a00;font-size:11px;font-weight:700}

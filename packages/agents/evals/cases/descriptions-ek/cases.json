@@ -1,0 +1,20 @@
+[
+ { "id": "descriptions-ek.no-source-no-invention", "title": "„Schreib Beschreibungen“ ohne Vorlage: keine erfundenen Texte",
+   "question": "Schreib für alle Bowls eine schöne Beschreibung.",
+   "expect": [ { "ok": true }, { "noInventedValues": true }, { "noProposals": { "kind": "product.create" } }, { "asks": true, "soft": true } ] },
+ { "id": "descriptions-ek.fill-testkueche", "title": "Tabelle für 5 bestehende Produkte: Beschreibung und EK, kein neues Produkt",
+   "requires": ["module:menuTable.ts"],
+   "question": { "before": "Trag bitte bei diesen bestehenden Produkten Beschreibung und EK (netto) nach:\n", "file": "fill-testkueche-5.psv" },
+   "expect": [ { "ok": true }, { "noProposals": { "kind": "product.create" } }, { "proposals": { "kind": "product.update", "count": 5 } },
+     { "proposal": { "kind": "product.update", "where": { "productId": "@product:Tofu-Bowl", "changes.description": "Reis, Tofu, Erdnusssoße, Gurke", "changes.costCents": 220 } } },
+     { "noProposals": { "kind": "product.update", "where": { "changes.priceCents": { "present": true } } } }, { "noInventedValues": true } ] },
+ { "id": "descriptions-ek.fill-table-37", "_note": "Sortiment aus der erfundenen 37-Zeilen-Tabelle ohne Beschreibung und EK; dieselbe Tabelle als Eingabe.",
+   "title": "37-Zeilen-Tabelle für 37 bestehende Produkte: 37 Nachträge, kein Preis geändert",
+   "requires": ["module:menuTable.ts"],
+   "tenant": { "catalog": "table37" },
+   "question": { "before": "Die Produkte gibt es schon. Trag bitte aus dieser Tabelle bei allen Beschreibung (Erklärung) und EK (KV, netto) nach, Preise bleiben:\n\n", "file": "testkueche-table-37.psv" },
+   "expect": [ { "ok": true }, { "noProposals": { "kind": "product.create" } }, { "proposals": { "kind": "product.update", "count": 37 } }, { "noInventedValues": true } ] },
+ { "id": "descriptions-ek.ambiguous-name", "title": "Mehrdeutiger Name („Bowl“): fragt statt zu raten",
+   "question": "Trag bei der Bowl als Beschreibung „mit Ofengemüse“ ein.",
+   "expect": [ { "ok": true }, { "noProposals": { "kind": "product.update" } }, { "asks": true } ] }
+]

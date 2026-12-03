@@ -1,0 +1,66 @@
+/* HACCP-Temperaturprotokoll (Haccp.tsx, docs/HACCP_TEMPERATUREN.md): the entry dialog, the day table, the monthly list on
+   the screen and in print (A4 landscape, one device per sheet; only the list is printed while body.haccp-printing is set). */
+.haccp-page { display: grid; gap: var(--space-4); }
+.haccp-form { display: grid; gap: var(--space-4); }
+.haccp-lead { margin: 0; font-weight: var(--font-weight-semibold); }
+.haccp-hint { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.haccp-values { display: grid; gap: var(--space-3); }
+.haccp-value { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-md); }
+.haccp-value-out { border-color: var(--color-danger); background: color-mix(in srgb, var(--color-danger) 8%, var(--color-panel)); }
+.haccp-limit { margin-left: var(--space-1); color: var(--color-text-muted); font-weight: var(--font-weight-medium); white-space: nowrap; }
+.haccp-input { display: flex; align-items: center; gap: var(--space-2); max-width: 200px; }
+.haccp-input input { min-height: 48px; font-size: var(--font-size-xl); font-variant-numeric: tabular-nums; }
+.haccp-value-out .haccp-input input { border-color: var(--color-danger); color: var(--color-danger); font-weight: var(--font-weight-semibold); }
+.haccp-out { color: var(--color-danger); font-weight: var(--font-weight-semibold); }
+.haccp-gap { color: var(--color-danger); font-style: italic; }
+.haccp-cell { display: grid; gap: 2px; }
+.haccp-cell small { color: var(--color-text-muted); font-weight: var(--font-weight-regular); }
+.haccp-cell .haccp-action { color: var(--color-text); }
+.haccp-core-list { margin: 0; padding: var(--space-3) var(--space-4) var(--space-4) var(--space-8); display: grid; gap: var(--space-2); }
+.haccp-spacer { flex: 1 1 auto; }
+.haccp-history-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.haccp-month input { min-height: 36px; }
+.haccp-figures { margin: 0; border-width: 1px 0 0; border-radius: 0; }
+.haccp-reminder-setting { display: grid; gap: var(--space-2); justify-items: start; }
+
+/* The monthly list: a sheet of paper on the screen, the same markup in print. */
+.haccp-paper { background: var(--color-panel); border: 1px solid var(--color-line-strong); border-radius: var(--radius-md); padding: var(--space-6); overflow-x: auto; }
+.haccp-list { display: grid; gap: var(--space-8); color: var(--color-text); font-size: var(--font-size-sm); }
+.haccp-list-head h2 { margin: 0 0 var(--space-2); font-size: var(--font-size-lg); }
+.haccp-list-head dl { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); margin: 0 0 var(--space-3); }
+.haccp-list-head dt { display: inline; color: var(--color-text-muted); }
+.haccp-list-head dt::after { content: ': '; }
+.haccp-list-head dd { display: inline; margin: 0; font-weight: var(--font-weight-semibold); }
+.haccp-list-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.haccp-list-table th, .haccp-list-table td { border: 1px solid var(--color-line-strong); padding: 2px 6px; text-align: left; vertical-align: top; }
+.haccp-list-table th { background: var(--color-surface); font-weight: var(--font-weight-semibold); text-align: center; }
+.haccp-list-table td:last-child { width: 40%; }
+.haccp-list-foot { display: grid; gap: var(--space-4); margin-top: var(--space-2); font-size: var(--font-size-micro); color: var(--color-text-muted); }
+.haccp-list-foot p { margin: 0; }
+.haccp-sign { justify-self: end; min-width: 70mm; border-top: 1px solid var(--color-text); padding-top: 2px; color: var(--color-text); }
+@media (max-width: 640px) { .haccp-paper { padding: var(--space-3); } .haccp-input { max-width: none; } }
+
+@page haccp { size: A4 landscape; margin: 10mm 12mm; }
+.haccp-print { display: none; }
+@media print {
+  body.haccp-printing > *:not(.haccp-print) { display: none !important; }
+  body.haccp-printing { background: var(--color-panel); }
+  body.haccp-printing .haccp-print { display: block; page: haccp; }
+  .haccp-print .haccp-list { gap: 0; font-size: var(--font-size-sm); }
+  .haccp-print .haccp-sheet-page { break-after: page; }
+  .haccp-print .haccp-sheet-page:last-child { break-after: auto; }
+  .haccp-print .haccp-list-table tr { break-inside: avoid; }
+}
+
+/* Funk-Thermometer: the open alarms on top of the day and the SwitchBot panel under Geräte. */
+.haccp-alarms { border-color: var(--color-danger); }
+.haccp-alarm-list { list-style: none; margin: 0; padding: 0 var(--space-4) var(--space-4); display: grid; gap: var(--space-2); }
+.haccp-alarm { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3);
+  border: 1px solid var(--color-line); border-left: 4px solid var(--color-warning, var(--color-line-strong)); border-radius: var(--radius-md); }
+.haccp-alarm-out_of_range:not(.haccp-alarm-ended) { border-left-color: var(--color-danger); background: color-mix(in srgb, var(--color-danger) 6%, var(--color-panel)); }
+.haccp-alarm-text { display: grid; gap: 2px; min-width: 0; flex: 1 1 260px; }
+.haccp-alarm-text .sub { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.haccp-alarm-text .badge { justify-self: start; }
+.haccp-sensor-body { display: grid; gap: var(--space-4); }
+.haccp-sensor-connect { display: grid; gap: var(--space-3); }
+.haccp-sensor-map select { min-width: 200px; max-width: 100%; }

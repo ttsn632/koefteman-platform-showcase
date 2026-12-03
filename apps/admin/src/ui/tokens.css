@@ -1,0 +1,289 @@
+/* Base design tokens ("Klar 2", v2: white, brand, glass) of every page this app serves: the kitchen host, the kiosk
+   and the Kundendisplay use them as they are; the admin (index.html, data-app="admin") lays its own theme over them,
+   light and dark (admin-tokens.css, stage 1 of the redesign). Every colour lives in these two files; components and
+   pages only use var(--…).
+
+   Colour: one white surface for everything (surface = panel); areas are separated by hairlines and space, not by grey
+   fills. --color-panel-muted only carries meaning: disabled controls, loading skeletons and progress tracks
+   (tests/design-system.test.mjs checks that). --color-row-inactive greys rows of things that cannot be ordered
+   right now (Sortiment: hidden, coming soon, sold out, archived). The Köfteman logo colours are the brand: indigo
+   for the primary action, selection, focus, links and the agent, the logo red for the alarm and the status "Neu". The brand values are static
+   here; taking them from the tenant settings (with a neutral fallback) is a follow-up.
+
+   Glass (--glass, --glass-strong, --blur, --aura) is meant only for layers that lie over content (header, sidebar,
+   dialogs, popovers); without backdrop-filter the glass becomes the solid panel (the @supports block at the end).
+
+   Theme: these base tokens are light only (the kitchen host, kiosk and Kundendisplay, whatever the system setting);
+   color-scheme "only light" keeps browsers from darkening those pages or their form controls on their own. The admin
+   has light and dark (admin-tokens.css). tests/design-system.test.mjs checks both and the WCAG AA contrast.
+
+   Type: Inter, 13 px UI base. --t-<role> is the size/line-height pair for the font shorthand
+   (font: var(--font-weight-medium) var(--t-ui) var(--font-sans)), --tr-<role> its letter spacing; --font-size-<x> is
+   the size alone. Weights 400/500/600 only; the operating mode may set --font-weight-bold to 700.
+
+   Density: data-density="betrieb" (on the app frame for a board, on the whole shell for the kitchen and driver roles)
+   switches type, touch heights and spacing to the operating mode (large tickets, 48 px touch targets) without a second
+   set of colours or components. */
+
+:root {
+  color-scheme: only light;
+
+  /* Surfaces and text: one white surface, hairlines between areas */
+  --color-surface: #ffffff;
+  --color-panel: #ffffff;
+  --color-panel-muted: #f4f4f7;
+  --color-row-inactive: #ececf0;
+  --color-line: #e7e7ec;
+  --color-line-strong: #d4d4dc;
+  --color-lane: #ffffff;
+  --color-text: #18181b;
+  --color-text-muted: #5f5f67;
+
+  /* Brand (Köfteman logo): indigo and red */
+  --color-brand: #443284;
+  --color-brand-red: #d92423;
+
+  /* Actions: indigo as primary and accent (selection, links, focus, agent) */
+  --color-primary: #443284;
+  --color-primary-hover: #382a6e;
+  --color-on-primary: #ffffff;
+  --color-accent: #443284;
+  --color-accent-text: #443284;
+  --color-accent-soft: #efecfa;
+  --color-on-accent: #ffffff;
+
+  /* Order status: text colour and background. "Neu" is the solid logo red with white text; "Erledigt" and
+     "Storniert" are outlined (white background, the chip draws the edge). */
+  --color-status-new: #d92423;
+  --color-status-new-bg: #d92423;
+  --color-on-status-new: #ffffff;
+  --color-status-confirmed: #443284;
+  --color-status-confirmed-bg: #efecfa;
+  --color-status-preparing: #92400e;
+  --color-status-preparing-bg: #fff4dc;
+  --color-status-ready: #13743a;
+  --color-status-ready-bg: #e3f4e8;
+  --color-status-done: #52525b;
+  --color-status-done-bg: #ffffff;
+  --color-status-cancelled: #b91c1c;
+  --color-status-cancelled-bg: #ffffff;
+
+  /* Feedback */
+  --color-ok: #13743a;
+  --color-ok-bg: #e3f4e8;
+  --color-ok-line: #bfe3cb;
+  --color-warn: #92400e;
+  --color-warn-bg: #fff4dc;
+  --color-warn-line: #f1d9a6;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fdecec;
+  --color-danger-line: #f3c4c4;
+  --color-alarm: #d92423;
+  --color-alarm-soft: #fdeaea;
+  --color-on-alarm: #ffffff;
+  --color-overlay: rgb(20 16 48 / 0.3);
+
+  /* Derived states and edges */
+  --color-hover: color-mix(in srgb, var(--color-text) 4%, transparent);
+  --color-selected: color-mix(in srgb, var(--color-text) 6%, transparent);
+  --color-line-subtle: color-mix(in srgb, var(--color-line) 70%, transparent);
+  /* Edge of inputs, checkboxes and switches: at least 3:1 on the panel (WCAG 1.4.11) */
+  --color-control-line: #8a8a91;
+  --color-agent: var(--color-accent);
+  --color-agent-soft: var(--color-accent-soft);
+  --color-agent-text: var(--color-accent-text);
+
+  /* Glass for layers over content, and the faint brand aura behind it */
+  --glass: rgb(255 255 255 / 0.72);
+  --glass-strong: rgb(255 255 255 / 0.88);
+  --glass-line: rgb(24 20 60 / 0.09);
+  --blur: saturate(180%) blur(18px);
+  /* The soft gradient accent of the admin theme (greeting card, Usta's head); none here */
+  --glow: none;
+  --aura: radial-gradient(1100px 520px at -8% -14%, rgb(68 50 132 / 0.085), transparent 62%), radial-gradient(760px 420px at 108% -20%, rgb(217 36 35 / 0.05), transparent 60%);
+
+  /* The scanner's live camera: a black frame around the picture, hints on a dark scrim, the shutter's flash. */
+  --color-camera: #000000;
+  --color-camera-scrim: rgb(0 0 0 / 0.62);
+  --color-on-camera: #ffffff;
+  --color-camera-flash: #ffffff;
+
+  /* A QR code (digital receipt) needs dark on white to scan. */
+  --color-code-plate: #ffffff;
+
+  /* Köfteman's paper beige (the ad assets and the landing page): the accent of the Kundendisplay, which is white with
+     beige areas (customer-display.css, owner 30.11.2026: "in weiß aber akzente in beige"). Text on it stays --color-text. */
+  --color-paper: #fbf1dc;
+
+  /* Samples in the settings: the logo on the sidebar (same values as the panel) and the icon on a phone's dark home
+     screen. */
+  --color-sample-light-panel: #ffffff;
+  --color-sample-light-text: #18181b;
+  --color-sample-home-panel: #0b0b0f;
+  --color-sample-home-text: #f4f4f5;
+
+  /* Type: Inter, self-hosted. Roles as size/line-height (--t-*) and letter spacing (--tr-*). */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Page headings (.page-header h1) and the greeting: the sans here, a serif in the admin theme */
+  --font-display: var(--font-sans);
+  --t-micro: 11px/16px;
+  --tr-micro: 0.005em;
+  --t-caption: 12px/16px;
+  --tr-caption: 0em;
+  --t-ui: 13px/20px;
+  --tr-ui: -0.003em;
+  --t-body: 14px/22px;
+  --tr-body: -0.006em;
+  --t-section: 14px/20px;
+  --tr-section: -0.006em;
+  --t-title: 16px/24px;
+  --tr-title: -0.011em;
+  --t-h1: 20px/28px;
+  --tr-h1: -0.017em;
+  --t-kpi: 24px/32px;
+  --tr-kpi: -0.019em;
+  --t-display: 28px/36px;
+  --tr-display: -0.021em;
+  /* The page heading and the greeting; here as large as h1 and the display role, larger (serif) in the admin theme */
+  --t-page: var(--t-h1);
+  --tr-page: var(--tr-h1);
+  --t-hero: 28px/36px;
+  /* Sizes alone; sm/md/lg/xl/2xl are the former names, kept as aliases of caption/ui/title/h1/kpi */
+  --font-size-micro: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-body: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-display: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  /* Emphasis on the boards: 600 here, 700 only in the operating mode */
+  --font-weight-bold: 600;
+  /* The page heading's weight: semibold in the sans, regular in the admin's serif */
+  --font-weight-page: var(--font-weight-semibold);
+  --line-height-tight: 1.2;
+  --line-height-base: 1.45;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing: 4 px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Shape and depth: badges 4, buttons and inputs 6, cards and tables 8, dialogs 12. Cards carry a hairline, no shadow. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  /* Buttons (.btn and a bare <button>): 6 px here, pills in the admin theme */
+  --radius-button: var(--radius-sm);
+  --shadow-pop: 0 1px 2px rgb(24 20 60 / 0.06), 0 10px 30px rgb(24 20 60 / 0.12);
+  --shadow-dialog: 0 2px 6px rgb(24 20 60 / 0.06), 0 28px 80px rgb(24 20 60 / 0.22);
+  /* The primary button's fine sheen and indigo glow (v2) */
+  --shadow-primary: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(68 50 132 / 0.22), 0 6px 14px -6px rgb(68 50 132 / 0.45);
+  /* Focus: 1 px accent plus a 4 px halo on every element; inputs: accent edge plus a 3 px halo */
+  --ring: 0 0 0 1px var(--color-accent), 0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
+
+  /* Controls: 32 px with a mouse (sm 28, lg 36), 40 px on touch screens, 48 px in the operating mode */
+  --control-height-sm: 28px;
+  --control-height: 32px;
+  --control-height-lg: 36px;
+  --row-height: 40px;
+  --nav-item-height: 30px;
+  --chip-height: 28px;
+
+  /* Motion: hover and press, popovers and toasts, sheets and dialogs; the pulse only for the alarm */
+  --d-1: 120ms;
+  --d-2: 160ms;
+  --d-3: 220ms;
+  --d-pulse: 1.6s;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --rail-width: 56px;
+  --topbar-height: 48px;
+  --agent-width: 384px;
+  --page-gutter: var(--space-8);
+  --page-max: 1120px;
+  --z-sticky: 30;
+  --z-popover: 40;
+  --z-nav: 50;
+  --z-sheet: 60;
+  /* The ⌘K palette opens over any Sheet, dialog or popover */
+  --z-cmdk: 70;
+}
+
+/* Touch screens: 40 px controls (sm 36, lg 44), 48 px table rows, 40 px navigation entries and header chips */
+@media (pointer: coarse) {
+  :root {
+    --control-height-sm: 36px;
+    --control-height: 40px;
+    --control-height-lg: 44px;
+    --row-height: 48px;
+    --nav-item-height: 40px;
+    --chip-height: 40px;
+  }
+}
+
+/* Reduced motion: only short cross-fades, no pulse */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-1: 100ms;
+    --d-2: 100ms;
+    --d-3: 100ms;
+  }
+}
+
+/* Operating mode for the kitchen iPad and the driver's phone: same colours, larger type and touch targets. */
+[data-density='betrieb'] {
+  --t-micro: 12px/16px;
+  --t-caption: 14px/20px;
+  --tr-caption: -0.006em;
+  --t-ui: 16px/24px;
+  --tr-ui: -0.011em;
+  --t-body: 16px/24px;
+  --tr-body: -0.011em;
+  --t-section: 16px/24px;
+  --tr-section: -0.011em;
+  --t-title: 20px/28px;
+  --tr-title: -0.017em;
+  --t-h1: 24px/32px;
+  --tr-h1: -0.019em;
+  --t-page: var(--t-h1);
+  --tr-page: var(--tr-h1);
+  --t-kpi: 32px/40px;
+  --tr-kpi: -0.021em;
+  --font-size-micro: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-body: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+  --font-weight-bold: 700;
+  --control-height-sm: 40px;
+  --control-height: 48px;
+  --control-height-lg: 56px;
+  --row-height: 56px;
+}
+
+/* Without backdrop-filter the glass would let the content show through unblurred: use the solid panel instead. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass: var(--color-panel);
+    --glass-strong: var(--color-panel);
+  }
+}

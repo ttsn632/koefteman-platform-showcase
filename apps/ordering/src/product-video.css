@@ -1,0 +1,24 @@
+/* Product videos (productVideos.ts, ProductVideoPlayer.tsx): the play badge on a product or menu card's image and the play button
+   over the product window's image; the started video takes the image's place (its sizes from shop-v2.css). */
+.mc-hit{position:relative}
+.product-video-badge{position:absolute;right:8px;bottom:8px;width:26px;height:26px;border-radius:50%;background:#111c;box-shadow:0 0 0 1px #fff8}
+.product-video-badge::after,.video-play::after{content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);border-style:solid;border-color:transparent transparent transparent #fff}
+.product-video-badge::after{border-width:6px 0 6px 10px}
+.drawer-video-start{position:relative;display:block;width:calc(100% + 48px);margin:-24px -24px 20px;padding:0;border:0;background:var(--food-bg);cursor:pointer}
+.drawer .drawer-video-start .drawer-product-image{width:100%;margin:0}
+.video-play{position:absolute;top:50%;left:50%;width:64px;height:64px;border-radius:50%;background:#111c;box-shadow:0 0 0 2px #fff;transform:translate(-50%,-50%);transition:transform .2s ease}
+.video-play::after{border-width:12px 0 12px 20px}
+.drawer-video-start:hover .video-play,.drawer-video-start:focus-visible .video-play{transform:translate(-50%,-50%) scale(1.08)}
+.drawer-video-start:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.drawer .drawer-product-video{background:#000;object-fit:contain}
+@media(max-width:639px){.drawer-video-start{width:calc(100% + 32px);margin:-20px -16px 16px}}
+@media(prefers-reduced-motion:reduce){.video-play{transition:none}.drawer-video-start:hover .video-play,.drawer-video-start:focus-visible .video-play{transform:translate(-50%,-50%)}}
+/* A product with a picture and a video: the small preview below the product window's head; a tap swaps the two. */
+.drawer-media-thumbs{display:flex;gap:8px;margin:-8px 0 16px}
+.drawer-media-thumb{position:relative;display:block;width:96px;height:72px;padding:0;border:1px solid var(--ink);background:var(--food-bg);cursor:pointer;overflow:hidden}
+.drawer-media-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.drawer-media-thumb:focus-visible{outline:2px solid var(--focus,var(--ink));outline-offset:2px}
+.video-play.is-small{width:32px;height:32px;box-shadow:0 0 0 1.5px #fff}
+.video-play.is-small::after{border-width:7px 0 7px 11px}
+.drawer-media-thumb:hover .video-play,.drawer-media-thumb:focus-visible .video-play{transform:translate(-50%,-50%) scale(1.08)}
+@media(prefers-reduced-motion:reduce){.drawer-media-thumb:hover .video-play,.drawer-media-thumb:focus-visible .video-play{transform:translate(-50%,-50%)}}

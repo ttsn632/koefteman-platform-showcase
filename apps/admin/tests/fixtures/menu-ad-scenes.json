@@ -1,0 +1,4184 @@
+{
+ "ad square": {
+  "width": 1080,
+  "height": 1080,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 1080,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "rect",
+    "x": 788.4,
+    "y": 432,
+    "w": 248.4,
+    "h": 248.4,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": 6,
+     "cx": 912.6,
+     "cy": 556.2
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 1,
+    "x": 799.2,
+    "y": 442.8,
+    "w": 226.8,
+    "h": 226.8,
+    "turn": {
+     "deg": 6,
+     "cx": 912.6,
+     "cy": 556.2
+    }
+   },
+   {
+    "op": "rect",
+    "x": 648,
+    "y": 669.6,
+    "w": 367.2,
+    "h": 367.2,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -4,
+     "cx": 831.6,
+     "cy": 853.2
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 0,
+    "x": 658.8,
+    "y": 680.4,
+    "w": 345.6,
+    "h": 345.6,
+    "turn": {
+     "deg": -4,
+     "cx": 831.6,
+     "cy": 853.2
+    }
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 4.86,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1075.14,
+    "w": 1080,
+    "h": 4.86,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 4.86,
+    "h": 1080,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1075.14,
+    "y": 0,
+    "w": 4.86,
+    "h": 1080,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 64.8,
+    "y": 81,
+    "w": 451.51,
+    "h": 77.76
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 64.8,
+    "y": 307.67,
+    "size": 120.96,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "CLASSIC",
+    "x": 64.8,
+    "y": 443.15,
+    "size": 120.96,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 64.8,
+    "y": 578.62,
+    "size": 120.96,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 64.8,
+    "y": 641.09,
+    "size": 43.2,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 64.8,
+    "y": 695.09,
+    "size": 43.2,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "circle",
+    "cx": 199.8,
+    "cy": 880.2,
+    "r": 140.4,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 199.8,
+     "cy": 880.2
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 199.8,
+    "y": 844.46,
+    "size": 27,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 168.48,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 199.8,
+     "cy": 880.2
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 199.8,
+    "y": 903.78,
+    "size": 62.64,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 235.87,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 199.8,
+     "cy": 880.2
+    }
+   },
+   {
+    "op": "text",
+    "text": "statt 14,20 €",
+    "x": 199.8,
+    "y": 935.92,
+    "size": 25.92,
+    "weight": 750,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 224.64,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 199.8,
+     "cy": 880.2
+    }
+   }
+  ]
+ },
+ "ad square umlauts": {
+  "width": 1080,
+  "height": 1080,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 1080,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "rect",
+    "x": 788.4,
+    "y": 432,
+    "w": 248.4,
+    "h": 248.4,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": 6,
+     "cx": 912.6,
+     "cy": 556.2
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 1,
+    "x": 799.2,
+    "y": 442.8,
+    "w": 226.8,
+    "h": 226.8,
+    "turn": {
+     "deg": 6,
+     "cx": 912.6,
+     "cy": 556.2
+    }
+   },
+   {
+    "op": "rect",
+    "x": 648,
+    "y": 669.6,
+    "w": 367.2,
+    "h": 367.2,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -4,
+     "cx": 831.6,
+     "cy": 853.2
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 0,
+    "x": 658.8,
+    "y": 680.4,
+    "w": 345.6,
+    "h": 345.6,
+    "turn": {
+     "deg": -4,
+     "cx": 831.6,
+     "cy": 853.2
+    }
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 4.86,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1075.14,
+    "w": 1080,
+    "h": 4.86,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 4.86,
+    "h": 1080,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1075.14,
+    "y": 0,
+    "w": 4.86,
+    "h": 1080,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 64.8,
+    "y": 81,
+    "w": 451.51,
+    "h": 77.76
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 64.8,
+    "y": 300.65,
+    "size": 111.48,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 64.8,
+    "y": 425.51,
+    "size": 111.48,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "ÄRGER",
+    "x": 64.8,
+    "y": 550.36,
+    "size": 111.48,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 64.8,
+    "y": 612.64,
+    "size": 43.2,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 64.8,
+    "y": 666.64,
+    "size": 43.2,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Gültig bis 31.12.2026",
+    "x": 64.8,
+    "y": 714.44,
+    "size": 31.32,
+    "weight": 600,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0,
+    "alpha": 0.88
+   },
+   {
+    "op": "circle",
+    "cx": 199.8,
+    "cy": 880.2,
+    "r": 140.4,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 199.8,
+     "cy": 880.2
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 199.8,
+    "y": 860.53,
+    "size": 27,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 168.48,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 199.8,
+     "cy": 880.2
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 199.8,
+    "y": 919.85,
+    "size": 62.64,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 235.87,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 199.8,
+     "cy": 880.2
+    }
+   }
+  ]
+ },
+ "ad square cutout": {
+  "width": 1080,
+  "height": 1080,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 1080,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "cutout",
+    "x": 324,
+    "y": 432,
+    "w": 772.2,
+    "h": 664.2,
+    "anchor": "right-bottom"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 4.86,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1075.14,
+    "w": 1080,
+    "h": 4.86,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 4.86,
+    "h": 1080,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1075.14,
+    "y": 0,
+    "w": 4.86,
+    "h": 1080,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 64.8,
+    "y": 81,
+    "w": 451.51,
+    "h": 77.76
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 64.8,
+    "y": 307.67,
+    "size": 120.96,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "CLASSIC",
+    "x": 64.8,
+    "y": 443.15,
+    "size": 120.96,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 64.8,
+    "y": 578.62,
+    "size": 120.96,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 64.8,
+    "y": 641.09,
+    "size": 43.2,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 64.8,
+    "y": 695.09,
+    "size": 43.2,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "circle",
+    "cx": 199.8,
+    "cy": 880.2,
+    "r": 140.4,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 199.8,
+     "cy": 880.2
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 199.8,
+    "y": 844.46,
+    "size": 27,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 168.48,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 199.8,
+     "cy": 880.2
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 199.8,
+    "y": 903.78,
+    "size": 62.64,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 235.87,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 199.8,
+     "cy": 880.2
+    }
+   },
+   {
+    "op": "text",
+    "text": "statt 14,20 €",
+    "x": 199.8,
+    "y": 935.92,
+    "size": 25.92,
+    "weight": 750,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 224.64,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 199.8,
+     "cy": 880.2
+    }
+   }
+  ]
+ },
+ "ad metaPortrait": {
+  "width": 1440,
+  "height": 1800,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 1800,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "rect",
+    "x": 979.2,
+    "y": 748.8,
+    "w": 403.2,
+    "h": 403.2,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": 6,
+     "cx": 1180.8,
+     "cy": 950.4
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 34.56,
+     "y": 11.52
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 1,
+    "x": 993.6,
+    "y": 763.2,
+    "w": 374.4,
+    "h": 374.4,
+    "turn": {
+     "deg": 6,
+     "cx": 1180.8,
+     "cy": 950.4
+    }
+   },
+   {
+    "op": "rect",
+    "x": 720,
+    "y": 1065.6,
+    "w": 633.6,
+    "h": 633.6,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -4,
+     "cx": 1036.8,
+     "cy": 1382.4
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 34.56,
+     "y": 11.52
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 0,
+    "x": 734.4,
+    "y": 1080,
+    "w": 604.8,
+    "h": 604.8,
+    "turn": {
+     "deg": -4,
+     "cx": 1036.8,
+     "cy": 1382.4
+    }
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 6.48,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1793.52,
+    "w": 1440,
+    "h": 6.48,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 6.48,
+    "h": 1800,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1433.52,
+    "y": 0,
+    "w": 6.48,
+    "h": 1800,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 86.4,
+    "y": 108,
+    "w": 602.01,
+    "h": 103.68
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 86.4,
+    "y": 418.75,
+    "size": 172.8,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "CLASSIC",
+    "x": 86.4,
+    "y": 612.29,
+    "size": 172.8,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 86.4,
+    "y": 805.82,
+    "size": 172.8,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 86.4,
+    "y": 889.34,
+    "size": 57.6,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 86.4,
+    "y": 961.34,
+    "size": 57.6,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "circle",
+    "cx": 266.4,
+    "cy": 1533.6,
+    "r": 187.2,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 266.4,
+     "cy": 1533.6
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 34.56,
+     "y": 11.52
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 266.4,
+    "y": 1485.95,
+    "size": 36,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 224.64,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 266.4,
+     "cy": 1533.6
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 266.4,
+    "y": 1565.04,
+    "size": 83.52,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 314.5,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 266.4,
+     "cy": 1533.6
+    }
+   },
+   {
+    "op": "text",
+    "text": "statt 14,20 €",
+    "x": 266.4,
+    "y": 1607.89,
+    "size": 34.56,
+    "weight": 750,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 299.52,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 266.4,
+     "cy": 1533.6
+    }
+   }
+  ]
+ },
+ "ad metaPortrait umlauts": {
+  "width": 1440,
+  "height": 1800,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 1800,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "rect",
+    "x": 979.2,
+    "y": 748.8,
+    "w": 403.2,
+    "h": 403.2,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": 6,
+     "cx": 1180.8,
+     "cy": 950.4
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 34.56,
+     "y": 11.52
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 1,
+    "x": 993.6,
+    "y": 763.2,
+    "w": 374.4,
+    "h": 374.4,
+    "turn": {
+     "deg": 6,
+     "cx": 1180.8,
+     "cy": 950.4
+    }
+   },
+   {
+    "op": "rect",
+    "x": 720,
+    "y": 1065.6,
+    "w": 633.6,
+    "h": 633.6,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -4,
+     "cx": 1036.8,
+     "cy": 1382.4
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 34.56,
+     "y": 11.52
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 0,
+    "x": 734.4,
+    "y": 1080,
+    "w": 604.8,
+    "h": 604.8,
+    "turn": {
+     "deg": -4,
+     "cx": 1036.8,
+     "cy": 1382.4
+    }
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 6.48,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1793.52,
+    "w": 1440,
+    "h": 6.48,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 6.48,
+    "h": 1800,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1433.52,
+    "y": 0,
+    "w": 6.48,
+    "h": 1800,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 86.4,
+    "y": 108,
+    "w": 602.01,
+    "h": 103.68
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 86.4,
+    "y": 418.75,
+    "size": 172.8,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 86.4,
+    "y": 612.29,
+    "size": 172.8,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "ÄRGER",
+    "x": 86.4,
+    "y": 805.82,
+    "size": 172.8,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 86.4,
+    "y": 889.34,
+    "size": 57.6,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 86.4,
+    "y": 961.34,
+    "size": 57.6,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Gültig bis 31.12.2026",
+    "x": 86.4,
+    "y": 1025.08,
+    "size": 41.76,
+    "weight": 600,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0,
+    "alpha": 0.88
+   },
+   {
+    "op": "circle",
+    "cx": 266.4,
+    "cy": 1533.6,
+    "r": 187.2,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 266.4,
+     "cy": 1533.6
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 34.56,
+     "y": 11.52
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 266.4,
+    "y": 1507.38,
+    "size": 36,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 224.64,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 266.4,
+     "cy": 1533.6
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 266.4,
+    "y": 1586.46,
+    "size": 83.52,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 314.5,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 266.4,
+     "cy": 1533.6
+    }
+   }
+  ]
+ },
+ "ad metaPortrait cutout": {
+  "width": 1440,
+  "height": 1800,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 1800,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "cutout",
+    "x": 432,
+    "y": 892.8,
+    "w": 1029.6,
+    "h": 928.8,
+    "anchor": "right-bottom"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 6.48,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1793.52,
+    "w": 1440,
+    "h": 6.48,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 6.48,
+    "h": 1800,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1433.52,
+    "y": 0,
+    "w": 6.48,
+    "h": 1800,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 86.4,
+    "y": 108,
+    "w": 602.01,
+    "h": 103.68
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 86.4,
+    "y": 418.75,
+    "size": 172.8,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "CLASSIC",
+    "x": 86.4,
+    "y": 612.29,
+    "size": 172.8,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 86.4,
+    "y": 805.82,
+    "size": 172.8,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 86.4,
+    "y": 889.34,
+    "size": 57.6,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 86.4,
+    "y": 961.34,
+    "size": 57.6,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 921.6,
+    "tracking": 0
+   },
+   {
+    "op": "circle",
+    "cx": 266.4,
+    "cy": 1533.6,
+    "r": 187.2,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 266.4,
+     "cy": 1533.6
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 34.56,
+     "y": 11.52
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 266.4,
+    "y": 1485.95,
+    "size": 36,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 224.64,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 266.4,
+     "cy": 1533.6
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 266.4,
+    "y": 1565.04,
+    "size": 83.52,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 314.5,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 266.4,
+     "cy": 1533.6
+    }
+   },
+   {
+    "op": "text",
+    "text": "statt 14,20 €",
+    "x": 266.4,
+    "y": 1607.89,
+    "size": 34.56,
+    "weight": 750,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 299.52,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 266.4,
+     "cy": 1533.6
+    }
+   }
+  ]
+ },
+ "ad story": {
+  "width": 1080,
+  "height": 1920,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 1920,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "rect",
+    "x": 669.6,
+    "y": 712.8,
+    "w": 324,
+    "h": 324,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": 6,
+     "cx": 831.6,
+     "cy": 874.8
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 1,
+    "x": 680.4,
+    "y": 723.6,
+    "w": 302.4,
+    "h": 302.4,
+    "turn": {
+     "deg": 6,
+     "cx": 831.6,
+     "cy": 874.8
+    }
+   },
+   {
+    "op": "rect",
+    "x": 432,
+    "y": 993.6,
+    "w": 583.2,
+    "h": 583.2,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -4,
+     "cx": 723.6,
+     "cy": 1285.2
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 0,
+    "x": 442.8,
+    "y": 1004.4,
+    "w": 561.6,
+    "h": 561.6,
+    "turn": {
+     "deg": -4,
+     "cx": 723.6,
+     "cy": 1285.2
+    }
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 4.86,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1915.14,
+    "w": 1080,
+    "h": 4.86,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 4.86,
+    "h": 1920,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1075.14,
+    "y": 0,
+    "w": 4.86,
+    "h": 1920,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 64.8,
+    "y": 286.2,
+    "w": 451.51,
+    "h": 77.76
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 64.8,
+    "y": 519.11,
+    "size": 129.39,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "CLASSIC",
+    "x": 64.8,
+    "y": 664.03,
+    "size": 129.39,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 64.8,
+    "y": 808.95,
+    "size": 129.39,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 64.8,
+    "y": 871.59,
+    "size": 43.2,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 64.8,
+    "y": 925.59,
+    "size": 43.2,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "circle",
+    "cx": 205.2,
+    "cy": 1104.6,
+    "r": 140.4,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 205.2,
+     "cy": 1104.6
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 205.2,
+    "y": 1068.86,
+    "size": 27,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 168.48,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 205.2,
+     "cy": 1104.6
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 205.2,
+    "y": 1128.18,
+    "size": 62.64,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 235.87,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 205.2,
+     "cy": 1104.6
+    }
+   },
+   {
+    "op": "text",
+    "text": "statt 14,20 €",
+    "x": 205.2,
+    "y": 1160.32,
+    "size": 25.92,
+    "weight": 750,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 224.64,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 205.2,
+     "cy": 1104.6
+    }
+   }
+  ]
+ },
+ "ad story umlauts": {
+  "width": 1080,
+  "height": 1920,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 1920,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "rect",
+    "x": 669.6,
+    "y": 712.8,
+    "w": 324,
+    "h": 324,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": 6,
+     "cx": 831.6,
+     "cy": 874.8
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 1,
+    "x": 680.4,
+    "y": 723.6,
+    "w": 302.4,
+    "h": 302.4,
+    "turn": {
+     "deg": 6,
+     "cx": 831.6,
+     "cy": 874.8
+    }
+   },
+   {
+    "op": "rect",
+    "x": 432,
+    "y": 993.6,
+    "w": 583.2,
+    "h": 583.2,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -4,
+     "cx": 723.6,
+     "cy": 1285.2
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 0,
+    "x": 442.8,
+    "y": 1004.4,
+    "w": 561.6,
+    "h": 561.6,
+    "turn": {
+     "deg": -4,
+     "cx": 723.6,
+     "cy": 1285.2
+    }
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 4.86,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1915.14,
+    "w": 1080,
+    "h": 4.86,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 4.86,
+    "h": 1920,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1075.14,
+    "y": 0,
+    "w": 4.86,
+    "h": 1920,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 64.8,
+    "y": 286.2,
+    "w": 451.51,
+    "h": 77.76
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 64.8,
+    "y": 508.07,
+    "size": 114.48,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 64.8,
+    "y": 636.29,
+    "size": 114.48,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "ÄRGER",
+    "x": 64.8,
+    "y": 764.51,
+    "size": 114.48,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 64.8,
+    "y": 826.84,
+    "size": 43.2,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 64.8,
+    "y": 880.84,
+    "size": 43.2,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Gültig bis 31.12.2026",
+    "x": 64.8,
+    "y": 928.64,
+    "size": 31.32,
+    "weight": 600,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0,
+    "alpha": 0.88
+   },
+   {
+    "op": "circle",
+    "cx": 205.2,
+    "cy": 1104.6,
+    "r": 140.4,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 205.2,
+     "cy": 1104.6
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 205.2,
+    "y": 1084.93,
+    "size": 27,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 168.48,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 205.2,
+     "cy": 1104.6
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 205.2,
+    "y": 1144.25,
+    "size": 62.64,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 235.87,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 205.2,
+     "cy": 1104.6
+    }
+   }
+  ]
+ },
+ "ad story cutout": {
+  "width": 1080,
+  "height": 1920,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 1920,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "cutout",
+    "x": 324,
+    "y": 950.4,
+    "w": 772.2,
+    "h": 985.8,
+    "anchor": "right-bottom"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 4.86,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1915.14,
+    "w": 1080,
+    "h": 4.86,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 4.86,
+    "h": 1920,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1075.14,
+    "y": 0,
+    "w": 4.86,
+    "h": 1920,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 64.8,
+    "y": 286.2,
+    "w": 451.51,
+    "h": 77.76
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 64.8,
+    "y": 519.11,
+    "size": 129.39,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "CLASSIC",
+    "x": 64.8,
+    "y": 664.03,
+    "size": 129.39,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 64.8,
+    "y": 808.95,
+    "size": 129.39,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 64.8,
+    "y": 871.59,
+    "size": 43.2,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 64.8,
+    "y": 925.59,
+    "size": 43.2,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 691.2,
+    "tracking": 0
+   },
+   {
+    "op": "circle",
+    "cx": 205.2,
+    "cy": 1104.6,
+    "r": 140.4,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 205.2,
+     "cy": 1104.6
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 25.92,
+     "y": 8.64
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 205.2,
+    "y": 1068.86,
+    "size": 27,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 168.48,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 205.2,
+     "cy": 1104.6
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 205.2,
+    "y": 1128.18,
+    "size": 62.64,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 235.87,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 205.2,
+     "cy": 1104.6
+    }
+   },
+   {
+    "op": "text",
+    "text": "statt 14,20 €",
+    "x": 205.2,
+    "y": 1160.32,
+    "size": 25.92,
+    "weight": 750,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 224.64,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 205.2,
+     "cy": 1104.6
+    }
+   }
+  ]
+ },
+ "ad googleLandscape": {
+  "width": 1200,
+  "height": 628,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 628,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "rect",
+    "x": 879.2,
+    "y": 87.92,
+    "w": 188.4,
+    "h": 188.4,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -8,
+     "cx": 973.4,
+     "cy": 182.12
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 15.07,
+     "y": 5.02
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 2,
+    "x": 885.48,
+    "y": 94.2,
+    "w": 175.84,
+    "h": 175.84,
+    "turn": {
+     "deg": -8,
+     "cx": 973.4,
+     "cy": 182.12
+    }
+   },
+   {
+    "op": "rect",
+    "x": 879.2,
+    "y": 314,
+    "w": 213.52,
+    "h": 213.52,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": 5,
+     "cx": 985.96,
+     "cy": 420.76
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 15.07,
+     "y": 5.02
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 1,
+    "x": 885.48,
+    "y": 320.28,
+    "w": 200.96,
+    "h": 200.96,
+    "turn": {
+     "deg": 5,
+     "cx": 985.96,
+     "cy": 420.76
+    }
+   },
+   {
+    "op": "rect",
+    "x": 653.12,
+    "y": 251.2,
+    "w": 276.32,
+    "h": 276.32,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -4,
+     "cx": 791.28,
+     "cy": 389.36
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 15.07,
+     "y": 5.02
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 0,
+    "x": 659.4,
+    "y": 257.48,
+    "w": 263.76,
+    "h": 263.76,
+    "turn": {
+     "deg": -4,
+     "cx": 791.28,
+     "cy": 389.36
+    }
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 2.83,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 625.17,
+    "w": 1200,
+    "h": 2.83,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 2.83,
+    "h": 628,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1197.17,
+    "y": 0,
+    "w": 2.83,
+    "h": 628,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 120.58,
+    "y": 72.22,
+    "w": 262.54,
+    "h": 45.22
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 120.58,
+    "y": 192.21,
+    "size": 54.36,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "CLASSIC",
+    "x": 120.58,
+    "y": 253.09,
+    "size": 54.36,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 120.58,
+    "y": 313.98,
+    "size": 54.36,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes + Getränk nach",
+    "x": 120.58,
+    "y": 349.98,
+    "size": 25.12,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Wahl",
+    "x": 120.58,
+    "y": 381.38,
+    "size": 25.12,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "circle",
+    "cx": 202.22,
+    "cy": 483.56,
+    "r": 81.64,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 202.22,
+     "cy": 483.56
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 15.07,
+     "y": 5.02
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 202.22,
+    "y": 462.78,
+    "size": 15.7,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 97.97,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 202.22,
+     "cy": 483.56
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 202.22,
+    "y": 497.27,
+    "size": 36.42,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 137.16,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 202.22,
+     "cy": 483.56
+    }
+   },
+   {
+    "op": "text",
+    "text": "statt 14,20 €",
+    "x": 202.22,
+    "y": 515.96,
+    "size": 15.07,
+    "weight": 750,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 130.62,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 202.22,
+     "cy": 483.56
+    }
+   }
+  ]
+ },
+ "ad googleLandscape umlauts": {
+  "width": 1200,
+  "height": 628,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 628,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "rect",
+    "x": 678.24,
+    "y": 81.64,
+    "w": 138.16,
+    "h": 138.16,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": 7,
+     "cx": 747.32,
+     "cy": 150.72
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 15.07,
+     "y": 5.02
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 3,
+    "x": 684.52,
+    "y": 87.92,
+    "w": 125.6,
+    "h": 125.6,
+    "turn": {
+     "deg": 7,
+     "cx": 747.32,
+     "cy": 150.72
+    }
+   },
+   {
+    "op": "rect",
+    "x": 879.2,
+    "y": 87.92,
+    "w": 188.4,
+    "h": 188.4,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -8,
+     "cx": 973.4,
+     "cy": 182.12
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 15.07,
+     "y": 5.02
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 2,
+    "x": 885.48,
+    "y": 94.2,
+    "w": 175.84,
+    "h": 175.84,
+    "turn": {
+     "deg": -8,
+     "cx": 973.4,
+     "cy": 182.12
+    }
+   },
+   {
+    "op": "rect",
+    "x": 879.2,
+    "y": 314,
+    "w": 213.52,
+    "h": 213.52,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": 5,
+     "cx": 985.96,
+     "cy": 420.76
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 15.07,
+     "y": 5.02
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 1,
+    "x": 885.48,
+    "y": 320.28,
+    "w": 200.96,
+    "h": 200.96,
+    "turn": {
+     "deg": 5,
+     "cx": 985.96,
+     "cy": 420.76
+    }
+   },
+   {
+    "op": "rect",
+    "x": 653.12,
+    "y": 251.2,
+    "w": 276.32,
+    "h": 276.32,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -4,
+     "cx": 791.28,
+     "cy": 389.36
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 15.07,
+     "y": 5.02
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 0,
+    "x": 659.4,
+    "y": 257.48,
+    "w": 263.76,
+    "h": 263.76,
+    "turn": {
+     "deg": -4,
+     "cx": 791.28,
+     "cy": 389.36
+    }
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 2.83,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 625.17,
+    "w": 1200,
+    "h": 2.83,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 2.83,
+    "h": 628,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1197.17,
+    "y": 0,
+    "w": 2.83,
+    "h": 628,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 120.58,
+    "y": 72.22,
+    "w": 262.54,
+    "h": 45.22
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 120.58,
+    "y": 186.14,
+    "size": 46.17,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 120.58,
+    "y": 237.86,
+    "size": 46.17,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "ÄRGER",
+    "x": 120.58,
+    "y": 289.57,
+    "size": 46.17,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes + Getränk nach",
+    "x": 120.58,
+    "y": 325.41,
+    "size": 25.12,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Wahl",
+    "x": 120.58,
+    "y": 356.81,
+    "size": 25.12,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Gültig bis 31.12.2026",
+    "x": 120.58,
+    "y": 384.61,
+    "size": 18.21,
+    "weight": 600,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0,
+    "alpha": 0.88
+   },
+   {
+    "op": "circle",
+    "cx": 202.22,
+    "cy": 483.56,
+    "r": 81.64,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 202.22,
+     "cy": 483.56
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 15.07,
+     "y": 5.02
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 202.22,
+    "y": 472.12,
+    "size": 15.7,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 97.97,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 202.22,
+     "cy": 483.56
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 202.22,
+    "y": 506.61,
+    "size": 36.42,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 137.16,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 202.22,
+     "cy": 483.56
+    }
+   }
+  ]
+ },
+ "ad googleLandscape cutout": {
+  "width": 1200,
+  "height": 628,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 628,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "cutout",
+    "x": 576,
+    "y": 75.36,
+    "w": 633.42,
+    "h": 562.06,
+    "anchor": "right-bottom"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 2.83,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 625.17,
+    "w": 1200,
+    "h": 2.83,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 2.83,
+    "h": 628,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1197.17,
+    "y": 0,
+    "w": 2.83,
+    "h": 628,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 120.58,
+    "y": 72.22,
+    "w": 262.54,
+    "h": 45.22
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 120.58,
+    "y": 192.21,
+    "size": 54.36,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "CLASSIC",
+    "x": 120.58,
+    "y": 253.09,
+    "size": 54.36,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 120.58,
+    "y": 313.98,
+    "size": 54.36,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes + Getränk nach",
+    "x": 120.58,
+    "y": 349.98,
+    "size": 25.12,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Wahl",
+    "x": 120.58,
+    "y": 381.38,
+    "size": 25.12,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 527.52,
+    "tracking": 0
+   },
+   {
+    "op": "circle",
+    "cx": 202.22,
+    "cy": 483.56,
+    "r": 81.64,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 202.22,
+     "cy": 483.56
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 15.07,
+     "y": 5.02
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 202.22,
+    "y": 462.78,
+    "size": 15.7,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 97.97,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 202.22,
+     "cy": 483.56
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 202.22,
+    "y": 497.27,
+    "size": 36.42,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 137.16,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 202.22,
+     "cy": 483.56
+    }
+   },
+   {
+    "op": "text",
+    "text": "statt 14,20 €",
+    "x": 202.22,
+    "y": 515.96,
+    "size": 15.07,
+    "weight": 750,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 130.62,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 202.22,
+     "cy": 483.56
+    }
+   }
+  ]
+ },
+ "ad googleSquare": {
+  "width": 1200,
+  "height": 1200,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 1200,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "rect",
+    "x": 828,
+    "y": 456,
+    "w": 264,
+    "h": 264,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": 6,
+     "cx": 960,
+     "cy": 588
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 28.8,
+     "y": 9.6
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 1,
+    "x": 840,
+    "y": 468,
+    "w": 240,
+    "h": 240,
+    "turn": {
+     "deg": 6,
+     "cx": 960,
+     "cy": 588
+    }
+   },
+   {
+    "op": "rect",
+    "x": 672,
+    "y": 696,
+    "w": 408,
+    "h": 408,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -4,
+     "cx": 876,
+     "cy": 900
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 28.8,
+     "y": 9.6
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 0,
+    "x": 684,
+    "y": 708,
+    "w": 384,
+    "h": 384,
+    "turn": {
+     "deg": -4,
+     "cx": 876,
+     "cy": 900
+    }
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 5.4,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1194.6,
+    "w": 1200,
+    "h": 5.4,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 5.4,
+    "h": 1200,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1194.6,
+    "y": 0,
+    "w": 5.4,
+    "h": 1200,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 120,
+    "y": 138,
+    "w": 501.68,
+    "h": 86.4
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 120,
+    "y": 368.84,
+    "size": 106,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "CLASSIC",
+    "x": 120,
+    "y": 487.56,
+    "size": 106,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 120,
+    "y": 606.28,
+    "size": 106,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 120,
+    "y": 675.12,
+    "size": 48,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 120,
+    "y": 735.12,
+    "size": 48,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "circle",
+    "cx": 276,
+    "cy": 924,
+    "r": 156,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 276,
+     "cy": 924
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 28.8,
+     "y": 9.6
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 276,
+    "y": 884.29,
+    "size": 30,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 187.2,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 276,
+     "cy": 924
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 276,
+    "y": 950.2,
+    "size": 69.6,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 262.08,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 276,
+     "cy": 924
+    }
+   },
+   {
+    "op": "text",
+    "text": "statt 14,20 €",
+    "x": 276,
+    "y": 985.91,
+    "size": 28.8,
+    "weight": 750,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 249.6,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 276,
+     "cy": 924
+    }
+   }
+  ]
+ },
+ "ad googleSquare umlauts": {
+  "width": 1200,
+  "height": 1200,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 1200,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "rect",
+    "x": 828,
+    "y": 456,
+    "w": 264,
+    "h": 264,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": 6,
+     "cx": 960,
+     "cy": 588
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 28.8,
+     "y": 9.6
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 1,
+    "x": 840,
+    "y": 468,
+    "w": 240,
+    "h": 240,
+    "turn": {
+     "deg": 6,
+     "cx": 960,
+     "cy": 588
+    }
+   },
+   {
+    "op": "rect",
+    "x": 672,
+    "y": 696,
+    "w": 408,
+    "h": 408,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -4,
+     "cx": 876,
+     "cy": 900
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 28.8,
+     "y": 9.6
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 0,
+    "x": 684,
+    "y": 708,
+    "w": 384,
+    "h": 384,
+    "turn": {
+     "deg": -4,
+     "cx": 876,
+     "cy": 900
+    }
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 5.4,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1194.6,
+    "w": 1200,
+    "h": 5.4,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 5.4,
+    "h": 1200,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1194.6,
+    "y": 0,
+    "w": 5.4,
+    "h": 1200,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 120,
+    "y": 138,
+    "w": 501.68,
+    "h": 86.4
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 120,
+    "y": 357.02,
+    "size": 90.03,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 120,
+    "y": 457.85,
+    "size": 90.03,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "ÄRGER",
+    "x": 120,
+    "y": 558.69,
+    "size": 90.03,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 120,
+    "y": 627.21,
+    "size": 48,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 120,
+    "y": 687.21,
+    "size": 48,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Gültig bis 31.12.2026",
+    "x": 120,
+    "y": 740.32,
+    "size": 34.8,
+    "weight": 600,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0,
+    "alpha": 0.88
+   },
+   {
+    "op": "circle",
+    "cx": 276,
+    "cy": 924,
+    "r": 156,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 276,
+     "cy": 924
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 28.8,
+     "y": 9.6
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 276,
+    "y": 902.15,
+    "size": 30,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 187.2,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 276,
+     "cy": 924
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 276,
+    "y": 968.05,
+    "size": 69.6,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 262.08,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 276,
+     "cy": 924
+    }
+   }
+  ]
+ },
+ "ad googleSquare cutout": {
+  "width": 1200,
+  "height": 1200,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 1200,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "cutout",
+    "x": 360,
+    "y": 480,
+    "w": 858,
+    "h": 738,
+    "anchor": "right-bottom"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 5.4,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1194.6,
+    "w": 1200,
+    "h": 5.4,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 5.4,
+    "h": 1200,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 1194.6,
+    "y": 0,
+    "w": 5.4,
+    "h": 1200,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 120,
+    "y": 138,
+    "w": 501.68,
+    "h": 86.4
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 120,
+    "y": 368.84,
+    "size": 106,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "CLASSIC",
+    "x": 120,
+    "y": 487.56,
+    "size": 106,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 120,
+    "y": 606.28,
+    "size": 106,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 120,
+    "y": 675.12,
+    "size": 48,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 120,
+    "y": 735.12,
+    "size": 48,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 720,
+    "tracking": 0
+   },
+   {
+    "op": "circle",
+    "cx": 276,
+    "cy": 924,
+    "r": 156,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 276,
+     "cy": 924
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 28.8,
+     "y": 9.6
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 276,
+    "y": 884.29,
+    "size": 30,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 187.2,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 276,
+     "cy": 924
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 276,
+    "y": 950.2,
+    "size": 69.6,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 262.08,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 276,
+     "cy": 924
+    }
+   },
+   {
+    "op": "text",
+    "text": "statt 14,20 €",
+    "x": 276,
+    "y": 985.91,
+    "size": 28.8,
+    "weight": 750,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 249.6,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 276,
+     "cy": 924
+    }
+   }
+  ]
+ },
+ "ad googlePortrait": {
+  "width": 960,
+  "height": 1200,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 1200,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "rect",
+    "x": 614.4,
+    "y": 480,
+    "w": 259.2,
+    "h": 259.2,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": 6,
+     "cx": 744,
+     "cy": 609.6
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 23.04,
+     "y": 7.68
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 1,
+    "x": 624,
+    "y": 489.6,
+    "w": 240,
+    "h": 240,
+    "turn": {
+     "deg": 6,
+     "cx": 744,
+     "cy": 609.6
+    }
+   },
+   {
+    "op": "rect",
+    "x": 460.8,
+    "y": 672,
+    "w": 403.2,
+    "h": 403.2,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -4,
+     "cx": 662.4,
+     "cy": 873.6
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 23.04,
+     "y": 7.68
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 0,
+    "x": 470.4,
+    "y": 681.6,
+    "w": 384,
+    "h": 384,
+    "turn": {
+     "deg": -4,
+     "cx": 662.4,
+     "cy": 873.6
+    }
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 4.32,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1195.68,
+    "w": 960,
+    "h": 4.32,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 4.32,
+    "h": 1200,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 955.68,
+    "y": 0,
+    "w": 4.32,
+    "h": 1200,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 96,
+    "y": 134.4,
+    "w": 401.34,
+    "h": 69.12
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 96,
+    "y": 335.88,
+    "size": 107.52,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "CLASSIC",
+    "x": 96,
+    "y": 456.31,
+    "size": 107.52,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 96,
+    "y": 576.73,
+    "size": 107.52,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 96,
+    "y": 632.26,
+    "size": 38.4,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 96,
+    "y": 680.26,
+    "size": 38.4,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "circle",
+    "cx": 220.8,
+    "cy": 955.2,
+    "r": 124.8,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 220.8,
+     "cy": 955.2
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 23.04,
+     "y": 7.68
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 220.8,
+    "y": 923.43,
+    "size": 24,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 149.76,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 220.8,
+     "cy": 955.2
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 220.8,
+    "y": 976.16,
+    "size": 55.68,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 209.66,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 220.8,
+     "cy": 955.2
+    }
+   },
+   {
+    "op": "text",
+    "text": "statt 14,20 €",
+    "x": 220.8,
+    "y": 1004.73,
+    "size": 23.04,
+    "weight": 750,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 199.68,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 220.8,
+     "cy": 955.2
+    }
+   }
+  ]
+ },
+ "ad googlePortrait umlauts": {
+  "width": 960,
+  "height": 1200,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 1200,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "rect",
+    "x": 614.4,
+    "y": 480,
+    "w": 259.2,
+    "h": 259.2,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": 6,
+     "cx": 744,
+     "cy": 609.6
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 23.04,
+     "y": 7.68
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 1,
+    "x": 624,
+    "y": 489.6,
+    "w": 240,
+    "h": 240,
+    "turn": {
+     "deg": 6,
+     "cx": 744,
+     "cy": 609.6
+    }
+   },
+   {
+    "op": "rect",
+    "x": 460.8,
+    "y": 672,
+    "w": 403.2,
+    "h": 403.2,
+    "fill": "#ffffff",
+    "turn": {
+     "deg": -4,
+     "cx": 662.4,
+     "cy": 873.6
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 23.04,
+     "y": 7.68
+    }
+   },
+   {
+    "op": "photo",
+    "slot": 0,
+    "x": 470.4,
+    "y": 681.6,
+    "w": 384,
+    "h": 384,
+    "turn": {
+     "deg": -4,
+     "cx": 662.4,
+     "cy": 873.6
+    }
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 4.32,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1195.68,
+    "w": 960,
+    "h": 4.32,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 4.32,
+    "h": 1200,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 955.68,
+    "y": 0,
+    "w": 4.32,
+    "h": 1200,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 96,
+    "y": 134.4,
+    "w": 401.34,
+    "h": 69.12
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 96,
+    "y": 335.88,
+    "size": 107.52,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 96,
+    "y": 456.31,
+    "size": 107.52,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "ÄRGER",
+    "x": 96,
+    "y": 576.73,
+    "size": 107.52,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 96,
+    "y": 632.26,
+    "size": 38.4,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 96,
+    "y": 680.26,
+    "size": 38.4,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Gültig bis 31.12.2026",
+    "x": 96,
+    "y": 722.75,
+    "size": 27.84,
+    "weight": 600,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0,
+    "alpha": 0.88
+   },
+   {
+    "op": "circle",
+    "cx": 220.8,
+    "cy": 955.2,
+    "r": 124.8,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 220.8,
+     "cy": 955.2
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 23.04,
+     "y": 7.68
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 220.8,
+    "y": 937.72,
+    "size": 24,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 149.76,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 220.8,
+     "cy": 955.2
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 220.8,
+    "y": 990.44,
+    "size": 55.68,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 209.66,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 220.8,
+     "cy": 955.2
+    }
+   }
+  ]
+ },
+ "ad googlePortrait cutout": {
+  "width": 960,
+  "height": 1200,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 1200,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "cutout",
+    "x": 288,
+    "y": 595.2,
+    "w": 686.4,
+    "h": 619.2,
+    "anchor": "right-bottom"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 4.32,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 1195.68,
+    "w": 960,
+    "h": 4.32,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 4.32,
+    "h": 1200,
+    "fill": "#121212"
+   },
+   {
+    "op": "rect",
+    "x": 955.68,
+    "y": 0,
+    "w": 4.32,
+    "h": 1200,
+    "fill": "#121212"
+   },
+   {
+    "op": "logo",
+    "x": 96,
+    "y": 134.4,
+    "w": 401.34,
+    "h": 69.12
+   },
+   {
+    "op": "text",
+    "text": "KÖFTE",
+    "x": 96,
+    "y": 335.88,
+    "size": 107.52,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "CLASSIC",
+    "x": 96,
+    "y": 456.31,
+    "size": 107.52,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "MENÜ",
+    "x": 96,
+    "y": 576.73,
+    "size": 107.52,
+    "weight": 900,
+    "color": "#d92423",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Köfte im Brot + Pommes +",
+    "x": 96,
+    "y": 632.26,
+    "size": 38.4,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "text",
+    "text": "Getränk nach Wahl",
+    "x": 96,
+    "y": 680.26,
+    "size": 38.4,
+    "weight": 650,
+    "color": "#121212",
+    "align": "left",
+    "maxWidth": 633.6,
+    "tracking": 0
+   },
+   {
+    "op": "circle",
+    "cx": 220.8,
+    "cy": 955.2,
+    "r": 124.8,
+    "fill": "#d92423",
+    "turn": {
+     "deg": -8,
+     "cx": 220.8,
+     "cy": 955.2
+    },
+    "shadow": {
+     "color": "rgba(0, 0, 0, 0.28)",
+     "blur": 23.04,
+     "y": 7.68
+    }
+   },
+   {
+    "op": "text",
+    "text": "NUR",
+    "x": 220.8,
+    "y": 923.43,
+    "size": 24,
+    "weight": 800,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 149.76,
+    "tracking": 0.08,
+    "turn": {
+     "deg": -8,
+     "cx": 220.8,
+     "cy": 955.2
+    }
+   },
+   {
+    "op": "text",
+    "text": "11,90 €",
+    "x": 220.8,
+    "y": 976.16,
+    "size": 55.68,
+    "weight": 900,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 209.66,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 220.8,
+     "cy": 955.2
+    }
+   },
+   {
+    "op": "text",
+    "text": "statt 14,20 €",
+    "x": 220.8,
+    "y": 1004.73,
+    "size": 23.04,
+    "weight": 750,
+    "color": "#fbf1dc",
+    "align": "center",
+    "maxWidth": 199.68,
+    "tracking": 0,
+    "turn": {
+     "deg": -8,
+     "cx": 220.8,
+     "cy": 955.2
+    }
+   }
+  ]
+ },
+ "logo logoSquare": {
+  "width": 1200,
+  "height": 1200,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 1200,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "logo",
+    "x": 120,
+    "y": 517.33,
+    "w": 960,
+    "h": 165.33
+   }
+  ]
+ },
+ "logo logoSquare mark": {
+  "width": 1200,
+  "height": 1200,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 1200,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "mark",
+    "x": 168,
+    "y": 120,
+    "w": 864,
+    "h": 960
+   }
+  ]
+ },
+ "logo logoWide": {
+  "width": 1200,
+  "height": 300,
+  "ops": [
+   {
+    "op": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 300,
+    "fill": "#fbf1dc"
+   },
+   {
+    "op": "logo",
+    "x": 120,
+    "y": 67.33,
+    "w": 960,
+    "h": 165.33
+   }
+  ]
+ }
+}

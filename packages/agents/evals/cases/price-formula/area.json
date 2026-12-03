@@ -1,0 +1,1 @@
+{ "title": "Preisformel", "agent": "sortiment", "description": "Preis aus dem Einkaufspreis (priceFormula.ts): Brutto-EK × Faktor + Zahlungskosten, aufgerundet auf ,00/,50/,90; ein Netto-EK erst plus MwSt., nie die MwSt. doppelt. Das System rechnet, Usta nie; fehlen die Kosten, fragt Usta nach dem EK." }

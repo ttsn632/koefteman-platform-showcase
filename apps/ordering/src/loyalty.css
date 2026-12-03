@@ -1,0 +1,56 @@
+.loyalty-panel{display:grid;gap:10px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.loyalty-title{margin:0;font-size:10px;font-weight:800;letter-spacing:.11em}
+.loyalty-guest{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
+.loyalty-redeem{width:100%}
+/* Stamp cards (template "Mein Konto → Meine Erfolge"): a progress ring, the name, what is left and the reward as a
+   badge, the rule below. Every colour and shape comes from the theme's --loyalty-* tokens (shop-v2.css, themes/*.css);
+   data-accent picks the card's accent. Large in the account, compact in the cart and the checkout. */
+.loyalty-card{--lc-accent:var(--loyalty-accent-1);--lc-badge-bg:var(--loyalty-badge-bg-1);--lc-badge-ink:var(--loyalty-badge-ink-1);display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-top:var(--loyalty-edge) solid var(--lc-accent);border-radius:var(--r-card);background:var(--loyalty-card-bg);color:var(--ink);box-shadow:var(--loyalty-card-shadow)}
+.loyalty-card[data-accent="2"]{--lc-accent:var(--loyalty-accent-2);--lc-badge-bg:var(--loyalty-badge-bg-2);--lc-badge-ink:var(--loyalty-badge-ink-2)}
+.loyalty-card[data-accent="3"]{--lc-accent:var(--loyalty-accent-3);--lc-badge-bg:var(--loyalty-badge-bg-3);--lc-badge-ink:var(--loyalty-badge-ink-3)}
+.loyalty-card[data-accent="4"]{--lc-accent:var(--loyalty-accent-4);--lc-badge-bg:var(--loyalty-badge-bg-4);--lc-badge-ink:var(--loyalty-badge-ink-4)}
+.loyalty-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.loyalty-card .loyalty-description{color:var(--ink)}
+.loyalty-card-main{display:flex;align-items:center;gap:16px}
+.loyalty-card-text{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.loyalty-card-name{font:var(--loyalty-name-font);letter-spacing:var(--loyalty-name-tracking);text-transform:var(--loyalty-name-case);overflow-wrap:anywhere}
+.loyalty-card .loyalty-remaining{color:var(--muted);font-size:14px;line-height:1.35}
+.loyalty-badge{padding:4px 10px;border-radius:var(--r-pill);background:var(--lc-badge-bg);color:var(--lc-badge-ink);font-size:14px;font-weight:800;line-height:1.35}
+.loyalty-ring{position:relative;flex:none;width:112px;height:112px}
+.loyalty-ring svg{display:block;width:100%;height:100%}
+.loyalty-ring circle{fill:none;stroke-width:18}
+.loyalty-ring-track{stroke:var(--loyalty-track)}
+.loyalty-ring-arc{stroke:var(--lc-accent);stroke-linecap:var(--loyalty-ring-cap)}
+.loyalty-ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.loyalty-ring-label strong{font-size:26px;font-weight:800;line-height:1;letter-spacing:-.01em}
+.loyalty-ring-label span{max-width:72px;margin-top:4px;overflow:hidden;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.06em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+/* Full card: the reward is ready. */
+.loyalty-card.is-full{gap:10px;border:0;background:var(--loyalty-full-bg);color:var(--loyalty-full-ink);box-shadow:none}
+.loyalty-card.is-full p,.loyalty-card.is-full .loyalty-remaining,.loyalty-card.is-full .loyalty-description,.loyalty-card.is-full .loyalty-choice p{color:var(--loyalty-full-muted)}
+.loyalty-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.loyalty-full-badge{flex:none;padding:3px 10px;border-radius:var(--r-pill);background:var(--loyalty-full-badge-bg);color:var(--loyalty-full-badge-ink);font-size:12px;font-weight:800;letter-spacing:.04em}
+.loyalty-panel .loyalty-card.is-full .loyalty-redeem{min-height:44px;border:0;border-radius:var(--r-pill);background:var(--loyalty-full-action-bg);color:var(--loyalty-full-action-ink);-webkit-text-fill-color:var(--loyalty-full-action-ink);font-size:13px;font-weight:800;letter-spacing:.05em}
+.loyalty-panel .loyalty-card.is-full .loyalty-redeem:hover:not(:disabled){background:var(--loyalty-full-action-bg);color:var(--loyalty-full-action-ink);-webkit-text-fill-color:var(--loyalty-full-action-ink);filter:brightness(.92)}
+.loyalty-panel .loyalty-card.is-full .loyalty-redeem:focus-visible{outline-color:var(--loyalty-full-ink)}
+/* Compact (cart, checkout): smaller ring and type. */
+.loyalty-panel.is-compact .loyalty-card{gap:10px;padding:12px}
+.loyalty-panel.is-compact .loyalty-card-main{gap:12px}
+.loyalty-panel.is-compact .loyalty-ring{width:72px;height:72px}
+.loyalty-panel.is-compact .loyalty-ring-label strong{font-size:17px}
+.loyalty-panel.is-compact .loyalty-ring-label span{display:none}
+.loyalty-panel.is-compact .loyalty-card-name{font-size:15px}
+.loyalty-panel.is-compact .loyalty-card .loyalty-remaining,.loyalty-panel.is-compact .loyalty-badge{font-size:12px}
+.loyalty-panel.is-compact .loyalty-card p{font-size:11px}
+.loyalty-panel.is-large{gap:14px}
+.loyalty-reward-tag{display:inline-block;margin-top:4px;color:var(--ink);font-size:9px;font-weight:800;letter-spacing:.08em}
+.account-loyalty{margin-bottom:28px}
+.account-loyalty .loyalty-panel{margin:0;padding:0;border:0}
+.loyalty-fixed-quantity{font-size:10px;font-weight:800;letter-spacing:.08em}
+.loyalty-conditions{font-style:italic}
+.loyalty-choice{display:grid;gap:6px}
+.loyalty-guest-cards{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.loyalty-guest-cards li{display:grid;gap:4px;font-size:12px}
+.loyalty-guest-cards p{margin:0;color:var(--muted);font-size:11px;line-height:1.4}
+.loyalty-account{display:block;width:100%;line-height:44px;text-align:center;text-decoration:none}
+.loyalty-note{margin:0;color:var(--muted);font-size:11px;line-height:1.4}
+.loyalty-terms-link{color:inherit;font-size:11px;text-decoration:underline}

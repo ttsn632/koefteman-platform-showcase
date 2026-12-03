@@ -1,0 +1,244 @@
+/* Order boards (Operations.tsx): the orders list, and the kitchen and delivery boards in the operating mode. */
+
+/* Connection state in the page head (v2 live line): a dot and a short muted word; amber while it polls, red when stale. */
+.live-indicator { display: inline-flex; align-items: center; gap: 6px; flex: none; color: var(--color-text-muted); font-weight: var(--font-weight-regular); white-space: nowrap; }
+.live-indicator i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-ok); }
+.live-indicator.connecting i { background: var(--color-line-strong); }
+.live-indicator.polling { color: var(--color-warn); }
+.live-indicator.polling i { background: var(--color-warn); }
+.live-indicator.stale { color: var(--color-danger); }
+.live-indicator.stale i { background: var(--color-danger); }
+
+/* Waiting time; red from 20 minutes on */
+.order-age { display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 1px var(--space-2); border-radius: var(--radius-pill); background: transparent; box-shadow: inset 0 0 0 1px var(--color-line-strong); color: var(--color-text); font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.order-age.late { background: var(--color-danger-bg); box-shadow: inset 0 0 0 1px var(--color-danger-line); color: var(--color-danger); }
+.order-card-top .order-age { font-size: var(--font-size-sm); }
+
+/* Cards waiting for someone on this board pulse with a red border (reduced motion: a thicker border instead). */
+.alert-pending { border-color: var(--color-alarm) !important; box-shadow: 0 0 0 1px var(--color-alarm); animation: card-pulse var(--d-pulse) var(--ease-in-out) infinite; }
+@keyframes card-pulse { 50% { box-shadow: 0 0 0 1px var(--color-alarm), 0 0 0 6px color-mix(in srgb, var(--color-alarm) 20%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .alert-pending { animation: none; box-shadow: 0 0 0 2px var(--color-alarm), 0 0 0 5px color-mix(in srgb, var(--color-alarm) 22%, transparent); } }
+
+/* Orders list (counter, owner); .order-list and .order-card also serve the notification log and the legal texts. */
+.orders-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
+.orders-page .page-header-actions .tbl-search { flex: 0 0 240px; }
+.order-list { display: grid; gap: var(--space-3); }
+.order-card { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: var(--radius-md); overflow: hidden; }
+.order-card-main { position: relative; display: block; width: 100%; margin: 0; padding: var(--space-4); border: 0; border-radius: 0; background: transparent; color: var(--color-text); font-weight: var(--font-weight-regular); text-align: left; }
+.order-card-main:hover:not(:disabled) { background: var(--color-hover); }
+.order-card-top { display: flex; justify-content: space-between; gap: var(--space-3); align-items: flex-start; }
+.order-card-top > div { display: grid; gap: var(--space-1); min-width: 0; }
+.order-card-top > div > strong { font-size: var(--font-size-body); font-weight: var(--font-weight-bold); }
+.order-card-top > div > span, .order-card-summary span { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.order-card-summary { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-6) 0 0; }
+.order-card-summary strong { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); line-height: var(--line-height-base); }
+.order-items { display: grid; gap: var(--space-3); }
+.order-item { display: flex; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-line); }
+.order-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.order-item > div { display: grid; gap: var(--space-2); justify-items: start; min-width: 0; }
+.order-item > div > strong { font-size: var(--font-size-md); }
+.order-options { display: grid; gap: var(--space-1); justify-self: stretch; }
+.order-option { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); align-items: baseline; padding-left: var(--space-3); font-size: var(--font-size-sm); color: var(--color-text); }
+.order-option::before { content: '–'; position: absolute; left: 0; color: var(--color-text-muted); }
+.order-option > small { font-weight: var(--font-weight-bold); white-space: nowrap; }
+.order-component { display: grid; gap: var(--space-1); }
+.order-component-options, .order-component > .order-removed { padding-left: var(--space-4); }
+.item-preparation-note { display: grid; gap: 2px; justify-self: stretch; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-warn); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--color-warn-bg); }
+.item-preparation-note small { font-weight: var(--font-weight-bold); color: var(--color-warn); }
+.item-preparation-note strong { font-size: var(--font-size-md); overflow-wrap: anywhere; }
+.order-note, .delivery-address { display: grid; gap: var(--space-1); margin-top: var(--space-3); padding: var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-panel); }
+.order-note small, .delivery-address small, .order-meta small { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--color-text-muted); }
+.order-note strong, .delivery-address strong { font-size: var(--font-size-md); }
+.delivery-address span { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.order-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-3); }
+.order-meta > div { display: grid; gap: 2px; align-content: start; padding: var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-md); }
+.order-meta strong { font-size: var(--font-size-md); }
+.order-meta span, .order-meta a { font-size: var(--font-size-sm); color: var(--color-text-muted); overflow-wrap: anywhere; }
+.order-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.notice .order-actions { margin-top: 0; }
+
+/* Rows of the orders list: number, customer and status on the first line; time, age, type and payment, total on the
+   second. Rows waiting for someone on this board pulse with an alarm edge. */
+.orders-split.is-split { display: grid; grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: start; }
+.order-rows { display: grid; margin: 0; padding: 0; list-style: none; background: var(--color-panel); border: 1px solid var(--color-line); border-radius: var(--radius-md); overflow: hidden; }
+.order-rows > li + li { border-top: 1px solid var(--color-line-subtle); }
+.order-rows-empty { display: block; }
+.order-rows-empty .empty-state { margin-top: 0; }
+/* v2 row: number, customer and total on the first line; status, type, time, age and payment on the second. */
+.order-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'number customer total' 'meta meta meta'; align-items: baseline; gap: 6px var(--space-2); width: 100%; margin: 0; padding: var(--space-3) 14px; border: 0; border-radius: 0; background: transparent; color: var(--color-text); font-weight: var(--font-weight-regular); text-align: left; }
+.order-row:hover:not(:disabled) { background: var(--color-hover); }
+.order-row.selected, .order-row.selected:hover:not(:disabled) { background: color-mix(in srgb, var(--color-accent-soft) 70%, var(--color-panel)); box-shadow: inset 2px 0 0 var(--color-accent); }
+.order-row-number { grid-area: number; font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.order-row-customer { grid-area: customer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.order-row-meta { grid-area: meta; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); min-width: 0; color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); }
+.order-row-meta > :last-child:not(.order-age):not(.badge) { margin-left: auto; }
+.order-row-meta .order-age { font-size: var(--font-size-sm); }
+.order-row-total { grid-area: total; justify-self: end; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.order-row-payment.pay-ok { color: var(--color-ok); font-weight: var(--font-weight-semibold); }
+.order-row-payment.pay-danger { color: var(--color-danger); font-weight: var(--font-weight-semibold); }
+.order-row-print { padding: 0 var(--space-5) var(--space-3); }
+.order-row-print .notice { margin: 0; }
+.order-row.needs-attention { box-shadow: inset 4px 0 0 var(--color-alarm); animation: row-pulse var(--d-pulse) var(--ease-in-out) infinite; }
+.order-row.needs-attention.selected { box-shadow: inset 4px 0 0 var(--color-alarm); }
+@keyframes row-pulse { 50% { background: color-mix(in srgb, var(--color-alarm) 10%, var(--color-panel)); } }
+@media (prefers-reduced-motion: reduce) { .order-row.needs-attention { animation: none; background: color-mix(in srgb, var(--color-alarm) 8%, var(--color-panel)); } }
+
+/* Detail of the chosen order: beside the list (stays in view while the list scrolls) or in a sheet on a phone. */
+.order-detail { position: sticky; top: 0; max-height: calc(100dvh - var(--topbar-height) - var(--space-6) - var(--space-6)); overflow-y: auto; overscroll-behavior: contain; padding: 18px var(--space-5) var(--space-5); background: var(--color-panel); border: 1px solid var(--color-line); border-radius: var(--radius-md); }
+.order-detail-body { display: grid; gap: var(--space-4); }
+.order-detail-body > .notice, .order-detail-body > .order-note, .order-detail-body > .order-actions { margin: 0; }
+/* v2: the next step is the wide primary button of the detail, the others sit beside it. */
+.order-detail-body > .order-actions { padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-line); }
+.order-detail-body > .order-actions > .btn-primary { flex: 1; }
+.order-detail-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-2) var(--space-4); }
+.order-detail-head > div:first-child { display: grid; gap: var(--space-1); min-width: 0; }
+.order-detail-head h2 { margin: 0; font: var(--font-weight-semibold) var(--t-title) var(--font-sans); letter-spacing: var(--tr-title); font-variant-numeric: tabular-nums; }
+.order-detail-head > div:first-child > span { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.order-detail-state { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.order-detail-state .order-age { font-size: var(--font-size-sm); }
+.order-detail-section { display: grid; gap: var(--space-1); align-content: start; min-width: 0; }
+.order-detail-section h3 { margin: 0 0 var(--space-2); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); color: var(--color-text-muted); }
+.order-detail-section > span, .order-detail-section > a { font-size: var(--font-size-md); color: var(--color-text-muted); overflow-wrap: anywhere; }
+.order-detail-section > a { color: var(--color-accent-text); }
+.order-detail-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-line); }
+.order-detail-address { display: grid; gap: 2px; margin-top: var(--space-2); color: var(--color-text); }
+.order-detail-address small { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--color-text-muted); }
+.order-total { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-line); font-weight: var(--font-weight-semibold); }
+.order-total strong { font-size: var(--font-size-body); font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; }
+.order-sheet .sheet-body { padding-top: var(--space-4); }
+
+/* Boards: three lanes that share the width (an iPad in landscape fits all three). Each lane is its own tinted column
+   with a head in the lane's status colour that stays in view while the board scrolls; cards sit apart inside it. */
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); align-items: stretch; margin-top: var(--space-4); }
+.board-lane { display: grid; gap: var(--space-4); align-content: start; min-width: 0; padding: 0 var(--space-3) var(--space-4); background: var(--color-lane); border: 1px solid var(--color-line); border-radius: var(--radius-md); }
+.board-lane-head { position: sticky; top: calc(-1 * var(--space-6)); z-index: 1; display: flex; align-items: center; gap: var(--space-2); margin: 0 calc(-1 * var(--space-3)); padding: var(--space-3) var(--space-4); background: var(--color-lane); border-top: 4px solid var(--lane-color, var(--color-line-strong)); border-bottom: 1px solid var(--color-line); border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.board-lane-head strong { font-size: var(--font-size-md); font-weight: var(--font-weight-bold); }
+.board-lane-head span { display: grid; place-items: center; min-width: 26px; height: 26px; margin-left: auto; padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--color-panel); border: 1px solid var(--color-line-strong); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; }
+.board-stack { display: grid; gap: var(--space-5); }
+
+/* Delivery: one list at a time, chosen with three large buttons (label over count, so they fit a phone side by side);
+   the chosen list fills the width, in columns where there is room. */
+.delivery-lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; margin-top: var(--space-4); }
+.delivery-lanes button { flex-direction: column; gap: var(--space-1); min-height: 72px; padding: var(--space-2) var(--space-1); font-size: var(--font-size-md); }
+.delivery-lanes button > span:first-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.delivery-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: var(--space-5); align-items: start; margin-top: var(--space-5); }
+
+/* Kitchen ticket and driver card share the card frame; a coloured edge shows the lane's status. Long German product
+   names break at syllables (hyphens with lang="de"), only a word longer than the card breaks anywhere. */
+.ticket { grid-template-columns: minmax(0, 1fr); hyphens: auto; }
+.ticket, .dcard { display: grid; gap: var(--space-3); min-width: 0; padding: var(--space-5); background: var(--color-panel); border: 1px solid var(--color-line-strong); border-left: 4px solid var(--lane-color, var(--color-line-strong)); border-radius: var(--radius-md); }
+.status-new { --lane-color: var(--color-status-new); }
+.status-confirmed { --lane-color: var(--color-status-confirmed); }
+.status-in_preparation { --lane-color: var(--color-status-preparing); }
+.status-ready { --lane-color: var(--color-status-ready); }
+.status-picked_up { --lane-color: var(--color-status-preparing); }
+.status-delivered { --lane-color: var(--color-status-done); }
+.ticket-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
+.ticket-number { margin-right: auto; font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-tight); font-variant-numeric: tabular-nums; }
+.ticket-head .order-age { font-size: var(--font-size-md); }
+/* The payment badge (kitchenPaymentBadge): larger than a status pill, read across the kitchen; a long label wraps in a narrow lane. */
+.ticket-pay { min-width: 0; max-width: 100%; }
+.ticket-pay .badge { min-height: 26px; padding: 3px 10px; font-size: var(--font-size-md); font-weight: var(--font-weight-bold); white-space: normal; overflow-wrap: break-word; }
+.ticket-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); overflow-wrap: break-word; }
+.ticket-meta > * { min-width: 0; }
+.ticket-meta, .dcard-sub { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.dcard-sub { overflow-wrap: anywhere; }
+.ticket-meta b { color: var(--color-text); font-weight: var(--font-weight-semibold); }
+.ticket-items { display: grid; gap: var(--space-3); margin: 0; padding: var(--space-3) 0 0; border-top: 1px solid var(--color-line); list-style: none; }
+.ticket-items > li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: var(--space-1); font-size: var(--font-size-lg); line-height: var(--line-height-tight); }
+.ticket-items > li > div { display: grid; gap: var(--space-1); justify-items: start; min-width: 0; }
+.ticket-items strong { font-weight: var(--font-weight-bold); overflow-wrap: break-word; }
+.ticket-qty { font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; }
+/* The ingredients as bullets (Operations.tsx ticketBullets): chosen options muted, "ohne X" red; the marker takes the colour. */
+.ticket-options { display: grid; gap: 2px; margin: 0; padding: 0 0 0 1.25em; list-style: disc; color: var(--color-text-muted); font-size: var(--font-size-md); font-weight: var(--font-weight-medium); line-height: var(--line-height-base); }
+.ticket-options > li { padding-left: 0.15em; overflow-wrap: break-word; }
+.ticket-components { display: grid; gap: var(--space-1); margin: 0; padding: 0 0 0 var(--space-3); border-left: 2px solid var(--color-line); list-style: none; font-size: var(--font-size-md); }
+.ticket-components > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: var(--font-size-md); line-height: var(--line-height-base); }
+.ticket-components strong { font-weight: var(--font-weight-semibold); }
+/* "ohne X": a deselected preselected option (migration 202611092101), so the grill does not put it on. */
+.ticket-removed { color: var(--color-danger); font-size: var(--font-size-md); font-weight: var(--font-weight-bold); line-height: var(--line-height-base); overflow-wrap: break-word; }
+.order-option-removed { color: var(--color-danger); font-weight: var(--font-weight-bold); }
+.ticket-mod { padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--color-warn-bg); color: var(--color-warn); font-size: var(--font-size-md); font-weight: var(--font-weight-bold); line-height: var(--line-height-base); overflow-wrap: break-word; }
+.ticket-note { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-warn); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--color-warn-bg); font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); overflow-wrap: break-word; }
+.ticket-note small { color: var(--color-warn); font-weight: var(--font-weight-bold); }
+.ticket-summary { padding-top: var(--space-2); border-top: 1px solid var(--color-line); font-weight: var(--font-weight-semibold); overflow-wrap: break-word; }
+.ticket-action { display: grid; gap: var(--space-2); margin-top: var(--space-1); }
+.ticket .order-payment-alert, .dcard .order-payment-alert { margin: 0; }
+.status-ready.ticket { gap: var(--space-2); }
+
+/* Preparation time chooser on a kitchen ticket */
+.eta-chooser { container-type: inline-size; display: grid; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-line); }
+.eta-presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5em, 1fr)); gap: var(--space-2); }
+.eta-presets input { margin: 0; min-height: var(--control-height); }
+.eta-confirm { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); }
+/* A narrow card puts "Abbrechen" under "Zubereitung starten" rather than cutting the label off. */
+@container (max-width: 280px) { .eta-confirm { grid-template-columns: minmax(0, 1fr); } }
+.eta-confirm .btn { min-width: 0; white-space: normal; }
+
+/* Driver card: the address is the largest element, cash to collect right under it. */
+.dcard-address { display: grid; gap: 2px; font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-tight); overflow-wrap: anywhere; }
+.dcard-address span { color: var(--color-text-muted); font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); letter-spacing: 0; }
+.dcard-cash { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-warn-bg); border: 1px solid var(--color-warn-line); color: var(--color-warn); font-weight: var(--font-weight-bold); }
+.dcard-cash strong { color: var(--color-text); font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; }
+.dcard-paid { padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-panel); color: var(--color-text-muted); font-weight: var(--font-weight-semibold); }
+.dcard-paid.paid { background: var(--color-ok-bg); border-color: var(--color-ok-line); color: var(--color-ok); }
+.dcard-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--space-2); }
+.dcard-details-toggle { justify-self: start; min-height: var(--control-height-sm); padding: 0; border: 0; background: transparent; color: var(--color-text-muted); font-weight: var(--font-weight-semibold); text-decoration: underline; text-underline-offset: 3px; }
+.dcard-details-toggle:hover:not(:disabled) { background: transparent; color: var(--color-text); }
+.dcard-details { display: grid; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-line); }
+.dcard-details .order-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+.status-delivered.dcard { gap: var(--space-2); padding: var(--space-4); box-shadow: none; }
+.status-delivered .dcard-address { font-size: var(--font-size-lg); }
+.delivery-seen { display: inline-grid; place-items: center; color: var(--color-text-muted); }
+
+/* An iPad in portrait (820 px): the three kitchen lanes still share the width without scrolling sideways; lanes and
+   cards give up some padding instead. */
+@media (max-width: 900px) {
+  .board.kitchen-board { gap: var(--space-3); }
+  .kitchen-board .board-lane { padding: 0 var(--space-2) var(--space-3); }
+  .kitchen-board .board-lane-head { margin: 0 calc(-1 * var(--space-2)); padding: var(--space-3); }
+  .kitchen-board .ticket { padding: var(--space-3); }
+}
+@media (max-width: 640px) {
+  .order-meta, .order-detail-facts { grid-template-columns: 1fr; }
+  .order-actions { display: grid; }
+  .order-actions .btn { width: 100%; }
+  .orders-page .page-header-actions .tbl-search { flex: 1 1 auto; }
+  /* Phones: one column, lanes stacked in their order; the lane frame gives way to the full card width, the head stays as
+     a coloured divider (not sticky: the page scrolls under a header of varying height). */
+  .board, .board.kitchen-board { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); overflow: visible; }
+  .board-lane { padding: 0; background: transparent; border: 0; }
+  .board-lane-head { position: static; margin: 0; border: 1px solid var(--color-line); border-top: 4px solid var(--lane-color, var(--color-line-strong)); border-radius: var(--radius-md); }
+  .eta-confirm { grid-template-columns: 1fr; }
+}
+
+/* Same card and filter look for the notification log and the legal texts (NotificationSettings, LegalSettings). */
+.order-filters:not(.segmented) { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: 2px; }
+.order-filters:not(.segmented) button { flex: none; min-height: var(--control-height-sm); padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--color-panel); color: var(--color-text-muted); border: 1px solid var(--color-line-strong); white-space: nowrap; }
+.order-filters:not(.segmented) button:hover:not(:disabled) { background: var(--color-hover); color: var(--color-text); }
+.order-filters:not(.segmented) button.active { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); }
+.order-status { display: inline-flex; align-items: center; flex: none; min-height: 20px; padding: 0 7px; border-radius: var(--radius-pill); background: transparent; box-shadow: inset 0 0 0 1px var(--color-line-strong); color: var(--color-text-muted); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); white-space: nowrap; }
+.notification-failed .order-status { background: var(--color-danger-bg); box-shadow: inset 0 0 0 1px var(--color-danger-line); color: var(--color-danger); }
+.notification-sent .order-status { background: var(--color-ok-bg); box-shadow: inset 0 0 0 1px var(--color-ok-line); color: var(--color-ok); }
+.notification-retrying .order-status, .notification-pending .order-status { background: var(--color-warn-bg); box-shadow: inset 0 0 0 1px var(--color-warn-line); color: var(--color-warn); }
+.ops-empty { margin-top: var(--space-4); padding: var(--space-8); border: 1px dashed var(--color-line-strong); border-radius: var(--radius-md); text-align: center; color: var(--color-text-muted); }
+
+/* VAT contained in the total (docs/MWST_AUSWEIS.md) */
+.order-fee { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-3); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.order-vat { display: grid; gap: 2px; margin: var(--space-2) 0 0; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.order-vat > div { display: flex; justify-content: space-between; gap: var(--space-3); }
+.order-vat dt, .order-vat dd { margin: 0; }
+.order-vat dd { font-variant-numeric: tabular-nums; }
+
+/* The cash-register receipt in the order detail (OrderReceipt.tsx): status lines, then link and QR to show the customer. */
+.order-receipt { display: grid; gap: var(--space-2); margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-line); font-size: var(--font-size-sm); }
+.order-receipt-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); min-width: 0; }
+.order-receipt-line > span { min-width: 0; overflow-wrap: anywhere; }
+.order-receipt-line > small { flex-basis: 100%; color: var(--color-text-muted); }
+.order-receipt-digital { display: grid; justify-items: start; gap: var(--space-2); }
+.order-receipt-digital img { width: 132px; height: 132px; padding: var(--space-2); background: var(--color-code-plate); border: 1px solid var(--color-line); border-radius: var(--radius-sm); }
+.order-receipt-digital small { color: var(--color-text-muted); }
+.order-receipt-tse summary { cursor: pointer; color: var(--color-text-muted); }
+.order-receipt-tse dl { display: grid; gap: 2px; margin: var(--space-2) 0 0; }
+.order-receipt-tse dl > div { display: flex; justify-content: space-between; gap: var(--space-3); min-width: 0; }
+.order-receipt-tse dt, .order-receipt-tse dd { margin: 0; overflow-wrap: anywhere; }

@@ -1,0 +1,42 @@
+{
+  "name": "@koefteman/agents",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "eval": "node evals/run.mjs"
+  },
+  "exports": {
+    "./model": "./src/model.ts",
+    "./config": "./src/config.ts",
+    "./anthropic": "./src/anthropic.ts",
+    "./vertex": "./src/vertex.ts",
+    "./provider": "./src/provider.ts",
+    "./kitchen": "./src/kitchen.ts",
+    "./sortiment": "./src/sortiment.ts",
+    "./belege": "./src/belege.ts",
+    "./hours": "./src/hours.ts",
+    "./stats": "./src/stats.ts",
+    "./staff-time": "./src/staffTime.ts",
+    "./haccp": "./src/haccp.ts",
+    "./allergen-list": "./src/allergenList.ts",
+    "./menu-import": "./src/menuImport.ts",
+    "./answer-format": "./src/answerFormat.ts",
+    "./answer-stream": "./src/answerStream.ts",
+    "./eval-candidate": "./src/evalCandidate.ts",
+    "./mail": "./src/mail.ts",
+    "./mail-questions": "./src/mailQuestions.ts",
+    "./letters": "./src/letters.ts",
+    "./banner-photo": "./src/bannerPhoto.ts",
+    "./banner-photo-prompt": "./src/bannerPhotoPrompt.ts",
+    "./usta-change": "./src/ustaChange.ts",
+    "./promotions": "./src/promotions.ts",
+    "./loyalty": "./src/loyalty.ts",
+    "./delivery": "./src/delivery.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.131.0",
+    "@koefteman/knowledge": "workspace:*",
+    "@koefteman/privacy": "workspace:*"
+  }
+}

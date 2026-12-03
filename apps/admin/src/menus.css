@@ -1,0 +1,146 @@
+/* Menüs / Combos (MenuCatalog.tsx): the list of menus and the editor sheet with its slots. The editor reuses the
+   option group editor's layout (option-groups.css). Tokens only. */
+.menus-page > .notice { margin-top: var(--space-4); }
+.menus-list { padding: 0; overflow: hidden; }
+.menus-list .empty-state { margin: var(--space-5); }
+.menus-list .list-row-meta { white-space: normal; }
+.menu-thumb { display: grid; place-items: center; flex: none; width: 44px; height: 44px; overflow: hidden; border-radius: var(--radius-md); background: var(--color-panel); box-shadow: inset 0 0 0 1px var(--color-line); color: var(--color-text-muted); }
+.menu-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.menu-thumb.large { width: 72px; height: 72px; }
+.menu-sold-out { display: block; margin-top: var(--space-1); color: var(--color-warn); font-weight: var(--font-weight-semibold); }
+.menu-sold-out.blocked { color: var(--color-danger); }
+.menu-row-switches { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+.menu-image-field { display: flex; align-items: flex-start; gap: var(--space-3); min-width: 0; }
+.menu-image-field > .field { flex: 1; }
+.menu-slot { display: grid; gap: var(--space-3); min-width: 0; margin: 0; padding: var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-panel); }
+.menu-slot-head { display: flex; align-items: flex-end; gap: var(--space-3); min-width: 0; }
+.menu-slot-name { flex: 1; }
+.menu-slot-number { display: grid; place-items: center; flex: none; width: var(--control-height); height: var(--control-height); border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-on-primary); font-weight: var(--font-weight-semibold); }
+.menu-slot > .segmented { justify-self: start; }
+.menu-slot-rules { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+.menu-item-sold-out td > strong { color: var(--color-text-muted); text-decoration: line-through; }
+@media (max-width: 640px) {
+  .menus-page .list-row { flex-wrap: wrap; }
+  .menu-row-switches { justify-content: flex-start; padding: 0 var(--space-4) var(--space-3); }
+  .menu-slot { padding: var(--space-3); }
+  .menu-slot-head { flex-wrap: wrap; }
+  .menu-slot-head .option-row-actions { width: 100%; justify-content: flex-start; }
+}
+/* The menu banner (MenuBannerField.tsx): previews of both crops, the crop frame with the image dragged inside it. */
+.menu-banner { display: grid; gap: var(--space-3); min-width: 0; }
+.menu-banner-previews { display: grid; grid-template-columns: 16fr 12fr; gap: var(--space-3); align-items: start; }
+.menu-banner-preview { display: grid; gap: var(--space-2); min-width: 0; margin: 0; }
+.menu-banner-preview figcaption { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.menu-banner-frame { position: relative; display: grid; place-items: center; width: 100%; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-panel); }
+.menu-banner-frame.preset-carousel, .preset-carousel .menu-banner-frame { aspect-ratio: 16 / 9; }
+.menu-banner-frame.preset-card, .preset-card .menu-banner-frame { aspect-ratio: 4 / 3; }
+.menu-banner-preview img { width: 100%; height: 100%; object-fit: cover; }
+.menu-banner-empty { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.menu-banner-crop { display: grid; gap: var(--space-3); min-width: 0; }
+.menu-banner-crop > .segmented { justify-self: start; }
+.menu-banner-crop-frame { max-width: 640px; cursor: grab; touch-action: none; user-select: none; }
+.menu-banner-crop-frame:active { cursor: grabbing; }
+.menu-banner-crop-frame.preset-card { max-width: 480px; }
+.menu-banner-crop-frame img { position: absolute; max-width: none; pointer-events: none; }
+.menu-banner-crop-frame img.menu-banner-blur { inset: -8%; width: 116%; height: 116%; object-fit: cover; filter: blur(16px); }
+.menu-banner-zoom { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); max-width: 640px; }
+.menu-banner-zoom label { display: flex; flex: 1; align-items: center; gap: var(--space-3); min-width: 180px; }
+.menu-banner-zoom input { flex: 1; min-width: 120px; }
+.menu-banner-background { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.menu-banner-background input[type="color"] { width: 44px; height: 32px; padding: 2px; border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-panel); cursor: pointer; }
+.menu-banner-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+@media (max-width: 640px) {
+  .menu-banner-previews { grid-template-columns: 1fr; }
+}
+/* The banner generator (MenuBannerEditor.tsx): its own view with controls and preview, the live canvas previews and the
+   card after saving a new menu. The banner itself is drawn on a canvas (menuBannerCompose.ts), never styled here. */
+.banner-canvas { display: block; width: 100%; height: auto; }
+.banner-canvas.preset-carousel { aspect-ratio: 16 / 9; }
+.banner-canvas.preset-card { aspect-ratio: 4 / 3; }
+.banner-canvas.preset-square { aspect-ratio: 1; }
+.banner-editor { display: grid; gap: var(--space-4); min-width: 0; }
+.banner-editor-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.banner-editor-controls, .banner-editor-preview { display: grid; gap: var(--space-4); min-width: 0; }
+.banner-editor .panel { display: grid; gap: var(--space-3); }
+.banner-colors { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.banner-color { width: var(--control-height); height: var(--control-height); padding: 0; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); cursor: pointer; }
+.banner-color[aria-pressed="true"] { box-shadow: var(--ring); }
+.banner-count { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.banner-photos { display: grid; margin: 0; padding: 0; list-style: none; }
+.banner-photo { display: flex; align-items: center; gap: var(--space-3); min-width: 0; padding: var(--space-2) 0; border-top: 1px solid var(--color-line-subtle); }
+.banner-photo:first-child { border-top: 0; }
+.banner-photo.is-missing .menu-thumb { opacity: 0.5; }
+.banner-photo-text { display: grid; flex: 1; gap: var(--space-1); min-width: 0; }
+.banner-photo-text small { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.banner-photo-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-1); }
+.banner-texts { display: grid; gap: var(--space-3); }
+.banner-shop { display: grid; gap: var(--space-3); margin: 0 auto; padding: var(--space-3); overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); }
+.banner-shop.device-phone { max-width: 360px; }
+.banner-shop-head { display: flex; justify-content: space-between; }
+.banner-shop-head span { width: 72px; height: 12px; border-radius: var(--radius-xs); background: var(--color-line); }
+.banner-shop-head span + span { width: 24px; }
+.banner-shop-cats { display: flex; gap: var(--space-2); overflow: hidden; white-space: nowrap; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.banner-shop-cats i { font-style: normal; }
+.banner-shop-cats .on { color: var(--color-text); font-weight: var(--font-weight-semibold); }
+.banner-shop-row { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; gap: var(--space-3); overflow: hidden; }
+.device-desktop .banner-shop-row { grid-auto-columns: calc((100% - 2 * var(--space-3)) / 3); }
+.banner-shop-card { display: grid; gap: var(--space-1); min-width: 0; margin: 0; }
+.banner-shop-card figcaption { display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--font-size-sm); }
+.banner-shop-card.is-placeholder span { display: block; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); background: var(--color-line-subtle); }
+.banner-shop-empty { display: grid; place-items: center; aspect-ratio: 16 / 9; color: var(--color-text-muted); background: var(--color-line-subtle); }
+/* Carousel, card and square side by side at the same height (widths 16 : 12 : 9). */
+.banner-formats { display: grid; grid-template-columns: 16fr 12fr 9fr; gap: var(--space-3); align-items: start; }
+.banner-formats figure { display: grid; gap: var(--space-2); min-width: 0; margin: 0; }
+.banner-formats figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.banner-nudge { position: fixed; right: var(--space-5); bottom: var(--space-5); z-index: var(--z-popover); display: flex; gap: var(--space-3); width: min(440px, calc(100vw - 2 * var(--space-4)));
+  padding: var(--space-3); border: 1px solid var(--glass-line); border-radius: var(--radius-lg); background: var(--glass-strong); box-shadow: var(--shadow-pop); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.banner-nudge-preview { flex: none; width: 112px; padding: 0; border: 1px solid var(--color-line); border-radius: var(--radius-sm); overflow: hidden; background: none; cursor: pointer; align-self: start; }
+.banner-nudge-body { display: grid; flex: 1; gap: var(--space-1); min-width: 0; }
+.banner-nudge-body p { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.banner-nudge-saved { color: var(--color-ok); font-size: var(--font-size-sm); }
+.banner-nudge-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1); }
+.banner-nudge-close { flex: none; align-self: start; }
+@media (max-width: 960px) {
+  .banner-editor-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .banner-formats { grid-template-columns: 1fr; }
+  .banner-nudge { right: var(--space-4); bottom: var(--space-4); }
+  .banner-photo { flex-wrap: wrap; }
+  .banner-photo-actions { width: 100%; justify-content: flex-start; }
+}
+
+/* Marketing → Werbemittel (AdAssets.tsx, docs/WERBEMITTEL.md): the pack's eight images and its texts. */
+.ad-pack { display: grid; gap: var(--space-4); }
+.ad-hint { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.ad-previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-4); align-items: end; }
+.ad-preview { display: grid; gap: var(--space-2); min-width: 0; margin: 0; }
+.ad-preview-frame { position: relative; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-line-subtle); }
+.ad-preview-frame canvas { display: block; width: 100%; height: 100%; }
+.ad-preview.is-missing .ad-preview-frame { display: grid; place-items: center; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.ad-preview figcaption { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); font-size: var(--font-size-sm); }
+.ad-preview figcaption span { color: var(--color-text-muted); }
+/* The area kept for logo, texts and price; everything around it is the platform's (dimmed). */
+.ad-zone { position: absolute; border: 2px dashed var(--color-accent); box-shadow: 0 0 0 9999px color-mix(in srgb, var(--color-accent) 22%, transparent); pointer-events: none; }
+.ad-zone.is-round { border-radius: 50%; }
+.social-assets { display: grid; gap: var(--space-4); }
+.social-root { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
+.social-folders { display: grid; gap: var(--space-5); padding-left: var(--space-4); border-left: 1px solid var(--color-line); }
+.social-folder { display: grid; gap: var(--space-3); min-width: 0; }
+.social-folder-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); }
+.social-folder-title span { color: var(--color-text-muted); font-weight: var(--font-weight-regular); }
+.social-folder .ad-previews { grid-template-columns: repeat(auto-fill, minmax(120px, 160px)); }
+.social-folder .ad-preview.is-cover { grid-column: span 2; }
+.social-preview .btn { justify-self: start; }
+.ad-copy { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-4); }
+.ad-copy-group { display: grid; gap: var(--space-3); min-width: 0; margin: 0; padding: 0; border: 0; align-content: start; }
+.ad-copy-group legend { margin-bottom: var(--space-2); padding: 0; font-weight: var(--font-weight-semibold); }
+.ad-copy-field .field-label { display: flex; justify-content: space-between; gap: var(--space-2); }
+.ad-count { color: var(--color-text-muted); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; font-weight: var(--font-weight-regular); }
+.ad-count.is-over { color: var(--color-danger); font-weight: var(--font-weight-medium); }
+.ad-copy-field textarea { resize: vertical; }
+.ad-issues { margin: 0; padding-left: 1.2em; }
+@media (max-width: 640px) {
+  .ad-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ad-copy { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,19 @@
+.site-footer{max-width:1440px;margin:0 auto;padding:28px 18px 40px;border-top:1px solid var(--line)}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:10px 22px}
+.site-footer a{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.03em;text-decoration:none}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.legal-shell{max-width:860px;padding-top:34px}
+.legal-document{margin-top:40px}
+.legal-document h1{margin:0 0 28px;font-size:clamp(38px,7vw,64px);line-height:.95;letter-spacing:-.05em;overflow-wrap:anywhere}
+.legal-body{font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.legal-body h1,.legal-body h2,.legal-body h3,.legal-body h4{margin:32px 0 10px;line-height:1.2;letter-spacing:-.01em}
+.legal-body h1{font-size:26px}.legal-body h2{font-size:22px}.legal-body h3{font-size:18px}.legal-body h4{font-size:16px}
+.legal-body a{color:inherit;text-underline-offset:3px}
+.legal-body table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px;display:block;overflow-x:auto}
+.legal-body th,.legal-body td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.legal-body code{font-size:12px;overflow-wrap:anywhere}
+.legal-placeholder{padding:16px;border:1px solid #b42318;background:#fff8f7;font-size:14px;line-height:1.5}
+.legal-updated{margin-top:32px;color:var(--muted);font-size:12px}
+.legal-notice{margin:18px 0 0;font-size:11px;line-height:1.45}
+.legal-notice a{color:inherit;text-underline-offset:2px}
+@media(min-width:760px){.site-footer{padding:32px 48px 48px}}

@@ -1,0 +1,1 @@
+{ "title": "Speisekarte als Tabelle", "agent": "sortiment", "description": "Eine Tabelle im Chat (Spalten Kategorie | Produkt | Beschreibung | KV/Kosten/EK/VK): jede Zeile wird übernommen (37 von 37), der KV ist der Netto-EK, Beschreibungen wörtlich, nichts erfunden, fehlende Zeilen werden gemeldet." }

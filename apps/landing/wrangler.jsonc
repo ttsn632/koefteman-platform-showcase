@@ -1,0 +1,13 @@
+{
+  // Static "Bald online" holding page for koefteman.de. No Worker script: every
+  // request is served from ./public by Workers static assets.
+  "name": "koefteman-landing",
+  "compatibility_date": "2026-09-14",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

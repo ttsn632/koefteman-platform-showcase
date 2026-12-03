@@ -1,0 +1,35 @@
+/* Consent banner for the ad and statistics tags (docs/WERBE_TRACKING.md, owner's design 04.11.2026): a small card at the
+   bottom, 10 px from the edges on a phone and bottom left at 380 px on a desktop, without an overlay, so the menu stays
+   usable around it. "Ablehnen" and "Akzeptieren" are one class: same size, same colour, same weight. Köfteman paper style
+   here; the Mint look is in themes/mint.css. */
+.consent-banner{position:fixed;left:10px;right:10px;bottom:10px;z-index:20;box-sizing:border-box;max-height:min(80vh,620px);padding:10px 12px;overflow:auto;border:2px solid var(--ink);border-radius:var(--r-card);background:var(--paper);color:var(--ink);box-shadow:0 4px 14px rgb(18 18 18 / .18)}
+.consent-banner[data-consent-layer=settings]{padding:14px 16px}
+@media (min-width:720px){
+  .consent-banner{left:24px;right:auto;bottom:24px;width:380px;padding:12px 14px}
+  .consent-banner[data-consent-layer=settings]{width:420px}
+}
+.consent-summary{margin:0;font-size:13px;line-height:1.4}
+.consent-summary strong{font-weight:800}
+.consent-link{padding:0;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.consent-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.consent-button{width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--ink);border-radius:var(--r-ctl);background:var(--ink);color:var(--paper);font:inherit;font-size:12px;font-weight:800;letter-spacing:.05em;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.consent-save{margin-top:8px;background:transparent;color:var(--ink)}
+.consent-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+.consent-eyebrow{margin:0;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.12em}
+.consent-close{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-8px -10px -8px 0;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.consent-banner h2{margin:2px 0 10px;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.consent-categories{display:grid;gap:8px}
+.consent-category{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-ctl);background:rgb(255 255 255 / .35);font-size:12px;line-height:1.45}
+.consent-category-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:800}
+.consent-category-head label{cursor:pointer}
+.consent-category input{width:22px;height:22px;margin:0;accent-color:var(--ink);cursor:pointer}
+.consent-always{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.08em}
+.consent-vendor{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start}
+.consent-vendor:has(> span:only-child){grid-template-columns:1fr}
+.consent-vendor strong{display:block}
+.consent-vendor label{cursor:pointer}
+.consent-text{margin:10px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.consent-text a{color:inherit;text-underline-offset:2px}
+.consent-notice{margin:8px 0 0;color:#b42318;font-size:12px;line-height:1.4}
+.footer-link-button{padding:0;border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.03em;cursor:pointer}
+.footer-link-button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}

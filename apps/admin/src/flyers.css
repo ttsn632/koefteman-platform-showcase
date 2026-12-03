@@ -1,0 +1,37 @@
+/* Marketing › Kundendisplay (CustomerDisplayFlyers.tsx): the flyers of the customer display, one row each: picture,
+   title and days, status, on/off, order and delete. On phones the row stacks. */
+.flyers-summary { margin: 0 0 var(--space-3); color: var(--color-text-muted); }
+.flyers-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.flyer-row {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-line);
+}
+.flyer-row:first-child { border-top: 0; }
+.flyer-thumb {
+  width: 160px;
+  height: 120px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  object-fit: contain;
+}
+.flyer-thumb-tall { width: 120px; height: 160px; justify-self: center; }
+.flyer-row-off .flyer-thumb { opacity: 0.55; }
+.flyer-fields { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.flyer-fields label { display: flex; flex-direction: column; gap: var(--space-1); }
+.flyer-dates { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.flyer-problem { margin: 0; color: var(--color-danger); }
+.flyer-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; color: var(--color-text-muted); }
+.flyer-status { font-weight: var(--font-weight-medium); }
+.flyer-status-on { color: var(--color-ok); }
+.flyer-actions { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); }
+.flyer-order, .flyer-confirm { display: flex; gap: var(--space-1); }
+@media (max-width: 720px) {
+  .flyer-row { grid-template-columns: 1fr; }
+  .flyer-thumb, .flyer-thumb-tall { justify-self: start; }
+  .flyer-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+}

@@ -1,0 +1,41 @@
+/* Allergens and additives: menu codes, drawer details, legend and the allergen page. */
+.food-codes{display:block;margin-top:6px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1.3}
+.food-codes.missing{color:#8a5a00}
+.choice .food-codes{margin-top:3px;font-weight:600}
+.summary-line .food-codes{margin-top:0;font-size:10px}
+.food-details p{color:var(--ink)}
+/* Drawer details: a small label per group, the names as pills that wrap (corners from the preset's --r-pill: square in
+   Papier, round in Mint); the menu's short codes behind a toggle. */
+.food-group{margin:0 0 12px}
+.food-details .food-group-label{margin:0 0 6px;color:var(--muted);font:600 12px/16px var(--f,inherit);letter-spacing:.06em;text-transform:uppercase}
+.food-pills{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.food-pill{display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;border:1px solid var(--pill-line,var(--ink));border-radius:var(--r-pill,0);background:var(--pill-bg,transparent);color:var(--ink);font:500 13px/18px var(--f,inherit)}
+.food-key{margin:2px 0 12px}
+.food-key summary{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font:600 13px/18px var(--f,inherit);text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style-position:inside}
+.food-key dl{display:grid;gap:4px;margin:0;font-size:13px;line-height:18px}
+.food-key dl div{display:flex;gap:8px}
+.food-key dt{min-width:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.food-key dd{margin:0;color:var(--muted)}
+.food-code{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 4px;border:1px solid var(--ink);font-size:11px;font-weight:800;line-height:1}
+.food-missing-note{margin:0 0 10px;padding:10px 12px;border:1px solid #d9a441;background:#fff7e6;color:#5c3d00;font-size:12px;line-height:1.4}
+.food-link{display:inline-block;width:auto;min-height:0;margin:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.food-legend{display:grid;gap:8px;margin:14px 0 0;color:var(--muted);font-size:11px;line-height:1.45}
+.food-legend p{margin:0}
+.food-legend .food-link{justify-self:start}
+.food-footer{margin:88px 0 0;font-size:13px}
+.allergen-page{max-width:880px;margin:0 auto;padding:32px 16px 96px}
+.allergen-page>.food-link{margin-bottom:24px}
+.allergen-page h1{margin:8px 0 14px;font-size:clamp(34px,9vw,64px);letter-spacing:-.03em;line-height:.95}
+.allergen-page>p{max-width:620px;color:var(--muted);font-size:14px;line-height:1.45}
+.allergen-page h2{margin:0 0 12px;font-size:13px;letter-spacing:.08em}
+.allergen-legend,.allergen-section{margin-top:44px;padding-top:16px;border-top:1px solid var(--ink)}
+.allergen-legend dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px 20px;margin:0}
+.allergen-legend dt{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.allergen-legend dd{margin:4px 0 0 30px;color:var(--muted);font-size:11px;line-height:1.4}
+.allergen-table-wrap{overflow-x:auto}
+.allergen-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.4}
+.allergen-table th,.allergen-table td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.allergen-table thead th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.allergen-table tbody th small{display:block;color:var(--muted);font-weight:400}
+.allergen-table td.food-missing-note{border:0;border-bottom:1px solid var(--line)}
+@media (max-width:520px){.allergen-table thead{display:none}.allergen-table tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.allergen-table th,.allergen-table td{padding:2px 0;border:0}.allergen-table td.food-missing-note{border:1px solid #d9a441;padding:8px}.allergen-table td[data-label]::before{content:attr(data-label) ": ";color:var(--muted)}}

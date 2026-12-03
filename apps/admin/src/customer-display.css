@@ -1,0 +1,455 @@
+/* Kundendisplay (CustomerDisplay.tsx, docs/KUNDENDISPLAY.md): the iPad facing the customer. White with Köfteman's paper
+   beige as the accent (owner 30.11.2026: "in weiß aber akzente in beige"): beige cards, header and total; the logo red
+   only where the brand uses it (prices, the raffle title, the card prompt); text in the ink of the tokens. Full screen,
+   landscape and portrait. Sizes in em of the page's base size, which grows with the screen. Tappable: the slideshow
+   (swipe, dots), the one-time pairing form and "Fertig" on "Danke" (which only ends "Danke" on this iPad). */
+
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+
+.cd {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  font-size: var(--font-size-lg);
+  line-height: 1.3;
+}
+@media (min-width: 900px) and (min-height: 600px) { .cd { font-size: var(--font-size-xl); } }
+@media (min-width: 1200px) and (min-height: 800px) { .cd { font-size: var(--font-size-2xl); } }
+
+.cd-status, .cd-offline {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1em;
+}
+.cd-offline {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-red);
+  color: var(--color-on-alarm);
+  font-size: 0.75em;
+}
+
+/* Idle: the slideshow. The stage holds one slide; a swipe (touch only, nothing scrolls) or a dot moves it. */
+.cd-idle {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--color-surface);
+  touch-action: none;
+}
+.cd-stage {
+  display: flex;
+  min-height: 0;
+  padding: 1em 1em 0.5em;
+  overflow: hidden;
+}
+.cd-slide {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  animation: cd-in-right 450ms var(--ease-out);
+}
+.cd-from-left { animation-name: cd-in-left; }
+.cd-dragging { animation: none; }
+@keyframes cd-in-right { from { opacity: 0; transform: translateX(8%); } to { opacity: 1; transform: none; } }
+@keyframes cd-in-left { from { opacity: 0; transform: translateX(-8%); } to { opacity: 1; transform: none; } }
+
+/* A flyer: the whole image, as large as the screen allows, in either orientation. */
+.cd-flyer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+
+/* Logo and name on a beige plate (the first fallback slide). */
+.cd-brand-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8em;
+  padding: 2em 3em;
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+  text-align: center;
+}
+.cd-logo {
+  width: 9em;
+  height: 9em;
+  border-radius: 22%;
+  background: var(--color-surface);
+  object-fit: contain;
+}
+.cd-brand {
+  margin: 0;
+  font-size: 2.25em;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Menu and raffle slides: a beige card with the logo and name on top. */
+.cd-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  width: min(100%, 64em);
+  height: 100%;
+  padding: 1em 1.25em 1.25em;
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+}
+.cd-slide-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 1.1em;
+  font-weight: var(--font-weight-semibold);
+}
+.cd-menu-body {
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1em;
+  min-height: 0;
+}
+@media (orientation: landscape) {
+  .cd-menu-body { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+}
+/* The menu's photo or banner whole (contain): its box is not 4:3, and a cut banner loses its title and price. The
+   space beside it takes the card's beige, so the letterbox reads as part of the card. */
+.cd-menu-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+  object-fit: contain;
+}
+.cd-menu-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4em; }
+.cd-kicker { color: var(--color-brand-red); font-size: 1.1em; font-weight: var(--font-weight-semibold); }
+.cd-menu-name { margin: 0; font-size: 2.4em; font-weight: var(--font-weight-semibold); line-height: 1.1; }
+.cd-menu-price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.2em;
+  height: 4.2em;
+  margin: 0.2em 0 0;
+  border-radius: 50%;
+  background: var(--color-brand-red);
+  color: var(--color-on-alarm);
+  font-size: 1.5em;
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.cd-raffle-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2em;
+  text-align: center;
+}
+@media (orientation: landscape) { .cd-raffle-body { flex-direction: row; text-align: left; } }
+.cd-raffle-text { display: flex; flex-direction: column; gap: 0.4em; max-width: 22em; }
+.cd-raffle-text p { margin: 0; font-size: 1.2em; }
+.cd-raffle-title { margin: 0; color: var(--color-brand-red); font-size: 2.6em; font-weight: var(--font-weight-semibold); }
+.cd-raffle-text .cd-raffle-deadline { color: var(--color-text-muted); font-size: 1em; }
+
+/* The dots: one per slide on a beige pill; a tap jumps there. */
+.cd-dots {
+  display: flex;
+  justify-self: center;
+  margin: 0 0 0.8em;
+  padding: 0.1em 0.5em;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+}
+.cd-dots button {
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.cd-dots button::after {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: var(--radius-pill);
+  background: var(--color-line-strong);
+  content: '';
+}
+.cd-dots button.on::after { width: 1.2em; background: var(--color-text); }
+
+/* Thanks */
+.cd-thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: center;
+  animation: cd-fade 400ms ease-out;
+}
+.cd-thanks-title { margin: 0; font-size: 5em; font-weight: var(--font-weight-semibold); }
+.cd-thanks-number { margin: 0; color: var(--color-brand-red); font-size: 2.6em; font-weight: var(--font-weight-medium); }
+@keyframes cd-fade { from { opacity: 0; transform: translateY(0.5em); } to { opacity: 1; transform: none; } }
+
+/* "Danke" with QR codes (digital receipt, optional sign-up): smaller heading, the codes large on beige cards (each code
+   on its own white plate); side by side in landscape, stacked in portrait. */
+.cd-thanks-codes { gap: var(--space-4); padding-top: max(var(--space-4), env(safe-area-inset-top)); padding-bottom: max(var(--space-4), env(safe-area-inset-bottom)); }
+.cd-thanks-codes .cd-thanks-title { font-size: 3.2em; }
+.cd-thanks-codes .cd-thanks-number { font-size: 1.8em; }
+.cd-codes { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: var(--space-4); max-width: 94vw; }
+.cd-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0.7em;
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+  color: var(--color-text);
+}
+.cd-qr svg { display: block; width: min(26vh, 34vw); height: auto; border-radius: var(--radius-sm); background: var(--color-code-plate); }
+.cd-qr-main svg { width: min(36vh, 40vw); }
+.cd-qr figcaption { display: flex; flex-direction: column; max-width: 14em; gap: 0.1em; }
+.cd-qr figcaption strong { font-size: 0.95em; }
+.cd-qr figcaption span { color: var(--color-text-muted); font-size: 0.7em; }
+@media (orientation: portrait) {
+  .cd-codes { flex-direction: column; align-items: center; }
+  .cd-qr svg { width: min(22vh, 50vw); }
+  .cd-qr-main svg { width: min(30vh, 62vw); }
+}
+.cd-raffle-card .cd-qr { background: var(--color-surface); }
+.cd-raffle-card .cd-qr svg { width: min(30vh, 30vw); }
+.cd-done {
+  min-width: 8em;
+  min-height: 2.4em;
+  padding: 0.4em 1.4em;
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+.cd-done:active { background: var(--color-paper); }
+
+/* Cart: list and total; side by side in landscape, stacked in portrait */
+.cd-cart {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 1fr;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--color-surface);
+}
+@media (orientation: landscape) {
+  .cd-cart { grid-template-columns: 1fr 38%; grid-template-rows: auto 1fr; }
+  .cd-cart .cd-head { grid-column: 1 / -1; }
+}
+.cd-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.6em 1em;
+  background: var(--color-paper);
+  color: var(--color-text);
+  font-size: 1.1em;
+  font-weight: var(--font-weight-semibold);
+}
+.cd-head-logo {
+  width: 2em;
+  height: 2em;
+  border-radius: 22%;
+  background: var(--color-surface);
+  object-fit: contain;
+}
+/* The list column: the product being put together on top (live mitschauen), the cart lines below, scrolling. */
+.cd-list { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.cd-items {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0.5em 1em;
+  overflow-y: auto;
+  list-style: none;
+}
+.cd-building {
+  flex: none;
+  max-height: 60%;
+  overflow-y: auto;
+  margin: 0.75em 1em 0.25em;
+  padding: 0.75em 1em;
+  border: 2px solid var(--color-brand-red);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  animation: cd-fade 300ms ease-out;
+}
+.cd-building-kicker { margin: 0 0 0.4em; color: var(--color-brand-red); font-size: 0.9em; font-weight: var(--font-weight-semibold); }
+.cd-building-kicker span { color: var(--color-text-muted); font-weight: var(--font-weight-medium); }
+.cd-building-main { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75em; }
+.cd-building-photo {
+  grid-column: 1;
+  width: 4.5em;
+  height: 4.5em;
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  object-fit: cover;
+}
+.cd-building-text { grid-column: 2; display: flex; flex-direction: column; gap: 0.1em; min-width: 0; }
+.cd-building-name { font-size: 1.35em; font-weight: var(--font-weight-semibold); }
+.cd-building-base { color: var(--color-text-muted); font-size: 0.9em; font-variant-numeric: tabular-nums; }
+.cd-building-price { grid-column: 3; font-size: 1.35em; font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cd-choices { margin: 0.5em 0 0; padding: 0; list-style: none; }
+.cd-choice {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75em;
+  padding: 0.3em 0;
+  border-top: 1px solid var(--color-line);
+  animation: cd-fade 200ms ease-out;
+}
+.cd-choice.sub { padding-left: 1.25em; font-size: 0.92em; }
+.cd-choice-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5em; min-width: 0; }
+.cd-choice-text small { color: var(--color-text-muted); font-size: 0.8em; }
+.cd-choice-price { color: var(--color-brand-red); font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cd-choice-price.minus { color: var(--color-text); }
+.cd-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 0.75em;
+  padding: 0.7em 0;
+  border-bottom: 1px solid var(--color-line);
+  animation: cd-fade 300ms ease-out;
+}
+.cd-qty { color: var(--color-brand-red); font-size: 1.25em; font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; }
+.cd-item-text { display: flex; flex-direction: column; gap: 0.15em; min-width: 0; }
+.cd-item-text strong { font-size: 1.25em; font-weight: var(--font-weight-semibold); }
+.cd-details { color: var(--color-text-muted); font-size: 1em; }
+.cd-unit { color: var(--color-text-muted); font-size: 0.85em; }
+.cd-price { font-size: 1.25em; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.cd-sum {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3em;
+  padding: 1em 1.25em;
+  background: var(--color-paper);
+}
+.cd-sum-label { display: flex; flex-direction: column; color: var(--color-text-muted); font-size: 1.25em; }
+.cd-sum-label small { font-size: 0.7em; }
+.cd-total {
+  color: var(--color-text);
+  font-size: 3.6em;
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.cd-pay {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.4em 0 0;
+  padding: 0.6em 0.8em;
+  border-radius: var(--radius-lg);
+  background: var(--color-text);
+  color: var(--color-on-primary);
+  font-size: 1.35em;
+  font-weight: var(--font-weight-semibold);
+}
+.cd-pay-card { background: var(--color-brand-red); color: var(--color-on-alarm); animation: cd-pulse 1.6s ease-in-out infinite; }
+.cd-glyph { flex: none; font-size: 1.4em; }
+@keyframes cd-pulse { 50% { opacity: 0.82; } }
+@media (prefers-reduced-motion: reduce) {
+  .cd-slide, .cd-thanks, .cd-item, .cd-pay-card, .cd-building, .cd-choice { animation: none; }
+}
+
+/* Pairing (once, by staff) */
+.cd-pair { display: flex; align-items: center; justify-content: center; background: var(--color-paper); }
+.cd-pair-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  width: min(26em, 90vw);
+  padding: 1.6em;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: center;
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+.cd-pair-card h1 { margin: 0; color: var(--color-text); font-size: 1.6em; font-weight: var(--font-weight-semibold); }
+.cd-pair-card p { margin: 0; color: var(--color-text-muted); }
+.cd-code {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.3em;
+  border: 2px solid var(--color-control-line);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 2.4em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+.cd-code:focus { outline: 3px solid var(--color-text); outline-offset: 2px; }
+.cd-pair-error { color: var(--color-danger); }
+.cd-pair-button {
+  padding: 0.8em;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-text);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-size: 1.2em;
+  font-weight: var(--font-weight-semibold);
+}
+.cd-pair-button:disabled { opacity: 0.5; }
+
+/* Vorführ-Modus (docs/VORFUEHRMODUS.md): a small badge; the display never shows customer data anyway. */
+.cd-demo {
+  position: fixed;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
+  color: var(--color-on-primary);
+  font-size: .6em;
+  font-weight: 600;
+}

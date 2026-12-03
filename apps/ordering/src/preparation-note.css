@@ -1,0 +1,19 @@
+.preparation-note-section textarea {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 96px;
+  padding: 12px;
+  border: 1px solid #8a857c;
+  border-radius: var(--r-ctl);
+  background: rgba(255,255,255,.35);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.preparation-note-section textarea:focus {
+  border-color: var(--ink);
+  outline: none;
+}

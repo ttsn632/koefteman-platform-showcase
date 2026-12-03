@@ -1,0 +1,16 @@
+{
+  "name": "@koefteman/database",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./password-recovery": "./src/passwordRecovery.ts",
+    "./auth-errors": "./src/authErrors.ts",
+    "./product-labels": "./src/productLabels.ts",
+    "./supabase-url": "./src/supabaseUrl.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0"
+  }
+}

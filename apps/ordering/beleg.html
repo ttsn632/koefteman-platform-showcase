@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- <shop>/beleg#<token> (docs/KUNDENDISPLAY.md "Digitaler Bon"): the digital receipt behind the Kundendisplay's QR code.
+         Never indexed; no Referer (the Worker sends the same as headers). -->
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Dein Bon</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/belegMain.tsx"></script>
+  </body>
+</html>

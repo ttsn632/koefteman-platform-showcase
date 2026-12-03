@@ -1,0 +1,39 @@
+Allergenliste (Testdaten, erfunden für die Usta-Testküche)
+Gartenwrap Mild: A, J, K + Soße nach Wahl
+Gartenwrap Feurig: A, G, I + Soße nach Wahl
+Pilzwrap Rahm: G, I, J + Soße nach Wahl
+Pilzwrap Knusper: I, K + Soße nach Wahl
+Wrap nach Wunsch: A, C + Soße nach Wahl
+Linsenteller Hausart: I + Soße nach Wahl
+Linsenteller Scharf: J + Soße nach Wahl
+Bohnenteller Mais: G, I + Soße nach Wahl (K, falls mit Sesam)
+Bohnenteller Ofen: A, G, J + Soße nach Wahl
+Teller nach Wunsch: C, I, J + Soße nach Wahl
+Ofenkartoffel Quark: A + Soße nach Wahl
+Ofenkartoffel Spinat: K + Soße nach Wahl
+Ofenkartoffel Mais: A, C, G + Soße nach Wahl
+Ofenkartoffel Pilz: G + Soße nach Wahl
+Ofenkartoffel nach Wunsch: C, J + Soße nach Wahl
+Toast Tomate-Mozzarella: K + Soße nach Wahl
+Toast Bergkäse: C + Soße nach Wahl
+Toast Hummus: C, G, K + Soße nach Wahl
+Toast Ei-Kresse: A, G, K + Soße nach Wahl
+Toast nach Wunsch: C, G + Soße nach Wahl
+Semmel Gemüse: C, K + Soße nach Wahl
+Semmel Linsen: A, J + Soße nach Wahl
+Semmel Bohnen: A, I + Soße nach Wahl
+Semmel Pilz: A, G, K + Soße nach Wahl
+Semmel nach Wunsch: A, C, I + Soße nach Wahl
+Gemüsepfanne groß: C, G, J + Soße nach Wahl
+Gemüsepfanne klein: A + Soße nach Wahl
+Pfanne nach Wunsch: A + Soße nach Wahl
+Ofenkartoffelspalten: C, J, K
+Gemüsesticks (8 Stück): A, G, I
+Rotkrautsalat: C, G, J
+Limettensoße: C
+Senf-Dill-Soße: K
+Paprikasoße: I
+Erdnusssoße: E, J, K
+Sesam-Ingwer-Soße: F, K
+Kürbiskern-Soße: A, C, J
+Zutat Sesampaste: K

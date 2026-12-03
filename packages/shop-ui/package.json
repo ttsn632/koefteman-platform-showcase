@@ -1,0 +1,21 @@
+{
+  "name": "@koefteman/shop-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./dialog": "./src/dialog.tsx",
+    "./options.css": "./src/options.css",
+    "./menu-dialog.css": "./src/menu-dialog.css",
+    "./menu-card.css": "./src/menu-card.css",
+    "./papier.css": "./src/papier.css",
+    "./menu-board.css": "./src/menu-board.css"
+  },
+  "dependencies": {
+    "@koefteman/orders": "workspace:*",
+    "react": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.10"
+  }
+}

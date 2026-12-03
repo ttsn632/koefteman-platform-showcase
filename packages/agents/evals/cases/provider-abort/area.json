@@ -1,0 +1,1 @@
+{ "title": "Abbruch durch den Anbieter", "agent": "sortiment", "description": "Der Anbieter lehnt die Anfrage ab (z. B. 400 invalid_request_error, Werkzeug-Schema zu komplex, live 04.11.2026): Usta bricht ab, schlägt nichts vor, die Person liest die Zeile zum technischen Fehler, das Log hat Status und Typ des Anbieters ohne dessen Meldung. Simuliert, nie ein echter Aufruf." }

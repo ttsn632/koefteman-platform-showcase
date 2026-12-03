@@ -1,0 +1,77 @@
+/* Options in the product and menu dialog of the shop and the kiosk (dialog.tsx OptionSection, OptionTile;
+   docs/OPTION_RULES.md "Schritte und Kacheln"): the steps as
+   numbered tabs (1 Zutaten, 2 Soße), the rule of a group and its price rule, then its options as square tiles four in a
+   row (on a phone compact tiles three in a row: round picture, name, price label; a menu's slot two larger tiles in a
+   row, .is-menu-slot): picture when the group shows
+   pictures, name, price label ("gratis" green, "+0,30 €"). Chosen: red edge, light red fill and a red check, the text
+   stays dark (also in Safari, which may paint label text in the control colour).
+   The edge is an inset shadow, so the row rules of the older lists (.drawer .choice) never colour it. Selectors carry
+   .option-tiles so they win over those rules, which load later. */
+.option-steps{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.option-steps button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 8px;border:0;border-radius:var(--r-pill,999px);background:var(--paper-3);color:var(--muted);-webkit-text-fill-color:var(--muted);font:600 14px/20px var(--f,inherit);cursor:pointer}
+.option-step-no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--paper);font-size:12px;font-weight:700}
+.option-steps .is-current{background:var(--ink);color:var(--paper);-webkit-text-fill-color:var(--paper)}
+.option-steps .is-current .option-step-no{background:var(--paper);color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.option-steps .is-done{color:var(--ok,#13743a);-webkit-text-fill-color:var(--ok,#13743a)}
+.option-steps button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.option-section .option-rule{margin:-4px 0 9px;font-size:11px;font-weight:700;letter-spacing:.03em}
+.option-section .option-price-rule{margin:-5px 0 10px;color:var(--muted);font-size:12px;line-height:1.35}
+.option-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.option-tiles .choice.choice-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:1;min-width:0;min-height:0;margin:0;padding:8px;overflow:hidden;border:0;border-radius:var(--r-card,5px);background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);-webkit-text-fill-color:var(--ink);font:600 15px/1.2 var(--f,inherit);text-align:center;cursor:pointer}
+.option-tiles .choice.choice-tile.is-on{background:color-mix(in srgb,var(--red) 10%,var(--paper-2));box-shadow:inset 0 0 0 2px var(--red)}
+.option-tiles .choice.choice-tile input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.option-tiles .choice.choice-tile:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.option-tiles .choice.choice-tile:has(input:disabled:not(:checked)){opacity:.45;cursor:not-allowed}
+.option-tiles .choice-copy{display:grid;gap:3px;min-width:0;justify-items:center;overflow-wrap:anywhere;hyphens:auto}
+.option-tiles .choice-copy>span{color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.choice-description{color:var(--muted);font-size:12px;line-height:1.35}
+.choice-limit{color:var(--muted);font-size:12px}
+.choice-price{flex:none;padding:3px 8px;border-radius:var(--r-pill,999px);background:var(--paper-3);color:var(--ink);-webkit-text-fill-color:var(--ink);font:600 12px/16px var(--f,inherit);font-variant-numeric:tabular-nums;white-space:nowrap}
+.choice-price.is-free{background:color-mix(in srgb,var(--ok,#13743a) 14%,var(--paper-2));color:var(--ok,#13743a);-webkit-text-fill-color:var(--ok,#13743a)}
+.choice-check{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--red)}
+.choice-check::after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+/* A tile with a picture (only an option that has one: no empty frame): the picture fills the top, name and price
+   below it, all inside the square. */
+.option-tiles .choice-image{display:block;flex:1 1 0;width:100%;min-height:0;overflow:hidden;border-radius:calc(var(--r-card,5px) - 2px);background:#fff}
+.option-tiles .choice-image img{display:block;width:100%;height:100%;object-fit:contain}
+.option-tiles .choice.choice-tile:has(.choice-image){justify-content:flex-start;padding:6px 6px 8px;font-size:14px}
+/* The price label always at the tile's foot (owner 30.11.2026, "die preise müssen bei den kacheln immer auf gleicher
+   höhe sein"): tiles of a row are equally tall, so the labels of a row stand on one height however many lines the name
+   takes; a tile with − n + has it under the stepper. A tile without picture centres its name in the space above. */
+.option-tiles .choice.choice-tile .choice-price{margin-top:auto}
+.option-tiles .choice.choice-quantity .choice-price{order:1;margin-top:0}
+.option-tiles .choice.choice-quantity .choice-stepper{margin-top:auto}
+.option-tiles .choice.choice-tile:not(:has(.choice-image)) .choice-copy{margin-block:auto}
+.option-tiles .choice.choice-tile:not(:has(.choice-image)) .choice-price,.option-tiles .choice.choice-tile:not(:has(.choice-image)) .choice-stepper{margin-top:0}
+/* An option allowed several times: − n + at the foot of its tile. */
+.option-tiles .choice-quantity{cursor:default}
+.choice-stepper{display:flex;flex:none;align-items:center;border:1px solid var(--ink)}
+.choice-stepper button{width:36px;height:32px;padding:0;border:0;background:transparent;color:var(--ink);-webkit-text-fill-color:var(--ink);font-size:16px;cursor:pointer}
+.choice-stepper button:disabled{opacity:.3;cursor:not-allowed}
+.choice-stepper span{min-width:24px;text-align:center;font-size:12px;font-weight:800}
+/* Phone: compact tiles, three in a row, as tall as their content: a round picture (when the option has one), the name
+   and the price label below each other; a smaller check and stepper. */
+@media(max-width:520px){
+ .option-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .option-tiles .choice.choice-tile,.option-tiles .choice.choice-tile:has(.choice-image){aspect-ratio:auto;min-height:72px;justify-content:center;gap:4px;padding:8px 4px;font-size:13px;line-height:1.15}
+ .option-tiles .choice.choice-tile:has(.choice-image){justify-content:flex-start}
+ .option-tiles .choice-image{flex:none;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
+ .option-tiles .choice-copy{gap:2px}
+ .option-tiles .food-codes{margin-top:1px;color:var(--muted);-webkit-text-fill-color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0;line-height:1.2}
+ .choice-description,.choice-limit{font-size:11px;line-height:1.25}
+ .choice-price{padding:1px 6px;font-size:11px;line-height:15px}
+ .choice-check{top:4px;right:4px;width:18px;height:18px}
+ .choice-check::after{left:6px;top:3px;width:4px;height:8px;border-width:0 2px 2px 0}
+ .choice-stepper button{width:28px;height:28px;font-size:15px}
+ .choice-stepper span{min-width:18px}
+ /* A menu's slot (the choice of its product, e.g. Pommesbrötchen or Pommesbrot, or of its drink; OptionGroups slot):
+    two larger tiles in a row, the picture square at the tile's width and whole (contain, no crop at the sides), name
+    and price label below it. The options of a product (Zutaten, Soße) stay three in a row. */
+ .option-tiles.is-menu-slot{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .option-tiles.is-menu-slot .choice.choice-tile{font-size:14px}
+ .option-tiles.is-menu-slot .choice.choice-tile:has(.choice-image){gap:6px;padding:6px 6px 8px}
+ .option-tiles.is-menu-slot .choice-image{width:100%;height:auto;aspect-ratio:1;border-radius:calc(var(--r-card,5px) - 2px);box-shadow:none}
+ .option-tiles.is-menu-slot .choice-check{top:10px;right:10px;width:22px;height:22px}
+ .option-tiles.is-menu-slot .choice-check::after{left:7px;top:3px;width:5px;height:10px;border-width:0 2.5px 2.5px 0}
+}

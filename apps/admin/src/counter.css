@@ -1,0 +1,392 @@
+/* Theke / counter POS on the iPad (docs/THEKE.md): one screen without page scroll. Landscape: categories as a rail on
+   the left, tiles in the middle, the order on the right with sum and Bar/Karte fixed at its foot (only the cart list
+   scrolls). Portrait: categories as a scrolling row on top, tiles, the order docked at the bottom. */
+.theke-page {
+  --theke-cash: var(--color-brand);
+  --theke-on-cash: var(--color-on-primary);
+  --theke-card: var(--color-brand-red);
+  --theke-on-card: var(--color-on-alarm);
+  --theke-menus: var(--color-brand-red);
+  --theke-rail-width: 208px;
+  --theke-order-width: 352px;
+  display: flex; flex-direction: column; gap: var(--space-2); min-height: 0;
+}
+/* From tablet width on the Theke fills the area below the top bar exactly; the panels scroll inside it. */
+@media (min-width: 641px) {
+  .app-main:has(> .app-page > .theke-page) {
+    overflow: hidden; padding-top: calc(var(--topbar-offset, var(--topbar-height)) + var(--space-2)); padding-bottom: var(--space-3);
+  }
+  .app-main:has(> .app-page > .theke-page) > .app-page { height: 100%; }
+  .theke-page { height: 100%; }
+}
+
+/* Slim head: the last sale as one chip (✓ Nr. · Betrag · Bon | Nochmal drucken), free position, cash drawer. */
+.theke-bar { display: flex; align-items: center; gap: var(--space-2); min-height: var(--control-height); flex: none; }
+.theke-bar-gap { flex: 1; }
+.theke-bar-hint { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.theke-last {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-height); padding: 0 var(--space-1) 0 var(--space-3);
+  border: 1px solid var(--color-ok-line); border-radius: 999px; background: var(--color-ok-bg); color: var(--color-text);
+  font-weight: var(--font-weight-semibold); min-width: 0;
+}
+.theke-last > svg { color: var(--color-ok); flex: none; }
+.theke-last > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.theke-last.failed { border-color: var(--color-danger-line); background: var(--color-danger-bg); }
+.theke-last-reprint {
+  appearance: none; border: 0; border-left: 1px solid var(--color-line-strong); background: transparent; color: var(--color-accent-text);
+  font: inherit; font-weight: var(--font-weight-semibold); padding: var(--space-2) var(--space-3); cursor: pointer; white-space: nowrap;
+}
+
+.theke-layout {
+  display: grid; grid-template-columns: var(--theke-rail-width) minmax(0, 1fr) var(--theke-order-width);
+  grid-template-areas: 'rail tiles order'; gap: var(--space-3); flex: 1; min-height: 0;
+}
+
+/* Categories: menus first in the logo red, the active one solid indigo, each with its count and a picture of its range;
+   the full name always, on two or three lines when it is long (never cut off, also on the tablet). */
+.theke-rail { grid-area: rail; display: flex; flex-direction: column; gap: var(--space-2); min-height: 0; }
+.theke-cats { display: flex; flex-direction: column; gap: var(--space-2); overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 0; }
+.theke-cat {
+  appearance: none; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: var(--space-2);
+  min-height: 60px; padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); flex: none;
+  border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-panel); color: var(--color-text);
+  font: var(--font-weight-semibold) var(--t-ui) var(--font-sans); text-align: left; cursor: pointer;
+}
+.theke-cat-thumb {
+  display: grid; place-items: center; width: 44px; height: 44px; overflow: hidden; border-radius: var(--radius-md);
+  background: var(--color-accent-soft); color: var(--color-accent-text); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold);
+}
+.theke-cat-thumb img { width: 100%; height: 100%; object-fit: cover; background: var(--color-panel); }
+.theke-cat-name { min-width: 0; line-height: var(--line-height-tight); white-space: normal; overflow-wrap: anywhere; hyphens: auto; }
+.theke-cat-count { color: var(--color-text-muted); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
+.theke-cat.menus { border: 2px solid var(--theke-menus); }
+.theke-cat.menus .theke-cat-name { color: var(--theke-menus); }
+.theke-cat.active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); box-shadow: var(--shadow-primary); }
+.theke-cat.active .theke-cat-count { color: var(--color-on-primary); }
+.theke-cat.menus.active { background: var(--theke-menus); border-color: var(--theke-menus); box-shadow: none; }
+.theke-cat.menus.active .theke-cat-name { color: var(--theke-on-card); }
+.theke-free {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-height);
+  padding: 0 var(--space-3); border: 1px dashed var(--color-line-strong); border-radius: var(--radius-lg); background: var(--color-panel);
+  color: var(--color-text); font: inherit; font-weight: var(--font-weight-semibold); cursor: pointer; flex: none;
+}
+.theke-free:disabled { opacity: 0.45; cursor: default; }
+.theke-free-bar { display: none; }
+
+/* Tiles: four in a row, each the square product photo large and whole on white (a menu its product photo too, its
+   banner card only without one), name, price in indigo, count badge, "Sauce wählen". */
+.theke-tiles {
+  grid-area: tiles; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: min-content;
+  gap: var(--space-3); align-content: start; overflow-y: auto; overscroll-behavior: contain; min-height: 0; padding: 2px;
+}
+.theke-tile {
+  appearance: none; position: relative; display: flex; flex-direction: column; min-height: 196px; padding: 0; overflow: hidden;
+  border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-panel); color: inherit;
+  font: inherit; text-align: left; cursor: pointer;
+}
+.theke-tile:active:not(:disabled) { transform: scale(0.98); }
+.theke-tile:disabled { opacity: 0.55; cursor: default; }
+.theke-tile.menu { border-color: var(--theke-menus); }
+.theke-tile-media { position: relative; display: block; flex: none; aspect-ratio: 1; overflow: hidden; background: var(--color-panel); border-bottom: 1px solid var(--color-line); }
+.theke-tile-media img { position: absolute; inset: 4%; display: block; width: 92%; height: 92%; object-fit: contain; }
+.theke-tile-media:has(> .theke-tile-fallback) { background: var(--color-accent-soft); }
+.theke-tile-fallback {
+  display: grid; place-items: center; width: 100%; height: 100%; color: var(--color-accent-text);
+  font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold);
+}
+.theke-tile-badge {
+  position: absolute; left: var(--space-2); top: var(--space-2); padding: 2px var(--space-2); border-radius: var(--radius-sm);
+  background: var(--theke-menus); color: var(--theke-on-card); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold);
+}
+.theke-tile-count {
+  position: absolute; right: var(--space-2); top: var(--space-2); display: grid; place-items: center; min-width: 36px; height: 36px;
+  padding: 0 var(--space-2); border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary);
+  box-shadow: 0 0 0 3px var(--color-panel); font-size: var(--font-size-lg); font-weight: var(--font-weight-bold);
+}
+.theke-tile-name { padding: var(--space-2) var(--space-3) 0; font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); }
+/* The foot at the tile's bottom, the price on its last line (owner 30.11.2026, "die preise müssen bei den kacheln immer auf
+   gleicher höhe sein"): a hint that does not fit beside the price wraps above it (wrap-reverse), so the prices of a row
+   stand on one height. */
+.theke-tile-foot { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap-reverse; margin-top: auto; padding: var(--space-1) var(--space-3) var(--space-3); }
+.theke-tile-price { white-space: nowrap; color: var(--color-accent-text); font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; }
+.theke-tile-hint { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+/* A narrow tile (four in a row on a 1024 px iPad in landscape, about 100 px): a price of 100 € or more still fits on
+   one line instead of being cut at the tile's edge. */
+.theke-tile { container-type: inline-size; }
+@container (max-width: 119px) { .theke-tile-price { font-size: var(--font-size-md); } }
+
+/* Order: head (when, name, note), the cart list (scrolls), the foot (sum, Bar, Karte) always in view. */
+.theke-order {
+  grid-area: order; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  background: var(--color-panel); border: 1px solid var(--color-line); border-radius: var(--radius-lg);
+}
+.theke-order-head { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-bottom: 1px solid var(--color-line); flex: none; }
+.theke-when { width: 100%; }
+.theke-when > button { flex: 1; }
+/* Lieferung am Telefon (docs/THEKE.md): Abholung / Lieferung, the address and the shop's answer for the zone. */
+.theke-type { width: 100%; }
+.theke-type > button { flex: 1; }
+.theke-address { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); }
+.theke-address > .theke-street { grid-column: 1 / -1; }
+.theke-delivery-note { margin: 0; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.theke-delivery-note.warn { color: var(--color-warn); font-weight: var(--font-weight-semibold); }
+.theke-fee { display: flex; justify-content: space-between; margin: 0; font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
+.theke-fields { display: flex; gap: var(--space-2); }
+.theke-fields > .theke-field { flex: 1; }
+.theke-field {
+  display: flex; align-items: center; gap: var(--space-2); min-height: var(--control-height); padding: 0 var(--space-3); min-width: 0;
+  border: 1px solid var(--color-control-line); border-radius: var(--radius-md); background: var(--color-panel);
+}
+.theke-field:focus-within { box-shadow: var(--ring); }
+.theke-field > span { color: var(--color-text-muted); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); flex: none; }
+.theke-field input { flex: 1; min-width: 0; border: 0; background: transparent; padding: var(--space-2) 0; font: inherit; color: inherit; outline: none; }
+.theke-note-toggle {
+  appearance: none; flex: none; min-height: var(--control-height); padding: 0 var(--space-3); border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-md); background: transparent; color: var(--color-accent-text); font: inherit; font-weight: var(--font-weight-semibold); cursor: pointer;
+}
+
+.theke-cart { list-style: none; margin: 0; padding: 0 var(--space-3); flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.theke-line {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) 0; border-bottom: 1px solid var(--color-line);
+}
+.theke-stepper { display: inline-flex; align-items: stretch; border: 1px solid var(--color-line-strong); border-radius: var(--radius-md); overflow: hidden; }
+.theke-stepper button {
+  appearance: none; width: 44px; height: 44px; border: 0; background: var(--color-panel); color: var(--color-accent-text);
+  font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); cursor: pointer;
+}
+.theke-stepper button:disabled { opacity: 0.35; cursor: default; }
+.theke-stepper output {
+  display: grid; place-items: center; min-width: 32px; border-inline: 1px solid var(--color-line);
+  font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums;
+}
+.theke-line-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.theke-line-text strong { font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); }
+.theke-line-detail, .theke-line-note { color: var(--color-text-muted); font-size: var(--font-size-sm); line-height: var(--line-height-tight); }
+.theke-line-note { font-style: italic; }
+.theke-alert { color: var(--color-danger); font-weight: var(--font-weight-semibold); }
+.theke-line-price { font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.theke-cart-empty { padding: var(--space-6) 0; color: var(--color-text-muted); text-align: center; }
+
+.theke-order-foot { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-top: 1px solid var(--color-line); flex: none; }
+.theke-total { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
+.theke-total-label { display: flex; flex-direction: column; font-weight: var(--font-weight-semibold); }
+.theke-total-label small { color: var(--color-text-muted); font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); }
+.theke-total strong { font: var(--font-weight-bold) var(--t-kpi) var(--font-sans); font-size: 1.25em; letter-spacing: var(--tr-kpi); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.theke-pay { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.theke-pay-btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 76px; padding: 0 var(--space-4);
+  border: 0; border-radius: var(--radius-lg); font: var(--font-weight-bold) var(--t-h1) var(--font-sans); letter-spacing: var(--tr-h1); cursor: pointer;
+}
+.theke-pay-btn:disabled { opacity: 0.4; cursor: default; }
+.theke-pay-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.theke-pay-cash { background: var(--theke-cash); color: var(--theke-on-cash); }
+.theke-pay-card { background: var(--theke-card); color: var(--theke-on-card); }
+.theke-hint { margin: 0; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+
+/* Sheets: price in the head, large main action in the foot. */
+.theke-sheet .sheet-foot { flex-wrap: nowrap; align-items: stretch; }
+.theke-sheet .sheet-foot > .btn-secondary, .theke-sheet .sheet-foot > .btn-ghost { flex: none; }
+.theke-sheet-go { flex: 1; min-height: 56px; }
+.theke-sheet .theke-pay-btn.theke-sheet-go { min-height: 64px; font: var(--font-weight-bold) var(--t-title) var(--font-sans); }
+.theke-sheet-title { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.theke-sheet-price { font: var(--font-weight-bold) var(--t-h1) var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* The configurator (ThekeConfigurator.tsx): a menu's parts on top (picture, product, its choice), the steps as numbered
+   tabs, the rule of the step, the options as square tiles four in a row (compact, three in a row on a phone). A chosen tile: red edge,
+   light red fill and a red check, the text stays dark; the price label green "gratis" or "+0,30 €". */
+.theke-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-2); margin: 0 0 var(--space-3); }
+.theke-part {
+  appearance: none; position: relative; display: flex; align-items: center; gap: var(--space-3); width: 100%; height: 100%; min-height: 88px;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); border: 2px solid var(--color-line); border-radius: var(--radius-lg);
+  background: var(--color-panel); color: var(--color-text); font: inherit; text-align: left; cursor: pointer;
+}
+.theke-part.on { border-color: var(--color-primary); background: var(--color-accent-soft); }
+.theke-part-media {
+  display: grid; place-items: center; flex: none; width: 72px; height: 72px; overflow: hidden; border-radius: var(--radius-md);
+  background: var(--color-panel); color: var(--color-accent-text); font-size: var(--font-size-lg); font-weight: var(--font-weight-bold);
+}
+.theke-part-media:not(:has(img)) { background: var(--color-accent-soft); }
+.theke-part-media.drink { font-size: var(--font-size-2xl); }
+.theke-part-media img { width: 100%; height: 100%; object-fit: contain; }
+/* A drink part: up to three drink photos side by side, overlapping a little (drinkPictures). */
+.theke-part-media.is-drinks { position: relative; display: block; background: var(--color-surface); }
+.theke-part-media.is-drinks img { position: absolute; top: 8%; width: 46%; height: 84%; }
+.theke-part-media.is-drinks img:nth-child(1) { left: 2%; }
+.theke-part-media.is-drinks img:nth-child(2) { left: 27%; }
+.theke-part-media.is-drinks img:nth-child(3) { left: 52%; }
+.theke-part-media.is-drinks.is-1 img { left: 15%; width: 70%; }
+.theke-part-media.is-drinks.is-2 img:nth-child(1) { left: 10%; }
+.theke-part-media.is-drinks.is-2 img:nth-child(2) { left: 44%; }
+.theke-part-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.theke-part-text strong { font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); overflow-wrap: anywhere; }
+.theke-part-text span { color: var(--color-text-muted); font-size: var(--font-size-sm); line-height: var(--line-height-tight); overflow-wrap: anywhere; }
+.theke-part-check {
+  position: absolute; top: var(--space-1); right: var(--space-1); display: grid; place-items: center; width: 22px; height: 22px;
+  border-radius: 999px; background: var(--color-ok); color: var(--color-on-primary);
+}
+
+.theke-cfg-steps { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0; }
+.theke-cfg-step {
+  appearance: none; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4) 0 var(--space-2);
+  border: 1px solid var(--color-line-strong); border-radius: 999px; background: var(--color-panel); color: var(--color-text-muted);
+  font: inherit; font-weight: var(--font-weight-semibold); cursor: pointer;
+}
+.theke-cfg-step-no {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--color-accent-soft);
+  color: var(--color-accent-text); font-size: var(--font-size-sm);
+}
+.theke-cfg-step.on { border-color: var(--color-text); background: var(--color-text); color: var(--color-surface); }
+.theke-cfg-step.on .theke-cfg-step-no { background: var(--color-surface); color: var(--color-text); }
+.theke-cfg-step.done { border-color: var(--color-ok-line); background: var(--color-ok-bg); color: var(--color-ok); }
+.theke-cfg-step.done > svg { margin-left: var(--space-1); }
+
+.theke-cfg-group { margin-bottom: var(--space-3); }
+.theke-cfg-rule { margin: 0 0 var(--space-2); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.theke-cfg-rule strong { color: var(--color-text); font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+.theke-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.theke-opt {
+  appearance: none; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+  aspect-ratio: 1; min-width: 0; padding: var(--space-2); overflow: hidden;
+  border: 2px solid var(--color-line-strong); border-radius: var(--radius-lg); background: var(--color-panel); color: var(--color-text);
+  font: inherit; font-weight: var(--font-weight-semibold); text-align: center; cursor: pointer;
+}
+.theke-opt:focus-visible { outline: none; box-shadow: var(--ring); }
+.theke-opt:active:not(:disabled) { transform: scale(0.98); }
+.theke-opt:disabled { opacity: 0.45; cursor: default; }
+.theke-opt.on { border-color: var(--color-brand-red); background: var(--color-alarm-soft); color: var(--color-text); }
+/* The base button:hover fill (indigo) would win over the tile's own and leave its dark text unreadable, also right after
+   a tap on the iPad (touch keeps the hover): the Theke tiles keep their own fill under the finger and the mouse. */
+.theke-opt:hover:not(:disabled), .theke-tile:hover:not(:disabled), .theke-cat:not(.active):hover:not(:disabled),
+.theke-free:hover:not(:disabled), .theke-opt-stepper button:hover:not(:disabled) { background: var(--color-panel); }
+.theke-opt.on:hover:not(:disabled) { background: var(--color-alarm-soft); }
+.theke-cat.active:hover:not(:disabled) { background: var(--color-primary); }
+.theke-cat.menus.active:hover:not(:disabled) { background: var(--theke-menus); }
+.theke-opt-name { font-size: var(--font-size-lg); line-height: var(--line-height-tight); overflow-wrap: anywhere; hyphens: auto; }
+.theke-opt-price {
+  flex: none; padding: 2px var(--space-2); border-radius: 999px; background: var(--color-accent-soft); color: var(--color-accent-text);
+  font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.theke-opt-price.free { background: var(--color-ok-bg); color: var(--color-ok); }
+/* The price label always at the tile's foot (owner 30.11.2026), so the labels of a row stand on one height; a tile with
+   − n + has it under the stepper. A tile without picture centres its name in the space above. */
+.theke-opt-price { margin-top: auto; }
+.theke-opt.qty .theke-opt-price { order: 1; margin-top: 0; }
+.theke-opt.qty .theke-opt-stepper { margin-top: auto; }
+.theke-opt:not(.with-img) .theke-opt-name { margin-block: auto; }
+.theke-opt:not(.with-img) .theke-opt-price, .theke-opt:not(.with-img) .theke-opt-stepper { margin-top: 0; }
+.theke-opt-check {
+  position: absolute; top: var(--space-1); right: var(--space-1); display: grid; place-items: center; width: 26px; height: 26px;
+  border-radius: 999px; background: var(--color-brand-red); color: var(--color-on-alarm);
+}
+/* With a picture (a menu's products): the picture above, name and price below, all inside the square. */
+.theke-opt.with-img { justify-content: flex-start; gap: var(--space-1); padding: var(--space-1) var(--space-1) var(--space-2); }
+/* An image (a slot product, an option: docs/OPTION_RULES.md "Bilder der Optionen") square and whole, on white. */
+.theke-opt-img { display: block; flex: 1 1 0; min-height: 0; width: 100%; border-radius: var(--radius-md); background: var(--color-surface); }
+.theke-opt-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.theke-opt.with-img .theke-opt-name { font-size: var(--font-size-md); }
+/* An option allowed several times: − n + at the foot of the tile. */
+.theke-opt.qty { cursor: default; }
+.theke-opt-stepper { display: inline-flex; align-items: stretch; border: 1px solid var(--color-line-strong); border-radius: var(--radius-md); overflow: hidden; background: var(--color-panel); }
+.theke-opt-stepper button {
+  appearance: none; width: 44px; height: 40px; border: 0; background: var(--color-panel); color: var(--color-accent-text);
+  font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); cursor: pointer;
+}
+.theke-opt-stepper button:disabled { opacity: 0.35; cursor: default; }
+.theke-opt-stepper output { display: grid; place-items: center; min-width: 28px; border-inline: 1px solid var(--color-line); font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; }
+.theke-note-field {
+  display: flex; min-height: var(--control-height); padding: 0 var(--space-3); border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-md); background: var(--color-panel);
+}
+.theke-note-field:focus-within { box-shadow: var(--ring); }
+.theke-note-field input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; color: inherit; outline: none; }
+
+/* Bar and Karte: the amount large, cash amounts as large tiles, the change large on green. */
+.theke-due { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); margin: 0 0 var(--space-4); }
+.theke-due span { color: var(--color-text-muted); font-weight: var(--font-weight-semibold); }
+.theke-due strong { color: var(--color-text); font: var(--font-weight-bold) var(--t-kpi) var(--font-sans); font-size: 1.75em; letter-spacing: var(--tr-kpi); font-variant-numeric: tabular-nums; }
+.theke-cash-label { margin: 0 0 var(--space-2); color: var(--color-text-muted); font-weight: var(--font-weight-semibold); }
+.theke-cash-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin-bottom: var(--space-3); }
+.theke-cash-presets button {
+  appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 76px;
+  border: 1px solid var(--color-line-strong); border-radius: var(--radius-lg); background: var(--color-panel); color: inherit; font: inherit; cursor: pointer;
+}
+.theke-cash-presets button small { color: var(--color-text-muted); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
+.theke-cash-presets button strong { font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; }
+.theke-cash-presets button.active { background: var(--theke-cash); border-color: var(--theke-cash); color: var(--theke-on-cash); }
+.theke-cash-presets button.active small { color: var(--theke-on-cash); }
+.theke-cash-presets .theke-cash-other { grid-column: span 2; font-weight: var(--font-weight-semibold); }
+.theke-given { margin-bottom: var(--space-3); }
+.theke-change {
+  display: flex; align-items: center; justify-content: space-between; margin: 0; padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-ok-line); border-radius: var(--radius-lg); background: var(--color-ok-bg); color: var(--color-ok);
+}
+.theke-change span { font-weight: var(--font-weight-bold); }
+.theke-change strong { font: var(--font-weight-bold) var(--t-kpi) var(--font-sans); letter-spacing: var(--tr-kpi); font-variant-numeric: tabular-nums; }
+.theke-card-step { margin: 0 0 var(--space-3); text-align: center; font-size: var(--font-size-lg); }
+.theke-card-steps { margin: 0; padding-left: var(--space-6); display: grid; gap: var(--space-2); font-size: var(--font-size-lg); }
+
+/* Portrait (iPad upright) and narrow windows: the categories stay on the left with their full names, the tiles next to
+   them, the order docked at the bottom with the cart on the left and sum + Bar/Karte on the right. */
+@media (orientation: portrait), (max-width: 900px) {
+  .theke-page { --theke-order-height: 40%; --theke-rail-width: 176px; }
+  .theke-layout {
+    grid-template-columns: var(--theke-rail-width) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, var(--theke-order-height));
+    grid-template-areas: 'rail tiles' 'order order'; gap: var(--space-2);
+  }
+  .theke-free-rail { display: none; }
+  .theke-free-bar { display: inline-flex; }
+  .theke-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .theke-order {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 40%); grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: 'head head' 'cart foot';
+  }
+  .theke-order-head { grid-area: head; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .theke-when, .theke-type { width: auto; }
+  .theke-order-head > .theke-address { flex: 1 1 100%; }
+  .theke-order-head > .theke-fields { flex: 1; min-width: 280px; }
+  .theke-order-head > .theke-field { flex: 1 1 200px; }
+  .theke-cart { grid-area: cart; }
+  .theke-order-foot { grid-area: foot; border-top: 0; border-left: 1px solid var(--color-line); justify-content: flex-end; }
+  .theke-pay { grid-template-columns: 1fr; }
+}
+/* Phone: no room for a rail next to the tiles; the categories become a scrolling row on top (names still whole). */
+@media (max-width: 640px) {
+  .theke-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: 'rail' 'tiles' 'order'; }
+  .theke-rail { flex-direction: row; }
+  .theke-cats { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+  .theke-cat { width: 168px; min-height: 64px; }
+  .theke-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Options: compact tiles three in a row, as tall as their content (round picture, name, price label). */
+  .theke-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); }
+  .theke-opt, .theke-opt.with-img { aspect-ratio: auto; min-height: 76px; justify-content: flex-start; gap: 4px; padding: var(--space-2) 4px; }
+  .theke-opt:not(.with-img) { justify-content: center; }
+  .theke-opt-img { flex: none; width: 44px; height: 44px; border-radius: 50%; }
+  .theke-opt-name, .theke-opt.with-img .theke-opt-name { font-size: var(--font-size-sm); }
+  .theke-opt-price { padding: 1px 6px; font-size: var(--font-size-micro); }
+  .theke-opt-check { width: 20px; height: 20px; top: 3px; right: 3px; }
+  .theke-opt-stepper button { width: 28px; height: 28px; }
+  .theke-opt-stepper output { min-width: 20px; }
+  /* The parts: small tiles in one row, picture on top, the name below. */
+  .theke-parts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .theke-part { flex-direction: column; justify-content: flex-start; gap: 4px; min-height: 0; padding: var(--space-1) 4px; text-align: center; }
+  .theke-part-media { width: 40px; height: 40px; font-size: var(--font-size-md); }
+  .theke-part-media.drink { font-size: var(--font-size-lg); }
+  .theke-part-text { align-items: center; }
+  .theke-part-text strong { font-size: var(--font-size-sm); }
+  .theke-part-text span { display: none; }
+  .theke-part-check { width: 18px; height: 18px; top: 2px; right: 2px; }
+  .theke-tiles, .theke-cart { overflow: visible; }
+  .theke-order { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'cart' 'foot'; }
+  .theke-order-foot { border-left: 0; border-top: 1px solid var(--color-line); }
+  .theke-pay { grid-template-columns: 1fr 1fr; }
+}
+
+/* Kiosk orders to be paid at the counter (KioskOpenOrders.tsx, docs/KIOSK.md). */
+.theke-kiosk { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-warn-line); border-radius: var(--radius-lg); background: var(--color-warn-bg); }
+.theke-kiosk-title { font-weight: var(--font-weight-semibold); }
+.theke-kiosk-order { display: inline-flex; align-items: center; gap: var(--space-2); font-variant-numeric: tabular-nums; }
+.theke-kiosk-error { color: var(--color-danger); }
+.theke-kiosk-issue { flex-basis: 100%; }
+.theke-kiosk-lines { display: block; color: var(--color-text-muted); }

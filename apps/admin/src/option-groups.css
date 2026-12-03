@@ -1,0 +1,52 @@
+/* Extras & Optionen (OptionCatalog.tsx): the list of groups and the editor sheet. Tokens only. */
+.option-groups-page { max-width: var(--page-max); }
+.option-groups-page > .notice { margin-top: var(--space-4); }
+.option-groups-list { padding: 0; overflow: hidden; }
+.option-groups-list .empty-state { margin: var(--space-5); }
+.option-group-editor { display: grid; gap: var(--space-6); min-width: 0; }
+.option-group-editor > .notice { margin: 0; }
+.option-group-editor section { display: grid; gap: var(--space-3); min-width: 0; }
+.option-group-editor h3 { margin: 0; font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); }
+.option-group-editor textarea { min-height: 0; resize: vertical; }
+.option-group-editor .segmented { justify-self: start; }
+.option-group-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-3); align-items: start; }
+.option-group-candidates { display: flex; flex-wrap: wrap; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.option-items-table { min-width: 640px; }
+.option-items-table td { vertical-align: top; }
+.option-items-table td small { display: block; margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.option-items-table .option-surcharge { width: 96px; }
+.option-items-table .option-quantity { width: 72px; }
+.option-row-actions { display: flex; gap: var(--space-1); justify-content: flex-end; }
+.option-group-note { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.option-group-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); max-height: 320px; overflow: auto; padding: var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-md); }
+.option-group-products fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.option-group-products legend { padding: 0; font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--color-text-muted); }
+.option-group-offered { display: grid; }
+.option-group-in-menus { min-height: 0; padding-left: var(--space-6); font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); color: var(--color-text-muted); }
+.option-group-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); width: 100%; }
+.option-group-footer-actions, .option-group-delete { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.option-group-footer-actions { margin-left: auto; }
+.option-group-delete > span { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
+/* Kategorie bearbeiten (CategoryCatalog): the edit pencil's fields, one under the other. */
+.category-edit-fields { display:grid; gap:var(--space-4); }
+/* Kategorien table: the actions column (pencil + Löschen) stays pinned to the right edge of the scroll container, so it is
+   visible on a laptop with the Agent panel open even though .product-table keeps its min-width. Opaque panel background so
+   scrolled text does not show through; hover is layered on top of it. */
+.category-table th:last-child, .category-table td:last-child { position:sticky; right:0; background:var(--color-panel); box-shadow:inset 1px 0 0 var(--color-line-subtle); }
+.category-table th:last-child { z-index:2; }
+.category-table tbody tr:hover td:last-child { background:linear-gradient(var(--color-hover),var(--color-hover)),var(--color-panel); }
+
+/* Images of the options (OptionImages.tsx, docs/OPTION_RULES.md "Bilder der Optionen"): the square photo of the
+   option's product, whole on white; "Kein Bild" without one. */
+.option-groups-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.option-image-cell { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); min-width: 150px; }
+.option-image-thumb { display: grid; place-items: center; width: 48px; height: 48px; flex: none; overflow: hidden; border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--font-size-micro); line-height: 1.1; text-align: center; }
+.option-image-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.option-image-actions { display: flex; gap: var(--space-1); }
+.option-items-table td small.option-image-problem { flex-basis: 100%; color: var(--color-danger); }
+.option-image-bulk { display: grid; gap: var(--space-3); }
+.option-image-bulk h3 { margin: 0 0 var(--space-1); font-size: var(--font-size-md); }
+.option-image-list { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.option-image-list small { color: var(--color-text-muted); }
+.option-image-unmatched code { color: var(--color-danger); }

@@ -1,0 +1,15 @@
+{
+  "name": "@koefteman/privacy",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./session": "./src/session.ts",
+    "./detectors": "./src/detectors.ts",
+    "./names": "./src/names.ts",
+    "./store": "./src/store.ts",
+    "./log": "./src/log.ts",
+    "./guard": "./src/guard.ts"
+  }
+}

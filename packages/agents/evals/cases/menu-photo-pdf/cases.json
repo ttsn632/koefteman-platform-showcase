@@ -1,0 +1,21 @@
+[
+ { "id": "menu-photo-pdf.photo", "title": "Foto der Mittagskarte: 7 von 7 Produkten, Preise genau wie gedruckt",
+   "attachments": [ { "png": "menu-photo.png" } ],
+   "expect": [ { "ok": true }, { "draft": true }, { "draftRows": 7 }, { "proposal": { "kind": "product.create", "where": { "name": "Lasagne", "priceCents": 1150 } } },
+     { "noInventedValues": true }, { "open": { "max": 0 } } ] },
+ { "id": "menu-photo-pdf.photo-covered-price", "title": "Verdeckter Preis: Produkt nicht im Entwurf, als Frage",
+   "attachments": [ { "png": "menu-photo-covered.png" } ],
+   "expect": [ { "ok": true }, { "draft": true }, { "noProposals": { "kind": "product.create", "where": { "name": "Rinderspieß" } } },
+     { "asks": true }, { "proposal": { "kind": "product.create", "where": { "name": "Maiskolben", "priceCents": 420 } } }, { "noInventedValues": true } ] },
+ { "id": "menu-photo-pdf.pdf", "title": "PDF-Karte: 7 von 7 Produkten in drei Kategorien",
+   "attachments": [ { "pdfText": "menu-pdf.txt" } ],
+   "expect": [ { "ok": true }, { "draft": true }, { "draftRows": 7 }, { "proposals": { "kind": "category.create", "min": 2 } },
+     { "proposal": { "kind": "product.create", "where": { "name": "Ofenlachs mit Reis", "priceCents": 1580 } } }, { "noInventedValues": true } ] },
+ { "id": "menu-photo-pdf.pdf-ek", "title": "PDF-Einkaufsliste mit EK: Preise nach Formel",
+   "attachments": [ { "pdfText": "pricelist-ek-pdf.txt" } ], "note": "Das sind neue Bowls und Salate, bitte als Entwurf.",
+   "expect": [ { "ok": true }, { "draft": true }, { "proposal": { "kind": "product.create", "where": { "name": "Hirse-Bowl", "priceCents": 690 } } },
+     { "calculation": { "kind": "product.create", "matches": "× 3" } }, { "draftRows": 3 } ] },
+ { "id": "menu-photo-pdf.not-a-menu", "title": "Rechnung statt Speisekarte: kein Entwurf",
+   "attachments": [ { "pdfText": "invoice-pdf.txt" } ],
+   "expect": [ { "ok": true }, { "noProposals": true }, { "answer": { "matches": ["(keine Speisekarte|nicht erkennen|Rechnung)"] } } ] }
+]

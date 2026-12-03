@@ -1,0 +1,29 @@
+/* Newsletter sign-up (docs/KUNDEN_NEWSLETTER.md): consent checkbox at checkout and on /newsletter, and the link pages. */
+.newsletter-consent{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;margin:16px 0 0;font-size:12px;line-height:1.45;cursor:pointer}
+.newsletter-consent input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--ink)}
+.newsletter-consent a{color:inherit;text-underline-offset:2px}
+.newsletter-shell h1{margin:40px 0 20px;font-size:clamp(38px,7vw,64px);line-height:.95;letter-spacing:-.05em}
+.newsletter-form,.newsletter-result{display:grid;gap:16px;max-width:520px}
+.newsletter-form .form-grid{margin-top:0}
+.newsletter-result h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.newsletter-text{margin:0;font-size:15px;line-height:1.55}
+.newsletter-note{margin:0;font-size:13px;line-height:1.45}
+.newsletter-error{color:#b42318}
+.newsletter-link{color:inherit;font-size:13px;font-weight:700;text-underline-offset:3px}
+/* Tab "Newsletter" under Mein Konto: status line, the same consent checkbox, sign-up and one-click unsubscribe. Colours,
+   corners and buttons from the account's tokens, so Köfteman (square) and Mint (rounded, accent) follow their theme. */
+.account-newsletter{display:grid;gap:16px;max-width:620px}
+.account-newsletter h2{margin-bottom:10px}
+.newsletter-status{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;color:var(--muted);font-size:12px;font-weight:700}
+.newsletter-status strong{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r-pill);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.04em}
+.newsletter-status strong::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.newsletter-status strong[data-status="pending"]::before{background:#b7791f}
+.newsletter-status strong[data-status="confirmed"]::before{background:var(--ok,#13743a)}
+.account-newsletter .newsletter-consent{margin:0}
+.newsletter-account-form{display:grid;gap:18px}
+.newsletter-actions{display:flex;flex-wrap:wrap;gap:8px}
+.newsletter-actions button{border-radius:var(--r-ctl)}
+.newsletter-actions button:disabled{opacity:.45;cursor:not-allowed}
+.newsletter-secondary{min-height:48px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.08em;cursor:pointer}
+:root[data-shop-theme="mint"] .newsletter-status strong{background:#fff}
+@media(max-width:520px){.newsletter-actions button{flex:1 1 100%}}

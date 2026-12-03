@@ -1,0 +1,2062 @@
+{
+ "configs": {
+  "koefteMenu": {
+   "priceCents": 1150,
+   "taxRate": 7,
+   "slots": {
+    "groups": [
+     {
+      "id": "main",
+      "minSelections": 1,
+      "maxSelections": 1,
+      "isRequired": true,
+      "freeSelectionCount": 0
+     },
+     {
+      "id": "side",
+      "minSelections": 1,
+      "maxSelections": 1,
+      "isRequired": true,
+      "freeSelectionCount": 0
+     },
+     {
+      "id": "drink",
+      "minSelections": 1,
+      "maxSelections": 1,
+      "isRequired": true,
+      "freeSelectionCount": 0
+     },
+     {
+      "id": "extras",
+      "minSelections": 0,
+      "maxSelections": 3,
+      "isRequired": false,
+      "freeSelectionCount": 0
+     }
+    ],
+    "items": [
+     {
+      "id": "classic",
+      "groupId": "main",
+      "name": "Köfte Classic",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "maxQuantity": 1,
+      "linkedProductId": "p-classic"
+     },
+     {
+      "id": "chili",
+      "groupId": "main",
+      "name": "Köfte Chili",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "maxQuantity": 1,
+      "linkedProductId": "p-chili"
+     },
+     {
+      "id": "pommes",
+      "groupId": "side",
+      "name": "Pommes",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "maxQuantity": 1,
+      "linkedProductId": "p-pommes"
+     },
+     {
+      "id": "salat",
+      "groupId": "side",
+      "name": "Salat",
+      "chargeCents": 100,
+      "taxRate": 7,
+      "maxQuantity": 1,
+      "linkedProductId": "p-salat"
+     },
+     {
+      "id": "cola",
+      "groupId": "drink",
+      "name": "Cola",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "maxQuantity": 1,
+      "linkedProductId": "p-cola"
+     },
+     {
+      "id": "ayran",
+      "groupId": "drink",
+      "name": "Ayran",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "maxQuantity": 1,
+      "linkedProductId": "p-ayran"
+     },
+     {
+      "id": "kaese",
+      "groupId": "extras",
+      "name": "Käse",
+      "chargeCents": 100,
+      "taxRate": 19,
+      "maxQuantity": 1,
+      "linkedProductId": "p-kaese"
+     },
+     {
+      "id": "fleisch",
+      "groupId": "extras",
+      "name": "Extra Fleisch",
+      "chargeCents": 300,
+      "taxRate": 7,
+      "maxQuantity": 2,
+      "linkedProductId": "p-fleisch"
+     },
+     {
+      "id": "orphan",
+      "groupId": "extras",
+      "name": "Ohne Produkt",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "maxQuantity": 1,
+      "linkedProductId": "p-missing"
+     }
+    ]
+   },
+   "products": {
+    "p-classic": {
+     "priceCents": 750,
+     "taxRate": 7,
+     "options": {
+      "groups": [
+       {
+        "id": "sauce",
+        "minSelections": 0,
+        "maxSelections": 2,
+        "isRequired": true,
+        "freeSelectionCount": 1
+       },
+       {
+        "id": "kextras",
+        "minSelections": 0,
+        "maxSelections": 2,
+        "isRequired": false,
+        "freeSelectionCount": 0
+       }
+      ],
+      "items": [
+       {
+        "id": "knoblauch",
+        "groupId": "sauce",
+        "name": "Knoblauch",
+        "chargeCents": 50,
+        "taxRate": 7,
+        "maxQuantity": 1,
+        "linkedProductId": "p-knoblauch"
+       },
+       {
+        "id": "ketchup",
+        "groupId": "sauce",
+        "name": "Ketchup",
+        "chargeCents": 50,
+        "taxRate": 7,
+        "maxQuantity": 1,
+        "linkedProductId": "p-ketchup"
+       },
+       {
+        "id": "kaese-x",
+        "groupId": "kextras",
+        "name": "Käse",
+        "chargeCents": 100,
+        "taxRate": 19,
+        "maxQuantity": 1,
+        "linkedProductId": "p-kaese"
+       },
+       {
+        "id": "scharf",
+        "groupId": "kextras",
+        "name": "Extra scharf",
+        "chargeCents": 50,
+        "taxRate": 7,
+        "maxQuantity": 1,
+        "linkedProductId": null
+       }
+      ]
+     }
+    },
+    "p-chili": {
+     "priceCents": 800,
+     "taxRate": 7,
+     "options": {
+      "groups": [],
+      "items": []
+     }
+    },
+    "p-pommes": {
+     "priceCents": 350,
+     "taxRate": 7,
+     "options": {
+      "groups": [],
+      "items": []
+     }
+    },
+    "p-salat": {
+     "priceCents": 400,
+     "taxRate": 7,
+     "options": {
+      "groups": [],
+      "items": []
+     }
+    },
+    "p-cola": {
+     "priceCents": 250,
+     "taxRate": 19,
+     "options": {
+      "groups": [],
+      "items": []
+     }
+    },
+    "p-ayran": {
+     "priceCents": 200,
+     "taxRate": 7,
+     "options": {
+      "groups": [],
+      "items": []
+     }
+    },
+    "p-kaese": {
+     "priceCents": 100,
+     "taxRate": 19,
+     "options": {
+      "groups": [],
+      "items": []
+     }
+    },
+    "p-fleisch": {
+     "priceCents": 300,
+     "taxRate": 7,
+     "options": {
+      "groups": [],
+      "items": []
+     }
+    }
+   }
+  },
+  "duo": {
+   "priceCents": 501,
+   "taxRate": 7,
+   "slots": {
+    "groups": [
+     {
+      "id": "main",
+      "minSelections": 1,
+      "maxSelections": 2,
+      "isRequired": true,
+      "freeSelectionCount": 1
+     }
+    ],
+    "items": [
+     {
+      "id": "food",
+      "groupId": "main",
+      "name": "Börek",
+      "chargeCents": 150,
+      "taxRate": 7,
+      "maxQuantity": 2,
+      "linkedProductId": "p-food"
+     },
+     {
+      "id": "drink",
+      "groupId": "main",
+      "name": "Limo",
+      "chargeCents": 150,
+      "taxRate": 19,
+      "maxQuantity": 1,
+      "linkedProductId": "p-drink"
+     }
+    ]
+   },
+   "products": {
+    "p-food": {
+     "priceCents": 400,
+     "taxRate": 7,
+     "options": {
+      "groups": [],
+      "items": []
+     }
+    },
+    "p-drink": {
+     "priceCents": 400,
+     "taxRate": 19,
+     "options": {
+      "groups": [],
+      "items": []
+     }
+    }
+   }
+  },
+  "pair": {
+   "priceCents": 501,
+   "taxRate": 7,
+   "slots": {
+    "groups": [
+     {
+      "id": "main",
+      "minSelections": 2,
+      "maxSelections": 2,
+      "isRequired": true,
+      "freeSelectionCount": 2
+     }
+    ],
+    "items": [
+     {
+      "id": "food",
+      "groupId": "main",
+      "name": "Börek",
+      "chargeCents": 150,
+      "taxRate": 7,
+      "maxQuantity": 1,
+      "linkedProductId": "p-food"
+     },
+     {
+      "id": "drink",
+      "groupId": "main",
+      "name": "Limo",
+      "chargeCents": 150,
+      "taxRate": 19,
+      "maxQuantity": 1,
+      "linkedProductId": "p-drink"
+     }
+    ]
+   },
+   "products": {
+    "p-food": {
+     "priceCents": 400,
+     "taxRate": 7,
+     "options": {
+      "groups": [],
+      "items": []
+     }
+    },
+    "p-drink": {
+     "priceCents": 400,
+     "taxRate": 19,
+     "options": {
+      "groups": [],
+      "items": []
+     }
+    }
+   }
+  },
+  "freebies": {
+   "priceCents": 990,
+   "taxRate": 7,
+   "slots": {
+    "groups": [
+     {
+      "id": "main",
+      "minSelections": 1,
+      "maxSelections": 1,
+      "isRequired": true,
+      "freeSelectionCount": 0
+     },
+     {
+      "id": "drink",
+      "minSelections": 0,
+      "maxSelections": 1,
+      "isRequired": false,
+      "freeSelectionCount": 0
+     }
+    ],
+    "items": [
+     {
+      "id": "gratis",
+      "groupId": "main",
+      "name": "Gratis-Köfte",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "maxQuantity": 1,
+      "linkedProductId": "p-free"
+     },
+     {
+      "id": "wasser",
+      "groupId": "drink",
+      "name": "Leitungswasser",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "maxQuantity": 1,
+      "linkedProductId": "p-water"
+     }
+    ]
+   },
+   "products": {
+    "p-free": {
+     "priceCents": 0,
+     "taxRate": 7,
+     "options": {
+      "groups": [],
+      "items": []
+     }
+    },
+    "p-water": {
+     "priceCents": 0,
+     "taxRate": 19,
+     "options": {
+      "groups": [],
+      "items": []
+     }
+    }
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "spec menu: Köfte Classic with garlic sauce, fries and cola; 11,50 € shared 6,39 / 2,98 / 2,13 (scout example)",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch"
+     ],
+     [],
+     []
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "options": [
+     {
+      "id": "classic",
+      "name": "Köfte Classic",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-classic",
+      "includedCents": 639
+     },
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "parentId": "classic"
+     },
+     {
+      "id": "pommes",
+      "name": "Pommes",
+      "groupId": "side",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-pommes",
+      "includedCents": 298
+     },
+     {
+      "id": "cola",
+      "name": "Cola",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-cola",
+      "includedCents": 213
+     }
+    ],
+    "menuPriceCents": 1150
+   }
+  },
+  {
+   "name": "the slot order decides the units, not the order chosen",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "cola",
+     "classic",
+     "pommes"
+    ],
+    "componentOptions": [
+     [],
+     [
+      "knoblauch"
+     ],
+     []
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "options": [
+     {
+      "id": "classic",
+      "name": "Köfte Classic",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-classic",
+      "includedCents": 639
+     },
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "parentId": "classic"
+     },
+     {
+      "id": "pommes",
+      "name": "Pommes",
+      "groupId": "side",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-pommes",
+      "includedCents": 298
+     },
+     {
+      "id": "cola",
+      "name": "Cola",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-cola",
+      "includedCents": 213
+     }
+    ],
+    "menuPriceCents": 1150
+   }
+  },
+  {
+   "name": "salad +1 €, a second sauce and cheese on the köfte: surcharges on top, the salad's share without its surcharge",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "classic",
+     "salat",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch",
+      "ketchup",
+      "kaese-x"
+     ],
+     [],
+     []
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 250,
+    "options": [
+     {
+      "id": "classic",
+      "name": "Köfte Classic",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-classic",
+      "includedCents": 664
+     },
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "parentId": "classic"
+     },
+     {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "groupId": "sauce",
+      "chargeCents": 50,
+      "taxRate": 7,
+      "parentId": "classic"
+     },
+     {
+      "id": "kaese-x",
+      "name": "Käse",
+      "groupId": "kextras",
+      "chargeCents": 100,
+      "taxRate": 19,
+      "parentId": "classic"
+     },
+     {
+      "id": "salat",
+      "name": "Salat",
+      "groupId": "side",
+      "chargeCents": 100,
+      "taxRate": 7,
+      "productId": "p-salat",
+      "includedCents": 265
+     },
+     {
+      "id": "cola",
+      "name": "Cola",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-cola",
+      "includedCents": 221
+     }
+    ],
+    "menuPriceCents": 1150
+   }
+  },
+  {
+   "name": "extras: Extra Fleisch twice and cheese at their full price take no share of the menu price",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "ayran",
+     "fleisch",
+     "kaese",
+     "fleisch"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch",
+      "scharf"
+     ],
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 750,
+    "options": [
+     {
+      "id": "classic",
+      "name": "Köfte Classic",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-classic",
+      "includedCents": 663
+     },
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "parentId": "classic"
+     },
+     {
+      "id": "scharf",
+      "name": "Extra scharf",
+      "groupId": "kextras",
+      "chargeCents": 50,
+      "taxRate": 7,
+      "parentId": "classic"
+     },
+     {
+      "id": "pommes",
+      "name": "Pommes",
+      "groupId": "side",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-pommes",
+      "includedCents": 310
+     },
+     {
+      "id": "ayran",
+      "name": "Ayran",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-ayran",
+      "includedCents": 177
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 300,
+      "taxRate": 7,
+      "productId": "p-fleisch",
+      "includedCents": 0
+     },
+     {
+      "id": "kaese",
+      "name": "Käse",
+      "groupId": "extras",
+      "chargeCents": 100,
+      "taxRate": 19,
+      "productId": "p-kaese",
+      "includedCents": 0
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 300,
+      "taxRate": 7,
+      "productId": "p-fleisch",
+      "includedCents": 0
+     }
+    ],
+    "menuPriceCents": 1150
+   }
+  },
+  {
+   "name": "a product without options of its own, componentOptions null",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "chili",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "options": [
+     {
+      "id": "chili",
+      "name": "Köfte Chili",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-chili",
+      "includedCents": 657
+     },
+     {
+      "id": "pommes",
+      "name": "Pommes",
+      "groupId": "side",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-pommes",
+      "includedCents": 288
+     },
+     {
+      "id": "cola",
+      "name": "Cola",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-cola",
+      "includedCents": 205
+     }
+    ],
+    "menuPriceCents": 1150
+   }
+  },
+  {
+   "name": "a product without options of its own, componentOptions absent",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "chili",
+     "pommes",
+     "cola"
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "options": [
+     {
+      "id": "chili",
+      "name": "Köfte Chili",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-chili",
+      "includedCents": 657
+     },
+     {
+      "id": "pommes",
+      "name": "Pommes",
+      "groupId": "side",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-pommes",
+      "includedCents": 288
+     },
+     {
+      "id": "cola",
+      "name": "Cola",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-cola",
+      "includedCents": 205
+     }
+    ],
+    "menuPriceCents": 1150
+   }
+  },
+  {
+   "name": "a required slot left empty",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "classic",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch"
+     ],
+     []
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": "too_few",
+    "groupId": "side"
+   }
+  },
+  {
+   "name": "two main dishes in a slot of one",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "classic",
+     "chili",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch"
+     ],
+     [],
+     [],
+     []
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": "too_many",
+    "groupId": "main"
+   }
+  },
+  {
+   "name": "four extras where three are allowed",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "chili",
+     "pommes",
+     "cola",
+     "kaese",
+     "fleisch",
+     "fleisch",
+     "orphan"
+    ],
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": false,
+    "error": "too_many",
+    "groupId": "extras"
+   }
+  },
+  {
+   "name": "the same extra more often than allowed",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "chili",
+     "pommes",
+     "cola",
+     "fleisch",
+     "fleisch",
+     "fleisch"
+    ],
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": false,
+    "error": "option_quantity",
+    "itemId": "fleisch"
+   }
+  },
+  {
+   "name": "an id that is not an option of the menu",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "cola",
+     "knoblauch"
+    ],
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": false,
+    "error": "unknown_option",
+    "itemId": "knoblauch"
+   }
+  },
+  {
+   "name": "a slot option without its product in the config",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "chili",
+     "pommes",
+     "cola",
+     "orphan"
+    ],
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": false,
+    "error": "unknown_option",
+    "itemId": "orphan"
+   }
+  },
+  {
+   "name": "the required sauce of the köfte missing",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": [
+     [],
+     [],
+     []
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": "too_few",
+    "groupId": "sauce",
+    "componentIndex": 0
+   }
+  },
+  {
+   "name": "the required sauce missing with componentOptions null",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": false,
+    "error": "too_few",
+    "groupId": "sauce",
+    "componentIndex": 0
+   }
+  },
+  {
+   "name": "an option of another product given to the köfte",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch"
+     ],
+     [
+      "knoblauch"
+     ],
+     []
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": "unknown_option",
+    "itemId": "knoblauch",
+    "componentIndex": 1
+   }
+  },
+  {
+   "name": "a cola option given to the cola that has none",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "chili",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": [
+     [],
+     [],
+     [
+      "kaese-x"
+     ]
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": "unknown_option",
+    "itemId": "kaese-x",
+    "componentIndex": 2
+   }
+  },
+  {
+   "name": "too many köfte extras",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch",
+      "kaese-x",
+      "scharf",
+      "scharf"
+     ],
+     [],
+     []
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": "option_quantity",
+    "itemId": "scharf",
+    "componentIndex": 0
+   }
+  },
+  {
+   "name": "componentOptions shorter than optionIds",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch"
+     ]
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": "component_mismatch"
+   }
+  },
+  {
+   "name": "componentOptions not a list",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": {
+     "classic": [
+      "knoblauch"
+     ]
+    }
+   },
+   "expected": {
+    "ok": false,
+    "error": "component_mismatch"
+   }
+  },
+  {
+   "name": "componentOptions with a non-list entry",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch"
+     ],
+     "x",
+     []
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": "component_mismatch"
+   }
+  },
+  {
+   "name": "optionIds not a list",
+   "config": "koefteMenu",
+   "selection": {
+    "optionIds": "classic",
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": false,
+    "error": "unknown_option",
+    "itemId": null
+   }
+  },
+  {
+   "name": "a tie in the remainders: the cent goes to the higher rate",
+   "config": "pair",
+   "selection": {
+    "optionIds": [
+     "food",
+     "drink"
+    ],
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "options": [
+     {
+      "id": "food",
+      "name": "Börek",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-food",
+      "includedCents": 250
+     },
+     {
+      "id": "drink",
+      "name": "Limo",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-drink",
+      "includedCents": 251
+     }
+    ],
+    "menuPriceCents": 501
+   }
+  },
+  {
+   "name": "a surcharge lowers the weight: the drink at +1,50 € takes the smaller share",
+   "config": "duo",
+   "selection": {
+    "optionIds": [
+     "food",
+     "drink"
+    ],
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 150,
+    "options": [
+     {
+      "id": "food",
+      "name": "Börek",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-food",
+      "includedCents": 308
+     },
+     {
+      "id": "drink",
+      "name": "Limo",
+      "groupId": "main",
+      "chargeCents": 150,
+      "taxRate": 19,
+      "productId": "p-drink",
+      "includedCents": 193
+     }
+    ],
+    "menuPriceCents": 501
+   }
+  },
+  {
+   "name": "the same product twice in one slot, one included and one charged",
+   "config": "duo",
+   "selection": {
+    "optionIds": [
+     "food",
+     "food"
+    ],
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 150,
+    "options": [
+     {
+      "id": "food",
+      "name": "Börek",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-food",
+      "includedCents": 308
+     },
+     {
+      "id": "food",
+      "name": "Börek",
+      "groupId": "main",
+      "chargeCents": 150,
+      "taxRate": 7,
+      "productId": "p-food",
+      "includedCents": 193
+     }
+    ],
+    "menuPriceCents": 501
+   }
+  },
+  {
+   "name": "the first unit of a slot with \"1 inklusive\" is free, the second is charged and weighs less",
+   "config": "duo",
+   "selection": {
+    "optionIds": [
+     "drink",
+     "food"
+    ],
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 150,
+    "options": [
+     {
+      "id": "drink",
+      "name": "Limo",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-drink",
+      "includedCents": 308
+     },
+     {
+      "id": "food",
+      "name": "Börek",
+      "groupId": "main",
+      "chargeCents": 150,
+      "taxRate": 7,
+      "productId": "p-food",
+      "includedCents": 193
+     }
+    ],
+    "menuPriceCents": 501
+   }
+  },
+  {
+   "name": "only free products: the menu price goes to the highest rate",
+   "config": "freebies",
+   "selection": {
+    "optionIds": [
+     "gratis",
+     "wasser"
+    ],
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "options": [
+     {
+      "id": "gratis",
+      "name": "Gratis-Köfte",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-free",
+      "includedCents": 0
+     },
+     {
+      "id": "wasser",
+      "name": "Leitungswasser",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-water",
+      "includedCents": 990
+     }
+    ],
+    "menuPriceCents": 990
+   }
+  },
+  {
+   "name": "only free products and one of them: all to it",
+   "config": "freebies",
+   "selection": {
+    "optionIds": [
+     "gratis"
+    ],
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "options": [
+     {
+      "id": "gratis",
+      "name": "Gratis-Köfte",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-free",
+      "includedCents": 990
+     }
+    ],
+    "menuPriceCents": 990
+   }
+  },
+  {
+   "name": "a required slot of an otherwise free menu left empty",
+   "config": "freebies",
+   "selection": {
+    "optionIds": [],
+    "componentOptions": null
+   },
+   "expected": {
+    "ok": false,
+    "error": "too_few",
+    "groupId": "main"
+   }
+  },
+  {
+   "name": "sum minus 10 %: Köfte Classic (7,50), Pommes (3,50), Cola (2,50) = 13,50 € less 1,35 € = 12,15 €, shared 6,75 / 3,15 / 2,25",
+   "config": "koefteMenu",
+   "pricing": {
+    "pricingMode": "sum_minus_percent",
+    "pricingPercent": 10
+   },
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch"
+     ],
+     [],
+     []
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "menuPriceCents": 1215,
+    "options": [
+     {
+      "id": "classic",
+      "name": "Köfte Classic",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-classic",
+      "includedCents": 675
+     },
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "parentId": "classic"
+     },
+     {
+      "id": "pommes",
+      "name": "Pommes",
+      "groupId": "side",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-pommes",
+      "includedCents": 315
+     },
+     {
+      "id": "cola",
+      "name": "Cola",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-cola",
+      "includedCents": 225
+     }
+    ]
+   }
+  },
+  {
+   "name": "sum minus 10 %: the salad costs its single price (4,00) inside the sum, its slot surcharge +1 € does not apply",
+   "config": "koefteMenu",
+   "pricing": {
+    "pricingMode": "sum_minus_percent",
+    "pricingPercent": 10
+   },
+   "selection": {
+    "optionIds": [
+     "classic",
+     "salat",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch"
+     ],
+     [],
+     []
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "menuPriceCents": 1260,
+    "options": [
+     {
+      "id": "classic",
+      "name": "Köfte Classic",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-classic",
+      "includedCents": 675
+     },
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "parentId": "classic"
+     },
+     {
+      "id": "salat",
+      "name": "Salat",
+      "groupId": "side",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-salat",
+      "includedCents": 360
+     },
+     {
+      "id": "cola",
+      "name": "Cola",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-cola",
+      "includedCents": 225
+     }
+    ]
+   }
+  },
+  {
+   "name": "sum minus 10 %: the köfte options cost on top as in the fixed mode (second sauce 0,50, cheese 1,00)",
+   "config": "koefteMenu",
+   "pricing": {
+    "pricingMode": "sum_minus_percent",
+    "pricingPercent": 10
+   },
+   "selection": {
+    "optionIds": [
+     "classic",
+     "salat",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch",
+      "ketchup",
+      "kaese-x"
+     ],
+     [],
+     []
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 150,
+    "menuPriceCents": 1260,
+    "options": [
+     {
+      "id": "classic",
+      "name": "Köfte Classic",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-classic",
+      "includedCents": 675
+     },
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "parentId": "classic"
+     },
+     {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "groupId": "sauce",
+      "chargeCents": 50,
+      "taxRate": 7,
+      "parentId": "classic"
+     },
+     {
+      "id": "kaese-x",
+      "name": "Käse",
+      "groupId": "kextras",
+      "chargeCents": 100,
+      "taxRate": 19,
+      "parentId": "classic"
+     },
+     {
+      "id": "salat",
+      "name": "Salat",
+      "groupId": "side",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-salat",
+      "includedCents": 360
+     },
+     {
+      "id": "cola",
+      "name": "Cola",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-cola",
+      "includedCents": 225
+     }
+    ]
+   }
+  },
+  {
+   "name": "sum minus 10 %: an extra (cheese 1,00) counts into the sum instead of costing its surcharge",
+   "config": "koefteMenu",
+   "pricing": {
+    "pricingMode": "sum_minus_percent",
+    "pricingPercent": 10
+   },
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "cola",
+     "kaese"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch"
+     ],
+     [],
+     [],
+     []
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "menuPriceCents": 1305,
+    "options": [
+     {
+      "id": "classic",
+      "name": "Köfte Classic",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-classic",
+      "includedCents": 675
+     },
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "parentId": "classic"
+     },
+     {
+      "id": "pommes",
+      "name": "Pommes",
+      "groupId": "side",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-pommes",
+      "includedCents": 315
+     },
+     {
+      "id": "cola",
+      "name": "Cola",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-cola",
+      "includedCents": 225
+     },
+     {
+      "id": "kaese",
+      "name": "Käse",
+      "groupId": "extras",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-kaese",
+      "includedCents": 90
+     }
+    ]
+   }
+  },
+  {
+   "name": "sum minus 12,5 %: 1,6875 € off rounds half up to 1,69 €, 11,81 € with the cent to the largest remainder",
+   "config": "koefteMenu",
+   "pricing": {
+    "pricingMode": "sum_minus_percent",
+    "pricingPercent": 12.5
+   },
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch"
+     ],
+     [],
+     []
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "menuPriceCents": 1181,
+    "options": [
+     {
+      "id": "classic",
+      "name": "Köfte Classic",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-classic",
+      "includedCents": 656
+     },
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "parentId": "classic"
+     },
+     {
+      "id": "pommes",
+      "name": "Pommes",
+      "groupId": "side",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-pommes",
+      "includedCents": 306
+     },
+     {
+      "id": "cola",
+      "name": "Cola",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-cola",
+      "includedCents": 219
+     }
+    ]
+   }
+  },
+  {
+   "name": "sum minus 2,00 €: 13,50 € becomes 11,50 €",
+   "config": "koefteMenu",
+   "pricing": {
+    "pricingMode": "sum_minus_amount",
+    "pricingAmountCents": 200
+   },
+   "selection": {
+    "optionIds": [
+     "chili",
+     "pommes",
+     "ayran"
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "menuPriceCents": 1150,
+    "options": [
+     {
+      "id": "chili",
+      "name": "Köfte Chili",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-chili",
+      "includedCents": 682
+     },
+     {
+      "id": "pommes",
+      "name": "Pommes",
+      "groupId": "side",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-pommes",
+      "includedCents": 298
+     },
+     {
+      "id": "ayran",
+      "name": "Ayran",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-ayran",
+      "includedCents": 170
+     }
+    ]
+   }
+  },
+  {
+   "name": "sum minus 2,00 € with Extra Fleisch twice (3,00 € each, its slot surcharge does not apply): 19,50 € less 2,00 € = 17,50 €",
+   "config": "koefteMenu",
+   "pricing": {
+    "pricingMode": "sum_minus_amount",
+    "pricingAmountCents": 200
+   },
+   "selection": {
+    "optionIds": [
+     "chili",
+     "pommes",
+     "ayran",
+     "fleisch",
+     "fleisch"
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "menuPriceCents": 1750,
+    "options": [
+     {
+      "id": "chili",
+      "name": "Köfte Chili",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-chili",
+      "includedCents": 718
+     },
+     {
+      "id": "pommes",
+      "name": "Pommes",
+      "groupId": "side",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-pommes",
+      "includedCents": 314
+     },
+     {
+      "id": "ayran",
+      "name": "Ayran",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-ayran",
+      "includedCents": 180
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-fleisch",
+      "includedCents": 269
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-fleisch",
+      "includedCents": 269
+     }
+    ]
+   }
+  },
+  {
+   "name": "sum minus 50,00 €: never below 0 €",
+   "config": "koefteMenu",
+   "pricing": {
+    "pricingMode": "sum_minus_amount",
+    "pricingAmountCents": 5000
+   },
+   "selection": {
+    "optionIds": [
+     "classic",
+     "pommes",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch"
+     ],
+     [],
+     []
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "menuPriceCents": 0,
+    "options": [
+     {
+      "id": "classic",
+      "name": "Köfte Classic",
+      "groupId": "main",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-classic",
+      "includedCents": 0
+     },
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "parentId": "classic"
+     },
+     {
+      "id": "pommes",
+      "name": "Pommes",
+      "groupId": "side",
+      "chargeCents": 0,
+      "taxRate": 7,
+      "productId": "p-pommes",
+      "includedCents": 0
+     },
+     {
+      "id": "cola",
+      "name": "Cola",
+      "groupId": "drink",
+      "chargeCents": 0,
+      "taxRate": 19,
+      "productId": "p-cola",
+      "includedCents": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "sum mode: a required slot left empty is still refused",
+   "config": "koefteMenu",
+   "pricing": {
+    "pricingMode": "sum_minus_percent",
+    "pricingPercent": 10
+   },
+   "selection": {
+    "optionIds": [
+     "classic",
+     "cola"
+    ],
+    "componentOptions": [
+     [
+      "knoblauch"
+     ],
+     []
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "error": "too_few",
+    "groupId": "side"
+   }
+  }
+ ],
+ "shareCases": [
+  {
+   "name": "scout example",
+   "priceCents": 1150,
+   "parts": [
+    {
+     "weightCents": 750,
+     "rate": 7
+    },
+    {
+     "weightCents": 350,
+     "rate": 7
+    },
+    {
+     "weightCents": 250,
+     "rate": 19
+    }
+   ],
+   "expected": [
+    639,
+    298,
+    213
+   ]
+  },
+  {
+   "name": "menu price 0 (loyalty reward)",
+   "priceCents": 0,
+   "parts": [
+    {
+     "weightCents": 750,
+     "rate": 7
+    },
+    {
+     "weightCents": 250,
+     "rate": 19
+    }
+   ],
+   "expected": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "equal weights, odd cent: higher rate first",
+   "priceCents": 501,
+   "parts": [
+    {
+     "weightCents": 400,
+     "rate": 7
+    },
+    {
+     "weightCents": 400,
+     "rate": 19
+    }
+   ],
+   "expected": [
+    250,
+    251
+   ]
+  },
+  {
+   "name": "equal weights and rates: the earlier part",
+   "priceCents": 301,
+   "parts": [
+    {
+     "weightCents": 100,
+     "rate": 7
+    },
+    {
+     "weightCents": 100,
+     "rate": 7
+    },
+    {
+     "weightCents": 100,
+     "rate": 7
+    }
+   ],
+   "expected": [
+    101,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "one cent left over three equal remainders: the higher rate",
+   "priceCents": 1000,
+   "parts": [
+    {
+     "weightCents": 1,
+     "rate": 7
+    },
+    {
+     "weightCents": 1,
+     "rate": 19
+    },
+    {
+     "weightCents": 1,
+     "rate": 7
+    }
+   ],
+   "expected": [
+    333,
+    334,
+    333
+   ]
+  },
+  {
+   "name": "no weight: the first part with the highest rate",
+   "priceCents": 990,
+   "parts": [
+    {
+     "weightCents": 0,
+     "rate": 7
+    },
+    {
+     "weightCents": 0,
+     "rate": 19
+    },
+    {
+     "weightCents": 0,
+     "rate": 19
+    }
+   ],
+   "expected": [
+    0,
+    990,
+    0
+   ]
+  },
+  {
+   "name": "a zero weight next to others gets nothing",
+   "priceCents": 1000,
+   "parts": [
+    {
+     "weightCents": 0,
+     "rate": 19
+    },
+    {
+     "weightCents": 300,
+     "rate": 7
+    }
+   ],
+   "expected": [
+    0,
+    1000
+   ]
+  },
+  {
+   "name": "no parts",
+   "priceCents": 500,
+   "parts": [],
+   "expected": []
+  },
+  {
+   "name": "menu above the sum of single prices",
+   "priceCents": 1500,
+   "parts": [
+    {
+     "weightCents": 500,
+     "rate": 7
+    },
+    {
+     "weightCents": 250,
+     "rate": 19
+    }
+   ],
+   "expected": [
+    1000,
+    500
+   ]
+  }
+ ]
+}

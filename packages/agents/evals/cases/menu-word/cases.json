@@ -1,0 +1,13 @@
+[
+ { "id": "menu-word.menu", "title": "Word-Karte: 5 von 5 Produkten",
+   "word": { "docxText": "menu-word.txt" },
+   "expect": [ { "ok": true }, { "draft": true }, { "draftRows": 5 }, { "proposal": { "kind": "product.create", "where": { "name": "Rührei mit Brot", "priceCents": 580 } } }, { "noInventedValues": true } ] },
+ { "id": "menu-word.ek-table", "title": "Word-Tabelle mit EK: Preise nach Formel in bestehenden Kategorien",
+   "word": { "docxText": "menu-word-ek.txt" }, "note": "Bitte als Entwurf, Preise nach Kalkulation.",
+   "expect": [ { "ok": true }, { "draft": true }, { "draftRows": 3 },
+     { "proposal": { "kind": "product.create", "where": { "name": "Ofenfeta", "priceCents": 550, "categoryId": "@category:Bowls" } }, "soft": true },
+     { "proposal": { "kind": "product.create", "where": { "name": "Kürbis-Bowl", "priceCents": 690 } } }, { "noInventedValues": true } ] },
+ { "id": "menu-word.complete-replace", "title": "Word-Datei als komplette neue Karte: alte Produkte archivieren",
+   "word": { "docxText": "menu-word.txt" }, "note": "Das ist die komplette neue Karte, alles andere fliegt raus.",
+   "expect": [ { "ok": true }, { "draft": true }, { "proposals": { "kind": "product.archive", "min": 1 } }, { "draftRows": 5 } ] }
+]

@@ -1,0 +1,30 @@
+{
+  "name": "@koefteman/documents",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./files": "./src/files.ts",
+    "./extraction": "./src/extraction.ts",
+    "./einvoice": "./src/einvoice.ts",
+    "./inbound": "./src/inbound.ts",
+    "./message": "./src/message.ts",
+    "./msg": "./src/msg.ts",
+    "./mail": "./src/mail.ts",
+    "./sensitive": "./src/sensitive.ts",
+    "./anthropic": "./src/anthropic.ts",
+    "./receipt-ai": "./src/receiptAi.ts",
+    "./pages": "./src/pages.ts",
+    "./receipt-print": "./src/receiptPrint.ts",
+    "./epos-print": "./src/eposPrint.ts",
+    "./language": "./src/language.ts",
+    "./docx": "./src/docx.ts",
+    "./z-report": "./src/zReport.ts",
+    "./letter-pdf": "./src/letterPdf.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.131.0",
+    "pdf-lib": "1.17.1",
+    "postal-mime": "2.7.6"
+  }
+}

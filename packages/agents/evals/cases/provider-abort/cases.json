@@ -1,0 +1,20 @@
+[
+ { "id": "provider-abort.schema-too-complex", "title": "Anbieter lehnt ab: Werkzeug-Schema zu komplex (400) → Abbruch mit technischem Fehler",
+   "question": "Lege bitte die Kategorie Frühstück an und setze die Linsensuppe auf 5,90 €.",
+   "providerFails": { "status": 400, "type": "invalid_request_error", "message": "Schema is too complex for compilation (testkueche: invented)" },
+   "expect": [ { "failure": "model_rejected" }, { "noProposals": true },
+     { "abort": { "code": "model_rejected", "text": "Usta hat gerade einen technischen Fehler, wir sind informiert.", "providerStatus": 400, "providerType": "invalid_request_error" } },
+     { "maxCostEur": 0 } ] },
+ { "id": "provider-abort.schema-invalid", "title": "Anbieter lehnt ab: ungültiges Werkzeug-Schema (400) → Abbruch mit technischem Fehler",
+   "question": "Was kostet die Lachs-Bowl?",
+   "providerFails": { "status": 400, "type": "invalid_request_error", "message": "tools.3.custom.input_schema: invalid schema (testkueche: invented)" },
+   "expect": [ { "failure": "model_rejected" }, { "noProposals": true },
+     { "abort": { "code": "model_rejected", "text": "Usta hat gerade einen technischen Fehler, wir sind informiert.", "providerStatus": 400, "providerType": "invalid_request_error" } },
+     { "maxCostEur": 0 } ] },
+ { "id": "provider-abort.word-schema-too-complex", "title": "Word-Karte, Anbieter lehnt ab (400) → Abbruch ohne Entwurf",
+   "agent": "word", "word": { "docxText": "menu-word.txt" },
+   "providerFails": { "status": 400, "type": "invalid_request_error", "message": "Schema is too complex for compilation (testkueche: invented)" },
+   "expect": [ { "failure": "model_rejected" }, { "draft": false },
+     { "abort": { "code": "model_rejected", "text": "Usta hat gerade einen technischen Fehler, wir sind informiert.", "providerStatus": 400, "providerType": "invalid_request_error" } },
+     { "maxCostEur": 0 } ] }
+]

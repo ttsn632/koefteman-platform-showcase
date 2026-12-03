@@ -1,0 +1,11 @@
+# Static asset headers (Cloudflare Workers static assets). The shop logo, which tenants.logo_url points to
+# (docs/MANDANTEN_LOGO.md), is drawn into the admin's menu banners on a canvas of another origin
+# (apps/admin/src/menuBannerCompose.ts, docs/MENU_BANNER.md); the banner can only be exported when the image comes with CORS.
+/images/logo.svg
+  Access-Control-Allow-Origin: *
+/images/logo.png
+  Access-Control-Allow-Origin: *
+# The app's code and styles: Vite names every file after its content, so a file never changes under its name. A
+# returning visitor's browser uses its copy without asking again (docs/SHOP_LADEZEIT.md).
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

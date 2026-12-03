@@ -1,0 +1,37 @@
+{
+  "name": "koefteman-ordering",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-09-14",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // Flip to "live" only together with live provider secrets (DEV-016 go-live checklist).
+  "vars": { "PAYMENT_MODE": "live" },
+  // One cron for all scheduled jobs (Workers Paid). Flagged jobs run only when their secret is "true"
+  // (RECONCILIATION_ENABLED, NOTIFICATION_RETRY_ENABLED, OPS_ALERTS_ENABLED); phone_code_purge and
+  // newsletter_purge always run (docs/BETRIEB_MONITORING.md, docs/KUNDEN_NEWSLETTER.md).
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // The restaurant's icons and manifest (docs/MANDANTEN_ICON.md) and its logo (/brand/logo, docs/SHOP_DESIGN.md) are
+    // answered by the Worker, not static files. /schueler and /gewinnspiel get their title and link preview from the
+    // Worker (docs/SCHUELERANGEBOT.md, docs/GEWINNSPIEL.md); /gewinnspiel's HTML is the built gewinnspiel.html. /beleg (the
+    // digital receipt, built beleg.html) gets its noindex/no-referrer/no-store headers from the Worker (docs/KUNDENDISPLAY.md).
+    "run_worker_first": ["/api/*", "/icons/*", "/favicon.ico", "/manifest.webmanifest", "/brand/*", "/schueler", "/gewinnspiel", "/beleg", "/beleg/"]
+  },
+  // Staging: its own Worker with its own secrets and its own Supabase project (docs/STAGING.md).
+  // Deploy with `wrangler deploy --env staging`. Custom domains are attached in the dashboard and
+  // protected by Cloudflare Access, so no routes here. vars are not inherited and must be repeated.
+  "env": {
+    "staging": {
+      "name": "koefteman-ordering-staging",
+      "workers_dev": false,
+      "preview_urls": false,
+      // Staging only ever uses Stripe test keys and the PayPal sandbox.
+      "vars": { "PAYMENT_MODE": "test" },
+      "triggers": { "crons": ["*/5 * * * *"] }
+    }
+  }
+}

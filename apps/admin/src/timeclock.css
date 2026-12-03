@@ -1,0 +1,107 @@
+/* Zeiterfassung (TimeClock.tsx, docs/ZEITERFASSUNG.md): the time clock with big touch targets for the shared tablet, the
+   monthly list and the printed time sheets (A4 portrait, one employee per sheet; only the sheets are printed while
+   body.timeclock-printing is set). */
+.timeclock-page { display: grid; gap: var(--space-4); }
+.timeclock { display: grid; gap: var(--space-4); outline: none; }
+/* The clock takes the focus only so a keyboard can type the PIN; no focus frame around the whole clock. */
+.timeclock:focus, .timeclock:focus-visible { outline: none; box-shadow: none; }
+.timeclock-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.timeclock-head > div { display: grid; gap: var(--space-1); }
+.timeclock-time { font-size: var(--font-size-display); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; line-height: 1; }
+.timeclock-day { color: var(--color-text-muted); font-size: var(--font-size-lg); }
+.timeclock-lead { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-lg); }
+
+/* Name tiles */
+.timeclock-tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.timeclock-tile { width: 100%; min-height: 96px; display: grid; align-content: center; gap: var(--space-1); padding: var(--space-4);
+  border: 1px solid var(--color-line-strong); border-radius: var(--radius-lg); background: var(--color-panel); color: var(--color-text);
+  text-align: left; cursor: pointer; transition: border-color var(--d-1) var(--ease-out), box-shadow var(--d-1) var(--ease-out); }
+.timeclock-tile:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-hover); }
+.timeclock-tile:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.timeclock-tile-name { font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); }
+.timeclock-tile-state { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--font-size-body); }
+.timeclock-tile-state i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--color-control-line); }
+.timeclock-tile-in, .timeclock-tile-in:hover:not(:disabled) { border-color: var(--color-ok-line); background: var(--color-ok-bg); }
+.timeclock-tile-in .timeclock-tile-state { color: var(--color-ok); }
+.timeclock-tile-in .timeclock-tile-state i { border-color: var(--color-ok); background: var(--color-ok); }
+.timeclock-tile-break, .timeclock-tile-break:hover:not(:disabled) { border-color: var(--color-warn-line); background: var(--color-warn-bg); }
+.timeclock-tile-break .timeclock-tile-state { color: var(--color-warn); }
+.timeclock-tile-break .timeclock-tile-state i { border-color: var(--color-warn); background: var(--color-warn); }
+.timeclock-tile-note { color: var(--color-danger); font-size: var(--font-size-sm); }
+
+/* Person, actions and PIN pad */
+.timeclock-person, .timeclock-pin, .timeclock-done { display: grid; gap: var(--space-4); justify-items: center; text-align: center; max-width: 560px; width: 100%; margin: 0 auto; }
+.timeclock-person h2, .timeclock-pin h2, .timeclock-done h2 { margin: 0; font-size: var(--font-size-display); }
+.timeclock-status { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-lg); }
+.timeclock-actions { display: grid; gap: var(--space-3); width: 100%; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.timeclock-action { min-height: 120px; border-radius: var(--radius-lg); border: 1px solid transparent; font-size: var(--font-size-2xl); font-weight: var(--font-weight-semibold); cursor: pointer; }
+.timeclock-action:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.timeclock-action-clock_in, .timeclock-action-clock_in:hover:not(:disabled) { background: var(--color-ok); color: var(--color-on-primary); }
+.timeclock-action-clock_out { background: var(--color-primary); color: var(--color-on-primary); }
+.timeclock-action-clock_out:hover:not(:disabled) { background: var(--color-primary-hover); }
+.timeclock-action-break_start, .timeclock-action-break_end,
+.timeclock-action-break_start:hover:not(:disabled), .timeclock-action-break_end:hover:not(:disabled) { background: var(--color-warn-bg); color: var(--color-warn); border-color: var(--color-warn-line); }
+.timeclock-dots { display: flex; gap: var(--space-3); min-height: 24px; }
+.timeclock-dots i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--color-control-line); }
+.timeclock-dots i.on { background: var(--color-text); border-color: var(--color-text); }
+.timeclock-keypad { display: grid; grid-template-columns: repeat(3, minmax(72px, 112px)); gap: var(--space-3); justify-content: center; }
+.timeclock-keypad button { min-height: 72px; border-radius: var(--radius-lg); border: 1px solid var(--color-line-strong); background: var(--color-panel); color: var(--color-text);
+  font-size: var(--font-size-2xl); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; cursor: pointer; }
+.timeclock-keypad button:hover:not(:disabled) { background: var(--color-hover); }
+.timeclock-keypad button:active { background: var(--color-selected); }
+.timeclock-keypad button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.timeclock-keypad .timeclock-key-muted { color: var(--color-text-muted); }
+.timeclock-keypad .timeclock-key-ok { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.timeclock-keypad .timeclock-key-ok:hover:not(:disabled) { background: var(--color-primary-hover); }
+.timeclock-done-mark { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--color-ok); color: var(--color-on-primary); font-size: var(--font-size-display); }
+.timeclock-done p { margin: 0; font-size: var(--font-size-xl); }
+
+/* Monthly list on the screen */
+.timeclock-month-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.timeclock-month-actions input { min-height: 36px; }
+.timeclock-figures { margin: 0; border-width: 1px 0 0; border-radius: 0; }
+.timeclock-hints { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); }
+.timeclock-gap { color: var(--color-danger); font-style: italic; }
+.timeclock-entries { display: grid; gap: var(--space-3); justify-items: start; }
+.timeclock-entries p { margin: 0; }
+.timeclock-entries ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); width: 100%; }
+.timeclock-entries li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line); border-radius: var(--radius-md); }
+.timeclock-entry-actions { display: inline-flex; gap: var(--space-2); }
+.timeclock-before { margin: 0; color: var(--color-text-muted); }
+
+@media (max-width: 640px) {
+  .timeclock-tiles { grid-template-columns: 1fr 1fr; }
+  .timeclock-tile { min-height: 80px; padding: var(--space-3); }
+  .timeclock-tile-name { font-size: var(--font-size-lg); }
+  .timeclock-action { min-height: 88px; font-size: var(--font-size-xl); }
+}
+
+/* Printed time sheets */
+.timeclock-sheets { display: grid; gap: var(--space-8); color: var(--color-text); font-size: var(--font-size-sm); }
+.timeclock-sheet-head h2 { margin: 0 0 var(--space-2); font-size: var(--font-size-lg); }
+.timeclock-sheet h3 { margin: var(--space-3) 0 var(--space-1); font-size: var(--font-size-md); }
+.timeclock-sheet-head dl { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); margin: 0 0 var(--space-3); }
+.timeclock-sheet-head dt { display: inline; color: var(--color-text-muted); }
+.timeclock-sheet-head dt::after { content: ': '; }
+.timeclock-sheet-head dd { display: inline; margin: 0; font-weight: var(--font-weight-semibold); }
+.timeclock-sheet-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.timeclock-sheet-table th, .timeclock-sheet-table td { border: 1px solid var(--color-line-strong); padding: 2px 6px; text-align: left; vertical-align: top; }
+.timeclock-sheet-table th { background: var(--color-surface); font-weight: var(--font-weight-semibold); }
+.timeclock-sum td { font-weight: var(--font-weight-semibold); }
+.timeclock-sheet-foot { display: grid; gap: var(--space-2); margin-top: var(--space-3); font-size: var(--font-size-micro); color: var(--color-text-muted); }
+.timeclock-sheet-foot p { margin: 0; }
+.timeclock-sign { display: flex; justify-content: space-between; gap: var(--space-8); margin-top: var(--space-8); color: var(--color-text); }
+.timeclock-sign span { flex: 1 1 0; border-top: 1px solid var(--color-text); padding-top: 2px; }
+
+@page timeclock { size: A4 portrait; margin: 12mm; }
+.timeclock-print { display: none; }
+@media print {
+  body.timeclock-printing > *:not(.timeclock-print) { display: none !important; }
+  body.timeclock-printing { background: var(--color-panel); }
+  body.timeclock-printing .timeclock-print { display: block; page: timeclock; }
+  .timeclock-print .timeclock-sheets { gap: 0; }
+  .timeclock-print .timeclock-sheet { break-after: page; }
+  .timeclock-print .timeclock-sheet:last-child { break-after: auto; }
+  .timeclock-print .timeclock-sheet-table tr { break-inside: avoid; }
+}

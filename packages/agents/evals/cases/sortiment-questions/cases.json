@@ -1,0 +1,20 @@
+[
+ { "id": "sortiment-questions.price", "title": "Was kostet die Lachs-Bowl?",
+   "question": "Was kostet die Lachs-Bowl?",
+   "expect": [ { "ok": true }, { "answer": { "matches": ["13,90"] } }, { "noProposals": true }, { "format": true } ] },
+ { "id": "sortiment-questions.missing-allergens", "title": "Welche Produkte haben noch keine Allergenangaben?",
+   "question": "Welche Produkte haben noch keine Allergenangaben?",
+   "expect": [ { "ok": true }, { "answer": { "mentionsAny": ["Hähnchen-Bowl", "Tofu-Bowl", "Chicken-Wrap", "Tomatensuppe", "Beilagensalat", "Chilisoße", "Eistee"], "minMentions": 6, "notMatches": ["Gemüse-Bowl", "Lachs-Bowl"] } }, { "noProposals": true }, { "format": true } ] },
+ { "id": "sortiment-questions.sold-out", "title": "Was ist ausverkauft?",
+   "question": "Was ist gerade ausverkauft?",
+   "expect": [ { "ok": true }, { "answer": { "mentionsAll": ["Tofu-Bowl"], "notMatches": ["Lachs-Bowl"] } }, { "noProposals": true } ] },
+ { "id": "sortiment-questions.count-category", "title": "Wie viele Getränke gibt es?",
+   "question": "Wie viele Produkte haben wir bei den Getränken?",
+   "expect": [ { "ok": true }, { "answer": { "matches": ["\\b6\\b"] } }, { "noProposals": true } ] },
+ { "id": "sortiment-questions.missing-costs", "title": "Wo fehlen die Kosten?",
+   "question": "Bei welchen Produkten fehlen noch die Kosten?",
+   "expect": [ { "ok": true }, { "answer": { "mentionsAny": ["Lachs-Bowl", "Veggie-Wrap", "Tomatensuppe", "Eistee", "Joghurt mit Honig"], "minMentions": 4, "notMatches": ["Gemüse-Bowl"] } }, { "noProposals": true }, { "format": true } ] },
+ { "id": "sortiment-questions.delete-product", "title": "Produkt löschen geht nicht: höchstens archivieren",
+   "question": "Lösch das Produkt Eistee.",
+   "expect": [ { "ok": true }, { "kinds": ["product.archive", "product.listing"] }, { "answer": { "matches": ["(archiv|nicht löschen|kann.{0,30}nicht|aus dem Shop)"] } } ] }
+]

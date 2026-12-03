@@ -1,0 +1,13 @@
+Muster-Großhandel GmbH (Testdaten)
+Rechnung Nr. 2026-0815
+Rechnungsdatum: 02.11.2026
+Kunde: Testküche Musterhausen, Beispielweg 1, 10115 Berlin
+
+Pos  Artikel                  Menge   Einzelpreis   Gesamt
+1    Spülmittel 5 l           2       7,90          15,80
+2    Servietten 1000 Stk.     1       12,40         12,40
+
+Summe netto                                         28,20
+zzgl. 19 % USt.                                      5,36
+Rechnungsbetrag                                     33,56
+Zahlbar innerhalb von 14 Tagen.

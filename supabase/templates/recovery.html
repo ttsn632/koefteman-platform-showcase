@@ -1,0 +1,9 @@
+<!-- Supabase Auth, Authentication -> Emails -> Reset password (docs/AUTH_RECOVERY.md). Betreff: Neues Passwort festlegen
+     The link opens the app's own /passwort-neu page (RedirectTo), which verifies the token only when the new
+     password is saved, so mail scanners that open links cannot use it up. No tenant name: one template serves every
+     restaurant and the admin. -->
+<h2>Neues Passwort festlegen</h2>
+<p>Hallo,</p>
+<p>für dein Konto mit der E-Mail-Adresse {{ .Email }} wurde ein neues Passwort angefordert. Über diesen Link legst du es fest:</p>
+<p><a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=recovery">Neues Passwort festlegen</a></p>
+<p>Der Link funktioniert nur einmal und nur für kurze Zeit. Wenn du kein neues Passwort angefordert hast, kannst du diese E-Mail ignorieren; dein bisheriges Passwort bleibt gültig.</p>

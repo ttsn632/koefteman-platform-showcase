@@ -1,0 +1,12 @@
+[
+ { "id": "menu-table.pfand-column", "_note": "Erfundene Getränkezeilen (fixtures/table-pfand-4.psv); Mineralwasser 0,5 l gibt es in der Testküche schon (ohne Pfand). Entscheidung des Inhabers vom 04.11.2026, docs/PFAND.md.",
+   "title": "Getränke mit Spalte „Pfand“: Pfand als eigenes Feld, nie im Preis oder EK",
+   "question": { "before": "Unsere Getränke, KV ist brutto vom Lieferanten. Bitte als Entwurf:\n\n", "file": "table-pfand-4.psv" },
+   "expect": [ { "ok": true }, { "draft": true },
+     { "proposal": { "kind": "product.create", "where": { "name": "Mango-Schorle 0,33 l", "depositCents": 25 } } },
+     { "proposal": { "kind": "product.create", "where": { "name": "Ingwer-Limo 0,33 l", "depositCents": 25 } } },
+     { "proposal": { "kind": "product.create", "where": { "name": "Kräutertee", "priceCents": 150, "depositCents": { "absent": true } } } },
+     { "proposal": { "kind": "product.update", "where": { "productId": "@product:Mineralwasser 0,5 l", "changes.depositCents": 25, "changes.priceCents": { "absent": true } } } },
+     { "answer": { "notMatches": "Pfand speichere ich noch nicht" } },
+     { "noInventedValues": true } ] }
+]

@@ -1,0 +1,287 @@
+/* The admin's own theme ("Ruhig", stage 1 of the redesign, docs/DESIGN_SYSTEM.md): calm and professional in the
+   spirit of ona.com. Strong, clear type (Geist at 500/600, base 14 px) instead of thin, a serif accent (Instrument
+   Serif) only for page headings and the greeting, an off-white page with white cards on fine lines, black primary
+   buttons, one colour accent (the logo red, for what rings and is new) and soft gradients only as an accent (the
+   greeting card, the Usta panel's head). Light and dark.
+
+   Scope: only the admin page (index.html, <html data-app="admin">) reads this file's values. The kitchen host
+   (kueche.html, data-app="kitchen"), the kiosk and the Kundendisplay keep the base tokens of tokens.css unchanged;
+   they adopt this theme surface by surface in later stages (the kitchen as the high-contrast variant below).
+
+   Theme: the system setting (prefers-color-scheme) unless the person chose Hell or Dunkel in the user menu
+   (themeModel.ts, saved per user in this browser): data-theme="light" or "dark" on <html> wins over the system. */
+
+:root[data-app='admin'] {
+  color-scheme: light dark;
+
+  /* Surfaces: an off-white page, white cards and panels on fine lines */
+  --color-surface: #f6f5f2;
+  --color-panel: #ffffff;
+  --color-panel-muted: #efede8;
+  --color-row-inactive: #ebe9e3;
+  --color-line: #e7e5df;
+  --color-line-strong: #d6d3cb;
+  --color-lane: #ffffff;
+  --color-text: #0f0f12;
+  --color-text-muted: #5c5b61;
+
+  /* Actions: ink. The primary button is black, selection and focus are ink too; the one colour accent is the logo
+     red (--color-brand-red, --color-alarm, "Neu"). */
+  --color-primary: #0f0f12;
+  --color-primary-hover: #2b2b31;
+  --color-on-primary: #ffffff;
+  --color-accent: #0f0f12;
+  --color-accent-text: #0f0f12;
+  --color-accent-soft: #efede8;
+  --color-on-accent: #ffffff;
+
+  --color-status-confirmed: #0f0f12;
+  --color-status-confirmed-bg: #efede8;
+  --color-status-done-bg: #ffffff;
+  --color-status-cancelled-bg: #ffffff;
+  --color-overlay: rgb(15 15 18 / 0.32);
+  --color-control-line: #8a8880;
+
+  /* Glass over content, and the soft warm/cool gradient used only as an accent */
+  --glass: rgb(246 245 242 / 0.8);
+  --glass-strong: rgb(255 255 255 / 0.92);
+  --glass-line: rgb(15 15 18 / 0.08);
+  --aura: none;
+  --glow-warm: #ffb35c;
+  --glow-cool: #a9b4ff;
+  --glow: radial-gradient(340px 340px at 92% -30%, color-mix(in srgb, var(--glow-warm) 55%, transparent), transparent 70%), radial-gradient(300px 300px at 62% 40%, color-mix(in srgb, var(--glow-cool) 38%, transparent), transparent 70%);
+
+  --color-sample-light-panel: #ffffff;
+  --color-sample-light-text: #0f0f12;
+
+  /* Type: Geist (self-hosted), Instrument Serif for page headings; 14 px UI base */
+  --font-sans: 'Geist Variable', 'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --t-micro: 11px/16px;
+  --tr-micro: 0.01em;
+  --t-caption: 12px/16px;
+  --tr-caption: 0em;
+  --t-ui: 14px/20px;
+  --tr-ui: -0.006em;
+  --t-body: 15px/24px;
+  --tr-body: -0.008em;
+  --t-section: 15px/22px;
+  --tr-section: -0.011em;
+  --t-title: 17px/24px;
+  --tr-title: -0.014em;
+  --t-h1: 22px/28px;
+  --tr-h1: -0.02em;
+  --t-kpi: 28px/36px;
+  --tr-kpi: -0.028em;
+  --t-display: 32px/40px;
+  --tr-display: -0.03em;
+  --t-page: 40px/44px;
+  --tr-page: -0.012em;
+  --t-hero: 48px/52px;
+  --font-size-micro: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
+  --font-size-body: 15px;
+  --font-size-lg: 17px;
+  --font-size-xl: 22px;
+  --font-size-2xl: 28px;
+  --font-size-display: 32px;
+  /* "Regular" text is 500: clear instead of thin; headings and figures 600, the serif headings 400 */
+  --font-weight-regular: 500;
+  --font-weight-page: 400;
+
+  /* Shape on the 8 px grid: badges 4, inputs 8, cards 12, dialogs and big cards 16; buttons are pills */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-button: var(--radius-pill);
+  --shadow-pop: 0 1px 2px rgb(15 15 18 / 0.05), 0 12px 32px rgb(15 15 18 / 0.1);
+  --shadow-dialog: 0 2px 6px rgb(15 15 18 / 0.05), 0 28px 80px rgb(15 15 18 / 0.18);
+  --shadow-primary: 0 1px 2px rgb(15 15 18 / 0.16);
+  --ring: 0 0 0 1px var(--color-surface), 0 0 0 3px var(--color-accent);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-accent) 14%, transparent);
+
+  /* Controls: 36 px with a mouse (sm 32, lg 40) */
+  --control-height-sm: 32px;
+  --control-height: 36px;
+  --control-height-lg: 40px;
+  --row-height: 48px;
+  --nav-item-height: 36px;
+  --chip-height: 32px;
+
+  /* Layout: a slim sidebar, a 64 px top bar with the search, wider standard pages */
+  --sidebar-width: 232px;
+  --rail-width: 64px;
+  --topbar-height: 64px;
+  --page-gutter: var(--space-8);
+  --page-max: 1200px;
+}
+
+/* The serif page heading keeps its size in the operating density (kitchen and driver roles). */
+:root[data-app='admin'] [data-density='betrieb'] {
+  --t-page: 40px/44px;
+  --tr-page: -0.012em;
+}
+
+/* Hell chosen: light form controls too, whatever the system says. */
+:root[data-app='admin'][data-theme='light'] {
+  color-scheme: light;
+}
+
+/* Touch screens: the same larger targets as everywhere else */
+@media (pointer: coarse) {
+  :root[data-app='admin'] {
+    --control-height-sm: 36px;
+    --control-height: 40px;
+    --control-height-lg: 44px;
+    --row-height: 48px;
+    --nav-item-height: 40px;
+    --chip-height: 40px;
+  }
+}
+
+/* Dark: the system's choice unless Hell was chosen, or Dunkel chosen. Both blocks carry the same values. Screen only:
+   print (HACCP report, Personalbogen, contract) always takes the light values. */
+@media screen and (prefers-color-scheme: dark) {
+  :root[data-app='admin']:not([data-theme='light']) {
+    color-scheme: dark;
+    --color-surface: #0e0e11;
+    --color-panel: #17171b;
+    --color-panel-muted: #222228;
+    --color-row-inactive: #222228;
+    --color-line: #2a2a30;
+    --color-line-strong: #3a3a42;
+    --color-lane: #17171b;
+    --color-text: #f3f2ef;
+    --color-text-muted: #a3a1aa;
+    --color-primary: #f3f2ef;
+    --color-primary-hover: #d9d8d3;
+    --color-on-primary: #0f0f12;
+    --color-accent: #f3f2ef;
+    --color-accent-text: #f3f2ef;
+    --color-accent-soft: #26262d;
+    --color-on-accent: #0f0f12;
+    --color-status-new: #ff6b5f;
+    --color-status-new-bg: #d92423;
+    --color-on-status-new: #ffffff;
+    --color-status-confirmed: #f3f2ef;
+    --color-status-confirmed-bg: #26262d;
+    --color-status-preparing: #f5bd6b;
+    --color-status-preparing-bg: #33260f;
+    --color-status-ready: #7dd69d;
+    --color-status-ready-bg: #12301e;
+    --color-status-done: #b5b3bb;
+    --color-status-done-bg: #17171b;
+    --color-status-cancelled: #ff8f87;
+    --color-status-cancelled-bg: #17171b;
+    --color-ok: #7dd69d;
+    --color-ok-bg: #12301e;
+    --color-ok-line: #1f5134;
+    --color-warn: #f5bd6b;
+    --color-warn-bg: #33260f;
+    --color-warn-line: #5a4318;
+    --color-danger: #ff8f87;
+    --color-danger-bg: #3a1614;
+    --color-danger-line: #6a2a26;
+    --color-alarm: #d92423;
+    --color-alarm-soft: #3a1614;
+    --color-on-alarm: #ffffff;
+    --color-overlay: rgb(0 0 0 / 0.6);
+    --color-control-line: #75737c;
+    --glass: rgb(14 14 17 / 0.8);
+    --glass-strong: rgb(23 23 27 / 0.94);
+    --glass-line: rgb(255 255 255 / 0.08);
+    --glow-warm: #b8632a;
+    --glow-cool: #4a54a8;
+    --color-paper: #2b2519;
+    --color-sample-light-panel: #17171b;
+    --color-sample-light-text: #f3f2ef;
+    --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.5);
+    --shadow-dialog: 0 2px 6px rgb(0 0 0 / 0.4), 0 28px 80px rgb(0 0 0 / 0.6);
+    --shadow-primary: none;
+  }
+}
+@media screen {
+  :root[data-app='admin'][data-theme='dark'] {
+    color-scheme: dark;
+    --color-surface: #0e0e11;
+    --color-panel: #17171b;
+    --color-panel-muted: #222228;
+    --color-row-inactive: #222228;
+    --color-line: #2a2a30;
+    --color-line-strong: #3a3a42;
+    --color-lane: #17171b;
+    --color-text: #f3f2ef;
+    --color-text-muted: #a3a1aa;
+    --color-primary: #f3f2ef;
+    --color-primary-hover: #d9d8d3;
+    --color-on-primary: #0f0f12;
+    --color-accent: #f3f2ef;
+    --color-accent-text: #f3f2ef;
+    --color-accent-soft: #26262d;
+    --color-on-accent: #0f0f12;
+    --color-status-new: #ff6b5f;
+    --color-status-new-bg: #d92423;
+    --color-on-status-new: #ffffff;
+    --color-status-confirmed: #f3f2ef;
+    --color-status-confirmed-bg: #26262d;
+    --color-status-preparing: #f5bd6b;
+    --color-status-preparing-bg: #33260f;
+    --color-status-ready: #7dd69d;
+    --color-status-ready-bg: #12301e;
+    --color-status-done: #b5b3bb;
+    --color-status-done-bg: #17171b;
+    --color-status-cancelled: #ff8f87;
+    --color-status-cancelled-bg: #17171b;
+    --color-ok: #7dd69d;
+    --color-ok-bg: #12301e;
+    --color-ok-line: #1f5134;
+    --color-warn: #f5bd6b;
+    --color-warn-bg: #33260f;
+    --color-warn-line: #5a4318;
+    --color-danger: #ff8f87;
+    --color-danger-bg: #3a1614;
+    --color-danger-line: #6a2a26;
+    --color-alarm: #d92423;
+    --color-alarm-soft: #3a1614;
+    --color-on-alarm: #ffffff;
+    --color-overlay: rgb(0 0 0 / 0.6);
+    --color-control-line: #75737c;
+    --glass: rgb(14 14 17 / 0.8);
+    --glass-strong: rgb(23 23 27 / 0.94);
+    --glass-line: rgb(255 255 255 / 0.08);
+    --glow-warm: #b8632a;
+    --glow-cool: #4a54a8;
+    --color-paper: #2b2519;
+    --color-sample-light-panel: #17171b;
+    --color-sample-light-text: #f3f2ef;
+    --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.5);
+    --shadow-dialog: 0 2px 6px rgb(0 0 0 / 0.4), 0 28px 80px rgb(0 0 0 / 0.6);
+    --shadow-primary: none;
+  }
+}
+
+/* The kitchen's high-contrast variant (readable from two metres, large touch targets for gloves). A surface opts in
+   with data-contrast="high": so far the kitchen's tab bars (the kitchen host's top bar, the admin's tabs for the
+   kitchen role); the dark kitchen surfaces follow in stage 4 (docs/DESIGN_SYSTEM.md, "Stufenplan"). */
+[data-contrast='high'] {
+  --color-text-muted: var(--color-text);
+  --color-line: var(--color-line-strong);
+  --control-height-sm: 48px;
+  --control-height: 56px;
+  --control-height-lg: 64px;
+  --row-height: 64px;
+}
+
+/* The kitchen host's top bar (KitchenApp.tsx, kitchen-host.css) in the admin's look: Geist (self-hosted), ink for the
+   open tab on a soft fill, light only like the rest of the kitchen host. */
+:root {
+  --kitchen-font: 'Geist Variable', 'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --kitchen-ink: #0f0f12;
+  --kitchen-on-ink: #ffffff;
+  --kitchen-tab: #f1f0ed;
+  --kitchen-tab-hover: #e7e5df;
+  /* "Kasse heute" (TillToday.tsx): the cash to count, large on every theme. */
+  --t-till: 48px/52px;
+  --tr-till: -0.03em;
+}

@@ -1,0 +1,68 @@
+/* The app "Usta" (UstaApp.tsx, docs/USTA_APP.md): the owner's phone app. One white screen: the head, the event feed and
+   Usta's chat (a bottom bar that opens the agent sheet on a phone, a column next to the feed from 900 px on). Tokens
+   only (tokens.css); the agent panel keeps its own styles (ui/agent.css). */
+
+.usta-app { min-height: 100dvh; background: var(--color-surface); color: var(--color-text); font: var(--t-ui) var(--font-sans); letter-spacing: var(--tr-ui); }
+.usta-center { display: grid; place-items: center; padding: var(--space-6) var(--space-4); }
+.usta-muted { color: var(--color-text-muted); }
+.usta-error { color: var(--color-danger); }
+.usta-note { display: flex; align-items: center; gap: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-warn-bg); color: var(--color-text); }
+
+.usta-mark { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: var(--radius-md); background: var(--color-accent-soft); color: var(--color-accent-text); }
+
+/* Sign-in */
+.usta-login { display: grid; gap: var(--space-3); width: min(360px, 100%); }
+.usta-login h1 { margin: 0; font: var(--font-weight-semibold) var(--t-h1) var(--font-sans); letter-spacing: var(--tr-h1); }
+.usta-login form { display: grid; gap: var(--space-2); }
+.usta-login input { min-height: var(--control-height-lg); }
+
+/* Head */
+.usta-shell { display: flex; flex-direction: column; }
+.usta-head { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; align-items: center; gap: var(--space-2);
+  min-height: var(--topbar-height); padding: calc(var(--space-2) + env(safe-area-inset-top)) var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--glass-line); background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.usta-head-text { display: grid; flex: 1 1 auto; min-width: 0; }
+.usta-head-text b { font: var(--font-weight-semibold) var(--t-title) var(--font-sans); letter-spacing: var(--tr-title); }
+.usta-head-text small { overflow: hidden; color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); text-overflow: ellipsis; white-space: nowrap; }
+.usta-head-text select { max-width: 100%; min-height: var(--control-height-sm); }
+
+/* Feed */
+.usta-main { flex: 1 1 auto; min-height: 0; }
+.usta-feed { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-3) var(--space-3) calc(var(--space-8) + 72px); }
+.usta-summary { margin: 0; color: var(--color-text-muted); font-weight: var(--font-weight-medium); }
+.usta-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.usta-event { display: grid; gap: var(--space-1); padding: var(--space-3); border: 1px solid var(--color-line); border-left-width: 4px; border-radius: var(--radius-md); background: var(--color-panel); scroll-margin: calc(var(--topbar-height) + var(--space-4)); }
+.usta-event-critical { border-left-color: var(--color-danger); }
+.usta-event-warning { border-left-color: var(--color-warn); }
+.usta-event-info { border-left-color: var(--color-line-strong); }
+.usta-event-closed { border-left-color: var(--color-line); }
+.usta-event-closed h2, .usta-event-closed p { color: var(--color-text-muted); }
+.usta-event-focus { box-shadow: var(--focus-ring); }
+.usta-event-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.usta-event-top time { color: var(--color-text-muted); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.usta-event h2 { margin: 0; font: var(--font-weight-semibold) var(--t-title) var(--font-sans); letter-spacing: var(--tr-title); }
+.usta-event p { margin: 0; }
+.usta-event-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-top: var(--space-1); }
+.usta-event-actions .btn { min-height: 36px; }
+.usta-closed { display: grid; gap: var(--space-2); }
+.usta-closed-toggle { display: inline-flex; align-items: center; gap: var(--space-1); justify-self: start; min-height: 36px; padding: 0 var(--space-2); border: 0; background: transparent; color: var(--color-text-muted); font-weight: var(--font-weight-medium); }
+/* Not the primary button of base.css: no fill on hover, the ring on keyboard focus. */
+.usta-closed-toggle:hover:not(:disabled) { background: var(--color-hover); color: var(--color-text); }
+.usta-closed-toggle:focus-visible { box-shadow: var(--ring); }
+
+/* Settings */
+.usta-settings-block { display: grid; gap: var(--space-2); padding-bottom: var(--space-4); }
+.usta-settings-block h3 { margin: 0; font: var(--font-weight-semibold) var(--t-section) var(--font-sans); letter-spacing: var(--tr-section); }
+.usta-settings-block h4 { margin: var(--space-2) 0 0; font-weight: var(--font-weight-semibold); }
+.usta-devices { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.usta-devices li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-line-subtle); }
+.usta-devices span { display: grid; }
+.usta-devices small { color: var(--color-text-muted); }
+.usta-privacy { display: grid; gap: var(--space-1); margin: 0; padding-left: var(--space-4); color: var(--color-text-muted); }
+
+/* Wide: feed and Usta side by side */
+.usta-wide { height: 100dvh; }
+.usta-wide .usta-main { display: grid; grid-template-columns: minmax(0, 1fr) var(--agent-width); overflow: hidden; }
+.usta-wide .usta-feed { overflow-y: auto; padding-bottom: var(--space-8); }
+.usta-chat-column { display: flex; min-height: 0; }
+.usta-chat-column .agent-panel-column { grid-column: auto; grid-row: auto; flex: 1 1 auto; width: auto; }

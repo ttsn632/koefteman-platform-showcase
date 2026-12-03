@@ -1,0 +1,16 @@
+{
+  "name": "@koefteman/integrations",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./outbox": "./src/outbox.ts",
+    "./hellocash": "./src/hellocash.ts",
+    "./hellocash-catalog": "./src/hellocashCatalog.ts",
+    "./hellocash-sync": "./src/hellocashSync.ts",
+    "./hellocash-receipts": "./src/hellocashReceipts.ts",
+    "./sumup": "./src/sumup.ts",
+    "./hellocash-z-reports": "./src/hellocashZReports.ts",
+    "./switchbot": "./src/switchbot.ts"
+  }
+}

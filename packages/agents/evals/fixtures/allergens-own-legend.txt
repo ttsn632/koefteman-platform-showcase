@@ -1,0 +1,9 @@
+Legende:
+A Gluten
+B Milch
+C Sellerie
+D Senf
+
+Hähnchen-Bowl: A, B
+Tomatensuppe: C
+Chicken-Wrap: A, D

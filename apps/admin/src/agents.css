@@ -1,0 +1,95 @@
+/* System → Agenten (UX v2): cards in a main column and a 400 px side column, the agent card with its key figures, the
+   Not-Aus, the rights and sources tables, the Verlauf timeline and the budget bar. */
+.agents-split { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--space-4); align-items: start; }
+.agents-split > * { min-width: 0; }
+.agents-stack { display: grid; gap: var(--space-4); }
+.agents-card { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: var(--radius-md); overflow: hidden; }
+.agents-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 44px; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-line); }
+.agents-card-head h2, .killswitch-title { margin: 0; font: var(--font-weight-semibold) var(--t-section) var(--font-sans); letter-spacing: var(--tr-section); }
+.agents-card-body { display: grid; gap: var(--space-3); padding: var(--space-4); }
+.agents-card-body p { margin: 0; color: var(--color-text-muted); }
+.agents-card .empty-state { border: 0; border-radius: 0; }
+.agents-hint { margin: var(--space-3) 0 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.agents-card-body .agents-hint { margin: 0; }
+.agents-notice { margin-bottom: var(--space-4); }
+.agents-notice .icon { margin-right: var(--space-2); vertical-align: -3px; color: var(--color-accent-text); }
+.agents-after { margin-top: var(--space-3); }
+
+/* Agent card: sparkle tile, name, hosting line and status; the inactive sentence; four key figures in one strip */
+.agent-hero-head { display: flex; align-items: flex-start; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-4) var(--space-4) 0; }
+.agent-hero-name { display: grid; gap: 2px; flex: 1 1 220px; min-width: 0; }
+.agent-hero-name strong { font: var(--font-weight-semibold) var(--t-title) var(--font-sans); letter-spacing: var(--tr-title); }
+.agent-hero-name span { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.agent-hero-note { margin: var(--space-3) var(--space-4) var(--space-4); color: var(--color-text-muted); }
+.agent-hero-av { width: 32px; height: 32px; }
+.agents-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; background: var(--color-panel); border: 1px solid var(--color-line); border-radius: var(--radius-md); overflow: hidden; }
+.agents-kpis-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.agent-hero .agents-kpis { border: 0; border-top: 1px solid var(--color-line); border-radius: 0; }
+.agents-kpi { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 14px var(--space-4); border-left: 1px solid var(--color-line); }
+.agents-kpi:first-child { border-left: 0; }
+.agents-kpi dt { color: var(--color-text-muted); }
+.agents-kpi dd { margin: 0; font: var(--font-weight-semibold) var(--t-kpi) var(--font-sans); letter-spacing: var(--tr-kpi); font-variant-numeric: tabular-nums; }
+.agents-kpi-hint { margin-top: -4px; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+
+/* Not-Aus: red edge while the agent may run; the button stays off until the agent is connected */
+.killswitch { border-color: var(--color-danger-line); }
+.killswitch-title { display: flex; align-items: center; gap: var(--space-2); }
+.killswitch-title .icon { color: var(--color-danger); }
+
+/* Tables: rights (Bereich, Was der Agent darf, Stufe) and knowledge sources; stacked cards on phones */
+.agents-table-wrap { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: var(--radius-md); overflow: auto; }
+.agents-table { width: 100%; border-collapse: collapse; }
+.agents-table th, .agents-table td { padding: 10px var(--space-4); border-top: 1px solid var(--color-line-subtle); text-align: left; vertical-align: middle; }
+.agents-table thead th { height: 34px; padding-top: 0; padding-bottom: 0; border-top: 0; border-bottom: 1px solid var(--color-line); color: var(--color-text-muted); font: var(--font-weight-medium) var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); white-space: nowrap; }
+.agents-usage-cache { display: block; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.agents-table thead + tbody tr:first-child > * { border-top: 0; }
+.agents-table tbody th { font-weight: var(--font-weight-medium); }
+.agents-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.agents-muted { color: var(--color-text-muted); }
+.agents-cell-end { width: 1%; white-space: nowrap; }
+.agents-level { width: 150px; min-height: var(--control-height-sm); }
+.agents-source { display: flex; align-items: center; gap: 10px; }
+.agents-thumb { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--color-panel); box-shadow: inset 0 0 0 1px var(--color-line); color: var(--color-text-muted); }
+
+/* Verlauf: filters, then the shared timeline (ui/Timeline) in a card */
+.agents-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
+.agents-area { width: auto; min-width: 180px; }
+.agents-history .timeline { padding: var(--space-4); }
+
+/* Verbrauch: budget line and bar (indigo on the grey track) */
+.agents-budget { margin-top: var(--space-4); }
+.agents-budget-head { display: flex; justify-content: space-between; gap: var(--space-3); }
+.agents-budget-head strong { font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; }
+.agents-progress { height: 6px; border-radius: var(--radius-pill); background: var(--color-panel-muted); overflow: hidden; }
+.agents-progress i { display: block; height: 100%; border-radius: inherit; background: var(--color-accent); }
+.agents-budget.is-paused .agents-progress i { background: var(--color-danger); }
+/* Budget ändern (owner): amount, then a confirmation line before set_ai_budget_v1 */
+.agents-budget-change { display: grid; justify-items: start; gap: var(--space-2); }
+.agents-budget-form { display: grid; gap: var(--space-3); max-width: 420px; padding-top: var(--space-3); border-top: 1px solid var(--color-line-subtle); }
+.agents-budget-form input { max-width: 180px; }
+.agents-budget-confirm { display: grid; gap: var(--space-2); }
+.agents-budget-confirm p { color: var(--color-text); }
+.agents-budget-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+@media (max-width: 1199px) {
+  .agents-split { grid-template-columns: minmax(0, 1fr); }
+  .agents-kpis-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agents-kpis-4 .agents-kpi:nth-child(3) { border-left: 0; }
+  .agents-kpis-4 .agents-kpi:nth-child(n+3) { border-top: 1px solid var(--color-line); }
+}
+@media (max-width: 640px) {
+  .agents-kpis-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agents-kpis-3 .agents-kpi:last-child { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--color-line); }
+  .agents-table thead { display: none; }
+  .agents-table, .agents-table tbody, .agents-table tr { display: block; }
+  .agents-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--space-3); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-line-subtle); }
+  .agents-table tbody tr:first-child { border-top: 0; }
+  .agents-table th, .agents-table td { display: block; padding: 0; border: 0; }
+  .agents-table tbody th { grid-column: 1; }
+  .agents-table .agents-cell-end { grid-column: 2; grid-row: 1; width: auto; }
+  .agents-perms td.agents-muted { grid-column: 1 / -1; }
+  .agents-sources td[data-label] { grid-column: 1; color: var(--color-text-muted); font-size: var(--font-size-sm); text-align: left; }
+  .agents-sources td[data-label]::before, .agents-usage td[data-label]::before { content: attr(data-label) ': '; }
+  .agents-usage td[data-label] { grid-column: 1 / -1; text-align: left; }
+  .agents-level { width: 140px; }
+}

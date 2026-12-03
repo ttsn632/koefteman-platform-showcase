@@ -1,0 +1,469 @@
+/* Self-service kiosk (Kiosk.tsx, docs/KIOSK.md): the tablet (iPad, Windows, Android) where the customer orders and pays
+   by themselves. The ordering screen and its product dialog (KioskConfigurator) are laid out below; the other screens
+   (start, payment, "Danke") are white with Köfteman's paper beige as the accent, like the Kundendisplay, sizes in em of
+   the page's base size, which grows with the screen. */
+
+.ki {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  font-size: var(--font-size-lg);
+  line-height: 1.3;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+@media (min-width: 1100px) and (min-height: 700px) { .ki { font-size: var(--font-size-xl); } }
+
+.ki-loading { display: grid; place-items: center; }
+.ki-status { margin: 0; color: var(--color-text-muted); }
+
+/* Start: the flyers of the Kundendisplay (CustomerDisplay IdleScreen) with "Hier bestellen" on top. */
+.ki-start { position: relative; }
+.ki-start .cd-idle { padding-bottom: 7em; }
+.ki-start-btn {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.25em, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: grid;
+  gap: 0.15em;
+  min-width: min(28em, calc(100vw - 2em));
+  padding: 0.8em 2em;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-red);
+  color: var(--color-on-alarm);
+  box-shadow: var(--shadow-dialog);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xl);
+  line-height: 1.2;
+  cursor: pointer;
+  text-align: center;
+}
+.ki-start-btn strong { font-size: 1.6em; font-weight: var(--font-weight-semibold); }
+.ki-start-btn span { font-size: 0.75em; opacity: 0.9; }
+@media (min-width: 1100px) { .ki-start-btn { font-size: var(--font-size-2xl); } }
+
+/* Ordering (owner 01.12.2026: "es muss alle bestellungen auf meinem ipad zu sehen sein, also mach die schrift kleiner und
+   die grids besser", "keine zeilenumbrüche", "links köfteman hat beige hintergrund … wie unsere homepage"): the
+   homepage beige behind everything, the categories on the left (they jump to their section), every section as a grid of
+   four white tiles (the menus as the shop's menu cards, two in a row), the white cart on the right (it scrolls; total
+   and "Weiter" stay at the bottom). Small clear type (14 px base in the operating mode, sizes in em of it), iPad landscape first
+   (1180 × 820, 1024 × 768), Windows and Android alike. */
+.ki-order {
+  --ki-line: color-mix(in srgb, var(--color-paper), var(--color-text) 7%);
+  /* A soft neutral fill (placeholders, price labels, "Abbrechen") and the placeholder's text on it. */
+  --ki-soft: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+  --ki-placeholder: color-mix(in srgb, var(--color-text-muted) 40%, var(--color-surface));
+  /* The approved kiosk look (owner 02.12.2026: "ja kiosk passt aber vll die schriftart bei den überschriften etwas
+     dünner aber sonst sehr gut"): the shop's narrow headline font (Barlow Condensed, self-hosted, kioskMain.tsx) in 600
+     for the categories, section titles, prices, "Warenkorb", the total and "Weiter"; the text stays Inter. */
+  --ki-head: 'Barlow Condensed', var(--font-sans);
+  display: grid;
+  grid-template-columns: clamp(160px, 17%, 220px) minmax(0, 1fr) clamp(260px, 29%, 360px);
+  grid-template-areas: 'nav products cart';
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-paper);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  line-height: 1.3;
+}
+@media (min-width: 1600px) and (min-height: 900px) { .ki-order { font-size: var(--font-size-md); } }
+/* The admin's base sizes (base.css: every button and field 48 px high) do not apply here; each control sets its own.
+   Without weight, so the product dialog's own element rules (papier.css, loaded later) win inside it. */
+:where(.ki-order) button { min-height: 0; font-family: var(--font-sans); }
+:where(.ki-order) input { margin: 0; }
+
+/* A text on one line that never wraps or is cut: its font size follows its length and its box (KioskConfigurator
+   fitStyle, inline: at most the size of its parent); the parents below are the boxes it measures against. */
+.ki-fit { display: block; min-width: 0; white-space: nowrap; }
+.ki-cat-name, .ki-tile-text { container-type: inline-size; }
+
+/* Categories: the homepage's beige sidebar, the logo small on top, each category with a small square picture. */
+.ki-nav {
+  grid-area: nav;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: calc(14px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+  border-right: 1px solid var(--ki-line);
+  background: var(--color-paper);
+}
+.ki-brand { display: block; padding: 2px 0 4px; }
+.ki-brand-name[hidden] { display: none; }
+.ki-brand-name { display: block; font-size: 1.29em; font-weight: var(--font-weight-bold); text-align: center; overflow-wrap: anywhere; }
+.ki-brand-logo { display: block; width: 120px; max-width: 100%; max-height: 96px; margin: 0 auto; object-fit: contain; }
+.ki-brand-logo[hidden] { display: none; }
+.ki-cats { flex: 1; display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.ki-cat {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--ki-head);
+  font-size: 1.29em;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+.ki-cat.on { background: var(--color-brand-red); color: var(--color-on-alarm); }
+.ki-cat-img {
+  position: relative; flex: none; display: grid; place-items: center; width: 38px; height: 38px; overflow: hidden;
+  border-radius: 10px; background: var(--color-surface);
+}
+.ki-cat-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ki-cat-img[data-initial]::before { content: attr(data-initial); color: var(--color-text-muted); font-size: 1em; }
+.ki-cat-name { flex: 1; min-width: 0; }
+.ki-cancel {
+  min-height: 40px; padding: 8px 10px; border: 1px solid var(--ki-line); border-radius: 10px; background: transparent;
+  color: var(--color-text-muted); font-size: 0.93em; font-weight: var(--font-weight-semibold); cursor: pointer;
+}
+
+/* Products: every section below each other, four tiles a row, as many rows as there are products. */
+.ki-products {
+  grid-area: products;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: calc(6px + env(safe-area-inset-top)) 16px 24px;
+  overflow-y: auto;
+  background: var(--color-surface);
+  overscroll-behavior: contain;
+}
+.ki-sec h2 { margin: 14px 2px 10px; font-family: var(--ki-head); font-size: 2.14em; font-weight: 600; line-height: 1; text-transform: uppercase; }
+/* Tiles at least 180 px wide: three in a row on the iPad in landscape, more on a larger screen. */
+.ki-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.ki-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* A button: the browsers' own style aligns its flex items to the start, so without this the picture (only absolute
+     children) and the name (a size container) would shrink to no width and only the price would show. */
+  align-items: stretch;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ki-line);
+  border-radius: 14px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+.ki-tile:active { box-shadow: inset 0 0 0 2px var(--color-brand-red); }
+.ki-tile-media { position: relative; display: block; aspect-ratio: 4 / 3; background: var(--color-surface); overflow: hidden; }
+.ki-tile-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.ki-tile-fallback {
+  position: absolute; inset: 0; display: grid; place-items: center; background: var(--ki-soft); color: var(--ki-placeholder);
+  font-size: 0.86em; font-weight: var(--font-weight-bold); letter-spacing: 0.08em;
+}
+.ki-tile-count {
+  position: absolute; right: 6px; top: 6px; min-width: 24px; height: 24px; padding: 0 6px; display: grid; place-items: center;
+  border-radius: 999px; background: var(--color-brand-red); color: var(--color-on-alarm); font-size: 0.86em; font-weight: var(--font-weight-bold);
+}
+.ki-tile-text { flex: 1; display: flex; flex-direction: column; gap: 3px; padding: 7px 9px 9px; min-width: 0; font-size: 0.89em; }
+.ki-tile-name { font-weight: var(--font-weight-bold); line-height: 1.3; }
+/* The price at the tile's foot on one line: the tiles of a row are equally tall, so their prices stand on one height. */
+.ki-tile-price {
+  margin-top: auto; color: var(--color-brand-red); font-family: var(--ki-head); font-size: 1.77em; font-weight: 600; line-height: 1;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+
+/* Cart: white, its lines scroll, the total and "Weiter" stay at the bottom. */
+.ki-cart {
+  grid-area: cart;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--ki-line);
+  background: var(--color-surface);
+}
+.ki-cart h2 {
+  margin: 0; padding: calc(18px + env(safe-area-inset-top)) 16px 8px; font-family: var(--ki-head); font-size: 1.86em; font-weight: 600;
+  line-height: 1; text-transform: uppercase;
+}
+.ki-lines-wrap { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; padding: 0 16px; }
+.ki-cart-empty { margin: 0; padding: 10px 0; color: var(--color-text-muted); font-size: 0.93em; font-weight: var(--font-weight-medium); }
+.ki-lines { list-style: none; margin: 0; padding: 0; }
+/* A line (owner 01.12.2026: "zeig im warenkorb auch das produktbild", "der user muss auch aus dem warenkorb entfernen
+   können anzahl angeben und ändern können"): its product's small square picture (else the shop's placeholder, the faint
+   logo on the food colour), the name with what is chosen, the price (quantity × unit price) on the right; below it − n +
+   ("−" at 1 takes the line out) and "Entfernen" on one line (owner 02.12.2026: "mach bei warenkorb plus minus ohne
+   schatten und sauberer und etwas kleiner, die anzahl genau so, und den entfernen button passe dazu an"): flat, no
+   frame and no shadow, only a light 32 px fill while pressed, each still a 44 px tap; the number as high, in the same
+   type; "Entfernen" the same, in red. */
+.ki-line { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; padding: 10px 0; border-bottom: 1px solid var(--color-line); }
+.ki-line-img { flex: none; position: relative; width: 40px; height: 40px; overflow: hidden; border-radius: 8px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--ki-line); }
+.ki-line-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.ki-line-img.is-empty { background: color-mix(in srgb, var(--color-paper), var(--color-text) 6%); box-shadow: none; }
+.ki-line-img.is-empty img { inset: 22%; width: 56%; height: 56%; opacity: 0.45; filter: grayscale(1); }
+.ki-line-main { flex: 1 1 0; display: grid; gap: 2px; min-width: 0; align-self: center; }
+.ki-line-name { min-width: 0; font-size: 0.89em; font-weight: var(--font-weight-bold); line-height: 1.3; overflow-wrap: anywhere; }
+.ki-line-price { flex: none; padding-top: 1px; font-family: var(--ki-head); font-size: 1.36em; font-weight: 600; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ki-line-detail { color: var(--color-text-muted); font-size: 0.82em; font-weight: var(--font-weight-medium); line-height: 1.35; }
+/* A menu by product (Kiosk.tsx .ki-line-parts, counterModel menuLineParts): one line per product, in a row of its own
+   under the picture and the menu's name (indented to the name, as wide as the line): "Köfte im Brot: Petersilie, Tomate · Soße: Knoblauch", "Getränk: Fanta 0,33 l", a surcharge at its end;
+   every line always whole, wrapping (no tap to open). */
+.ki-line-parts {
+  display: grid; flex: 1 0 calc(100% - 58px); gap: 2px; min-width: 0; margin: -2px 0 0 58px; padding: 0 0 0 10px;
+  border-left: 2px solid var(--ki-line); color: var(--color-text-muted); font-size: 0.82em; font-weight: var(--font-weight-medium); line-height: 1.35;
+}
+.ki-line-part { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.ki-line-part-text { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.ki-line-part-text b { color: var(--color-text); font-weight: var(--font-weight-bold); }
+.ki-line-part-extra { flex: none; color: var(--color-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ki-qty { flex: 1 0 100%; display: flex; align-items: center; gap: 0; margin: -6px -6px; }
+.ki-qty button {
+  position: relative; display: grid; place-items: center; width: 44px; min-width: 0; height: 44px; min-height: 0; padding: 0; border: 0; border-radius: 0;
+  isolation: isolate; background: transparent; box-shadow: none; color: var(--color-text); font: inherit; font-size: 0.93em; font-weight: var(--font-weight-bold); line-height: 1;
+}
+.ki-qty button::before {
+  content: ""; position: absolute; inset: 6px; z-index: -1; border-radius: 8px; background: transparent;
+}
+/* Flat (owner 02.12.2026: "plus minus hat grid schatten mach das einfach weg"): no frame, no shadow (base.css gives a
+   button without a class the primary shadow), no iPad tap highlight; only a light fill while pressed, the focus ring.
+   The build ships base.css in a stylesheet loaded after this one, so a tie in specificity goes to base.css: the
+   :not([class]) selectors outrank its button:not([class]):not(:disabled) and button:not([class]):focus-visible. */
+.ki-qty button, .ki-qty button:not([class]):not(:disabled), .ki-qty button:not([class]):focus-visible {
+  box-shadow: none; outline: none; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent;
+}
+.ki-qty button:focus-visible::before { box-shadow: var(--ring); }
+.ki-qty button:active:not(:disabled)::before { background: color-mix(in srgb, var(--color-surface), var(--color-text) 6%); }
+.ki-qty button:disabled { opacity: 0.35; cursor: default; }
+.ki-qty output {
+  display: grid; place-items: center; min-width: 32px; height: 32px; font-size: 0.93em; font-weight: var(--font-weight-bold); line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ki-qty .ki-line-remove { width: auto; margin-left: auto; padding: 0 16px; color: var(--color-brand-red); font-size: 0.86em; }
+.ki-cart-foot { flex: none; display: grid; gap: 10px; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-line); }
+.ki-error { margin: 0; color: var(--color-danger); font-size: 0.89em; font-weight: var(--font-weight-semibold); line-height: 1.35; }
+.ki-sum {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-family: var(--ki-head); font-size: 1.57em; font-weight: 600;
+  text-transform: uppercase;
+}
+.ki-sum span { display: grid; }
+.ki-sum small { color: var(--color-text-muted); font-family: var(--font-sans); font-size: 0.57em; font-weight: var(--font-weight-medium); text-transform: none; }
+.ki-sum strong { font-size: 1.36em; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* "Weiter zur Bezahlung" in the shop's green (owner 01.12.2026: "weiter zur bezahlung in grün"), white text; paler while
+   the cart is empty. */
+.ki-pay {
+  width: 100%; min-height: 56px; padding: 14px; border: 0; border-radius: 14px; background: var(--color-ok); color: var(--color-on-primary);
+  font-family: var(--ki-head); font-size: 1.57em; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; cursor: pointer;
+}
+.ki-pay:disabled { opacity: 1; background: color-mix(in srgb, var(--color-ok) 35%, var(--color-surface)); color: var(--color-on-primary); cursor: default; }
+
+/* Portrait or a small screen: the categories on top, the cart below. */
+@media (orientation: portrait), (max-width: 860px) {
+  .ki-order {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'nav' 'products' 'cart';
+  }
+  .ki-nav { flex-direction: row; align-items: center; padding: calc(8px + env(safe-area-inset-top)) 10px 8px; border-right: 0; border-bottom: 1px solid var(--ki-line); }
+  .ki-brand { display: none; }
+  .ki-cats { flex-direction: row; overflow-x: auto; overflow-y: hidden; }
+  .ki-cat { width: auto; }
+  .ki-cat-name { container-type: normal; }
+  .ki-cart { max-height: 40vh; border-left: 0; border-top: 1px solid var(--ki-line); }
+  .ki-cart h2 { padding-top: 12px; }
+}
+@media (max-width: 640px) { .ki-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* The product dialog (KioskConfigurator): the shop's dialog (@koefteman/shop-ui papier.css, options.css,
+   menu-dialog.css, loaded after this file) in a box nearly as large as the screen, without the shop's banner. Its box
+   is a column: label, title, the progress and parts (a menu) or the step tabs (a product), the step, the footer. The
+   step takes the room that is left, and its tiles fill it (KioskConfigurator StepTiles: --ki-cols columns, rows
+   --ki-tile-h high), so a step never scrolls on the iPad. */
+.ki-dlg {
+  position: fixed; inset: 0; z-index: var(--z-sheet); display: flex; align-items: center; justify-content: center;
+  padding: max(2.5vh, env(safe-area-inset-top)) max(2.5vw, env(safe-area-inset-right)) max(2.5vh, env(safe-area-inset-bottom)) max(2.5vw, env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--color-text) 50%, transparent);
+}
+.ki-dlg .ki-dlg-box {
+  position: relative; display: flex; flex-direction: column; width: min(1100px, 100%); height: 100%; padding: 24px; overflow: hidden auto;
+  overscroll-behavior: contain; border-radius: 5px;
+}
+.ki-dlg .ki-dlg-box > * { flex: none; }
+/* The shop's close button of its product window: the X alone, 44 × 44, top right. */
+.ki-dlg .ki-dlg-x {
+  position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; min-height: 0;
+  margin: 0; padding: 0; border: 0; border-radius: 5px; background: transparent; color: inherit; cursor: pointer;
+}
+.ki-dlg .ki-dlg-x:hover:not(:disabled) { background: transparent; }
+/* The footer has the width for "← ZURÜCK" and the main button side by side (the shop's narrow window puts them below
+   each other). */
+.ki-dlg .menu-actions { flex-wrap: nowrap; }
+.ki-dlg .menu-actions .add-button { flex: 0 1 auto; min-width: 220px; }
+/* The head as in the shop, made compact for the iPad (owner 01.12.2026: "bei den menüs ist es aber nicht gleich wie auf
+   der webseite"): the menu's banner whole (16:9; a product its photo) beside label, title, price and description. */
+.ki-dlg .ki-dlg-head { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.ki-dlg .ki-dlg-media {
+  position: relative; flex: none; height: 116px; aspect-ratio: 1; overflow: hidden; border-radius: 5px;
+  background: color-mix(in srgb, var(--color-paper), var(--color-text) 6%);
+}
+.ki-dlg .ki-dlg-media.is-banner { aspect-ratio: 16 / 9; }
+.ki-dlg .ki-dlg-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.ki-dlg .ki-dlg-copy { flex: 1; min-width: 0; }
+.ki-dlg .ki-dlg-copy .drawer-description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+/* A low screen (iPad 1024 × 768): less edge around the dialog and a smaller head picture, so the tiles keep four in a
+   row there too. */
+@media (max-height: 800px) {
+  .ki-dlg { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .ki-dlg .ki-dlg-media { height: 96px; }
+}
+/* The step takes the room that is left and never gets smaller than its rows need (--ki-rows tiles of 88 px): a step that
+   cannot fit then scrolls inside the dialog, every other one fits without scrolling. */
+.ki-dlg .ki-step { flex: 1 1 0; display: flex; flex-direction: column; }
+.ki-dlg .ki-step > .option-tiles-section { flex: 1 1 0; display: flex; flex-direction: column; }
+.ki-dlg .ki-step > .option-tiles-section > * { flex: none; }
+.ki-dlg .ki-step .option-tiles {
+  flex: 1 1 0; min-height: calc(var(--ki-rows, 1) * 88px + (var(--ki-rows, 1) - 1) * 8px); overflow: hidden; align-content: start;
+  grid-template-columns: repeat(var(--ki-cols, 4), minmax(0, 1fr)); grid-auto-rows: var(--ki-tile-h, auto);
+}
+/* The rows' height comes from the room (square while there is room, lower when there are many options). */
+.ki-dlg .ki-step .option-tiles .choice.choice-tile { aspect-ratio: auto; height: 100%; }
+/* A menu's drink part (KioskConfigurator StepTiles .is-drinks; owner 02.12.2026: "die bilder für die getränke sind nicht
+   einheitlich. getränkebilder können auch größer werden"): the drink photos are squares with the drink upright in the
+   middle (about 70 % of their height) on a near-white ground. The tile gives its height to the picture: the price label
+   sits on the picture's top left corner (the check of a chosen one top right), the name and the allergen line take one
+   line each (cut with "…", the full codes in the line's title). The picture is shown whole, a little enlarged (the ground
+   above and below the drink is cut, the photo's grey floor fades out under it), and multiplied into the tile, so its ground is the tile's (also the light red of a
+   chosen one): every drink stands the same size on the same ground. */
+.ki-dlg .ki-step.is-drinks .option-tiles .choice.choice-tile:has(.choice-image) { gap: 4px; padding: 6px 8px 8px; }
+.ki-dlg .ki-step.is-drinks .option-tiles .choice-image { background: transparent; }
+.ki-dlg .ki-step.is-drinks .option-tiles .choice-image img { mix-blend-mode: multiply; transform: scale(1.12); -webkit-mask-image: linear-gradient(black 86%, transparent 97%); mask-image: linear-gradient(black 86%, transparent 97%); }
+.ki-dlg .ki-step.is-drinks .option-tiles .choice-copy { gap: 0; width: 100%; justify-items: stretch; }
+.ki-dlg .ki-step.is-drinks .option-tiles .choice-copy > span,
+.ki-dlg .ki-step.is-drinks .option-tiles .food-codes { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* Every drink keeps the allergen line's room (an empty one where it has none): the pictures of a step are equally tall. */
+.ki-dlg .ki-step.is-drinks .option-tiles .food-codes,
+.ki-dlg .ki-step.is-drinks .option-tiles .choice-copy > span:not(:has(.food-codes))::after { margin-top: 2px; font-size: 12px; line-height: 16px; }
+.ki-dlg .ki-step.is-drinks .option-tiles .choice-copy > span:not(:has(.food-codes))::after { content: "\a0"; display: block; }
+.ki-dlg .ki-step.is-drinks .option-tiles .choice.choice-tile .choice-price { position: absolute; top: 10px; left: 12px; z-index: 1; margin: 0; }
+.ki-dlg .ki-summary { flex: 1 0 auto; }
+/* A menu's parts (owner 02.12.2026: "mach unter jede kategorie beim menü wie köfte im brot einen sauberen balken, köfte im
+   brot zwei saubere linien, pommes zwei saubere linien, getränk eine linie", "ja aber in der breite von dem
+   bestandteil"): no bar over them (MenuProgress bar={false}, "Schritt 2 von 4 · …" stays), under each part its own line
+   exactly as wide as the part, one equal segment per step of the part (MenuPart steps) with equal gaps, 4 px high and
+   round: done in Köfteman red, the current one in a stronger red, open ones light beige. Only in the kiosk. */
+.ki-dlg .menu-parts { margin-top: 12px; }
+.ki-dlg .menu-parts > li { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ki-dlg .menu-parts > li > .menu-part { flex: 1 1 auto; height: auto; }
+.ki-dlg .menu-part-steps { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ki-dlg .menu-part-steps li { flex: 1 1 0; min-width: 0; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--paper-3, var(--ki-line)) 88%, var(--ink, var(--color-text))); }
+.ki-dlg .menu-part-steps .is-done { background: var(--red, var(--color-brand-red)); }
+.ki-dlg .menu-part-steps .is-current { background: color-mix(in srgb, var(--red, var(--color-brand-red)) 70%, var(--ink, var(--color-text))); }
+/* The kitchen note on one line (it grows when written in): the step keeps its tiles on the iPad. */
+.ki-dlg .preparation-note-section textarea { min-height: 48px; height: 48px; }
+/* As in the shop, the footer stays at the dialog's foot: GESAMT and the main button are always in view, also in a step
+   that has to scroll. */
+.ki-dlg .drawer-footer { position: sticky; bottom: -24px; z-index: 2; }
+
+/* The menus in the overview as the shop's menu cards (@koefteman/shop-ui menu-card.css), two in a row as in the shop's
+   menu row, every menu shown (no swipe row). */
+.ki-menus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; background: transparent; }
+/* The kiosk's pictures carry their pixel size (ThekeImg): the banner keeps its 16:9 slot from the shop's card. */
+.ki-menus .mc-img { height: auto; }
+
+/* The base button:hover fill (indigo) would win over the kiosk buttons' own and leave their dark text unreadable, also right
+   after a tap on the iPad (touch keeps the hover): every kiosk button keeps its own fill under the finger and the mouse
+   (the dialog's buttons: papier.css). */
+.ki-tile:hover:not(:disabled) { background: var(--color-surface); }
+.ki-qty button:hover:not(:disabled) { background: transparent; }
+.ki-cat:not(.on):hover:not(:disabled), .ki-cancel:hover:not(:disabled) { background: transparent; }
+.ki-cat.on:hover:not(:disabled) { background: var(--color-brand-red); }
+.ki-pay:hover:not(:disabled) { background: var(--color-ok); }
+
+/* How to pay. */
+.ki-pay-total { margin: 0 0 1em; color: var(--color-text); font-size: 1.2em; }
+.ki-pay-sheet.sheet { width: min(46em, calc(100vw - 2em)); }
+.ki-pay-choices { display: grid; grid-template-columns: 1fr; gap: 1em; }
+@media (min-width: 700px) { .ki-pay-choices { grid-template-columns: 1fr 1fr; } }
+.ki-pay-choice {
+  display: grid; justify-items: center; gap: 0.35em; padding: 1.5em 1em;
+  border: 2px solid var(--color-line-strong); border-radius: var(--radius-lg); background: var(--color-surface); color: var(--color-text);
+  font-family: var(--font-sans); font-size: var(--font-size-lg); cursor: pointer; text-align: center;
+}
+.ki-pay-choice strong { font-size: 1.3em; }
+.ki-pay-choice span { color: var(--color-text-muted); }
+.ki-pay-choice.card { border-color: var(--color-brand-red); }
+.ki-pay-choice .ki-glyph { font-size: 2.4em; color: var(--color-brand-red); }
+
+/* The card on the Solo; a payment that did not go through. */
+.ki-paying, .ki-failed { display: grid; place-content: center; justify-items: center; gap: 1.5em; padding: 2em; text-align: center; }
+.ki-paying-card, .ki-failed-card { display: grid; justify-items: center; gap: 0.5em; padding: 2em 3em; border-radius: var(--radius-lg); background: var(--color-paper); }
+.ki-paying .ki-glyph { font-size: 4em; color: var(--color-brand-red); }
+.ki-paying-title { margin: 0; font-size: 1.5em; font-weight: var(--font-weight-semibold); color: var(--color-brand-red); }
+.ki-paying-amount { margin: 0; color: var(--color-text); font-size: 2.4em; font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; }
+.ki-paying-hint { margin: 0; color: var(--color-text-muted); }
+.ki-spinner { width: 2em; height: 2em; border: 0.25em solid var(--color-line); border-top-color: var(--color-brand-red); border-radius: 50%; animation: ki-spin 0.9s linear infinite; }
+@keyframes ki-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ki-spinner { animation: none; } }
+.ki-failed-title { margin: 0; color: var(--color-text); font-size: 1.4em; font-weight: var(--font-weight-semibold); max-width: 24em; }
+.ki-failed-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75em; margin-top: 1em; }
+
+/* "Danke! Deine Nr. …" (paid, with the receipt QR code) or "Fast geschafft!" (to pay at the counter). */
+.ki-thanks { display: grid; place-content: center; justify-items: center; gap: 1em; padding: 1.5em; text-align: center; }
+.ki-thanks-head { display: grid; gap: 0.25em; }
+.ki-thanks-title { margin: 0; color: var(--color-text); font-size: 2.4em; font-weight: var(--font-weight-semibold); }
+.ki-thanks-number { margin: 0; font-size: 2em; font-weight: var(--font-weight-semibold); color: var(--color-brand-red); }
+.ki-thanks-text { margin: 0; max-width: 28em; color: var(--color-text-muted); }
+.ki-codes { display: flex; justify-content: center; }
+.ki-codes .cd-qr { width: min(15em, 60vw, 38vh); }
+.ki-done {
+  display: inline-grid; justify-items: center; min-width: 12em; min-height: 3.2em; padding: 0.4em 2em;
+  border: 0; border-radius: var(--radius-pill); background: var(--color-text); color: var(--color-surface);
+  font-family: var(--font-sans); font-size: 1.2em; font-weight: var(--font-weight-semibold); cursor: pointer;
+}
+.ki-done small { color: inherit; font-size: 0.6em; font-weight: var(--font-weight-regular); opacity: 0.75; }
+
+/* "Noch da?" in the shop's look: the Papier dialog (@koefteman/shop-ui papier.css, loaded after this file: its tokens,
+   type and colours, kicker, title, the black .add-button and the light .menu-back-button) on the kiosk's dark veil, made
+   larger for the touch screen (em of the dialog's 16 px, the title of its 24 px), the countdown ring in the brand red.
+   The shop's tokens are read with the admin's as the fallback. Any touch on it keeps the order (Kiosk.tsx StillThere). */
+.ki-still {
+  position: fixed; inset: 0; z-index: var(--z-sheet); display: grid; place-items: center; padding: 24px;
+  background: color-mix(in srgb, var(--color-text) 50%, transparent); cursor: pointer;
+}
+.ki-still .ki-still-box {
+  display: grid; justify-items: center; width: min(560px, 100%); padding: 40px 40px 32px; border-radius: 5px;
+  box-shadow: var(--shadow-dialog); text-align: center; cursor: default;
+}
+/* The dialog takes the focus (not its button: a ring around WEITER BESTELLEN on a touch screen). */
+.ki-still .ki-still-box:focus { outline: none; }
+.ki-still .shop-ui .drawer-label { margin-top: 20px; padding: 0; }
+.ki-still .shop-ui h2 { margin: 6px 0 0; padding: 0; font-size: 2em; line-height: 1.15; letter-spacing: -.03em; }
+.ki-still .shop-ui .ki-still-text { margin: 12px 0 0; max-width: 24em; color: var(--muted, var(--color-text-muted)); font-size: 1.25em; line-height: 1.4; }
+.ki-still .ki-still-actions { display: grid; gap: 12px; width: 100%; margin-top: 32px; }
+.ki-still .ki-still-actions .add-button { width: 100%; min-height: 72px; font-size: 1.25em; font-weight: var(--font-weight-bold); letter-spacing: .02em; }
+.ki-still .ki-still-actions .menu-back-button { width: 100%; min-height: 56px; padding: 0 24px; font-size: 1em; font-weight: var(--font-weight-semibold); letter-spacing: -.009em; }
+.ki-still-ring { position: relative; width: 112px; height: 112px; }
+.ki-still-ring svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ki-still-ring circle { fill: none; stroke-width: 8; }
+.ki-still-ring .ki-still-ring-track { stroke: var(--paper-3, var(--color-line)); }
+.ki-still-ring .ki-still-ring-bar { stroke: var(--red, var(--color-brand-red)); stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.ki-still-ring span {
+  position: absolute; inset: 0; display: grid; place-items: center; color: var(--red, var(--color-brand-red));
+  font-size: 2.5em; font-weight: var(--font-weight-bold); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+@media (prefers-reduced-motion: reduce) { .ki-still-ring .ki-still-ring-bar { transition: none; } }
+
+/* Pairing: the Kundendisplay's form. */
+.ki-pair { display: grid; place-items: center; }

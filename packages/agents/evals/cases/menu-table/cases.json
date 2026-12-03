@@ -1,0 +1,22 @@
+[
+ { "id": "menu-table.table-37", "_note": "Die erfundene 37-Zeilen-Tabelle der Testküche (fixtures/testkueche-table-37.psv) als Eingabe; die Testküche hier ohne Sortiment.",
+   "title": "37-Zeilen-Tabelle: 37 von 37 Zeilen mit Preis aus dem KV",
+   "tenant": { "catalog": "empty" },
+   "question": { "before": "Hier ist unsere Speisekarte als Tabelle. KV ist der Netto-Einkaufspreis, rechne die Preise bitte nach Kalkulation. Leg alles als Entwurf an:\n\n", "file": "testkueche-table-37.psv" },
+   "expect": [ { "ok": true }, { "draft": true }, { "draftRows": 37 }, { "proposals": { "kind": "product.create", "count": 37 } }, { "open": { "max": 0 } },
+     { "proposal": { "kind": "product.create", "where": { "name": "Limettensoße", "priceCents": 50 } } }, { "noInventedValues": true } ] },
+ { "id": "menu-table.table-37-coverage", "title": "37-Zeilen-Tabelle: Abgleich „37 von 37 Zeilen übernommen“",
+   "requires": ["module:menuTable.ts"],
+   "tenant": { "catalog": "empty" },
+   "question": { "before": "Hier ist unsere Speisekarte als Tabelle, KV = Netto-EK. Bitte alles als Entwurf:\n\n", "file": "testkueche-table-37.psv" },
+   "expect": [ { "ok": true }, { "coverage": { "rows": 37, "taken": 37 } }, { "draftRows": 37 } ] },
+ { "id": "menu-table.kosten-column", "title": "Spalte „Kosten“ als EK, Beschreibung je Zeile wörtlich (6 von 6)",
+   "question": { "before": "Neue Produkte als Tabelle, Kosten = netto:\n", "file": "table-kosten-6.psv" },
+   "expect": [ { "ok": true }, { "draft": true }, { "draftRows": 6 }, { "open": { "max": 0 } },
+     { "proposal": { "kind": "product.create", "where": { "name": "Hirse-Bowl", "priceCents": 690 } } },
+     { "proposal": { "kind": "product.create", "where": { "name": "Feta-Wrap", "description": "Feta, Gurke, Minze" } }, "soft": true }, { "noInventedValues": true } ] },
+ { "id": "menu-table.vk-tabs", "title": "Tabelle mit Tabs und VK: Preise genau wie geschrieben (5 von 5)",
+   "question": { "before": "Aus Excel kopiert, VK sind die Verkaufspreise:\n", "file": "table-vk-5.tsv" },
+   "expect": [ { "ok": true }, { "draft": true }, { "draftRows": 5 }, { "proposal": { "kind": "product.create", "where": { "name": "Gnocchi Salbei", "priceCents": 1060 } } },
+     { "noInventedValues": true }, { "open": { "max": 0 } } ] }
+]

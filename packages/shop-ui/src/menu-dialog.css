@@ -1,0 +1,64 @@
+/* The shop's menu dialog, shared with the kiosk (docs/MENUES.md, docs/DESIGN_SYSTEM.md "Dialog-Bausteine"; dialog.tsx
+   MenuProgress, MenuParts): the progress, the menu's parts and the footer's buttons. The shop loads it right before its
+   own menu.css. */
+/* Progress: "Schritt 2 von 5 · Beilage wählen", one segment per step, all equally wide with equal 8 px gaps (the gap of
+   the parts below), 6 px high and round (owner 02.12.2026: "der fortschrittsbalken bei den menüs im kiosk ist nicht
+   sauber"): the current one in the preset's accent, the done ones in a lighter tint of it, the open ones light beige;
+   each a 44 px tall hit area around its bar, the bar 10 px under the title, 16 px over the parts and as wide as them (the parts, later in the page, keep their taps where the hit area reaches over them). A segment
+   shows a ring on hover only with a real pointer (a tapped one on a touch screen would keep it). Each step change
+   scrolls it to the top, below the close button (12 + 44 + 12 px). */
+.menu-progress{margin:24px 0 0;scroll-margin-top:68px}
+.menu-progress-title{margin:0;color:var(--ink);font:400 14px/20px var(--f,inherit)}
+.menu-progress-count{color:var(--muted)}
+.menu-progress-title strong{font-weight:700}
+.menu-steps{display:flex;gap:8px;margin:-9px 0 -19px;padding:0;list-style:none}
+.menu-steps li{flex:1 1 0;min-width:0}
+.menu-steps button{display:flex;align-items:center;width:100%;height:44px;min-height:0;padding:0;border:0;background:transparent;cursor:pointer}
+.menu-steps button:disabled{cursor:default}
+.menu-step-bar{display:block;width:100%;height:6px;border-radius:3px;background:color-mix(in srgb,var(--paper-3,var(--line)) 88%,var(--ink));transition:background-color 160ms}
+.menu-steps .is-done .menu-step-bar{background:color-mix(in srgb,var(--step-current) 45%,var(--paper,#fff))}
+.menu-steps .is-current .menu-step-bar{background:var(--step-current)}
+@media(hover:hover){.menu-steps button:not(:disabled):hover .menu-step-bar{box-shadow:0 0 0 1px var(--ink)}}
+.menu-steps button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+/* The menu's parts (MenuDialog.tsx MenuParts): per slot a tile with the chosen product's picture (a drink part up to
+   three small drink photos side by side), the slot and what is chosen; the current part with a dark edge, a passing one
+   with a green check. On a phone the parts are small tiles in one row: picture on top, the slot's name below. */
+.menu-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.menu-part{position:relative;display:flex;align-items:center;gap:10px;width:100%;height:100%;min-height:72px;padding:8px 10px 8px 8px;border:0;border-radius:var(--r-card,5px);background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);-webkit-text-fill-color:var(--ink);text-align:left;cursor:pointer}
+.menu-part:disabled{opacity:.5;cursor:default}
+.menu-part.is-current{box-shadow:inset 0 0 0 2px var(--ink)}
+.menu-part.is-done::after{content:"✓";position:absolute;top:6px;right:6px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ok,#13743a);color:#fff;-webkit-text-fill-color:#fff;font:700 12px/1 var(--f,inherit)}
+.menu-part-media{display:grid;flex:none;place-items:center;width:56px;height:56px;overflow:hidden;border-radius:calc(var(--r-card,5px) - 1px);background:#fff;font:700 20px/1 var(--f,inherit)}
+.menu-part-media.is-empty{background:var(--paper-3)}
+.menu-part-media img{display:block;width:100%;height:100%;object-fit:contain}
+.menu-part-media.is-drinks{position:relative;display:block}
+.menu-part-media.is-drinks img{position:absolute;top:8%;width:46%;height:84%}
+.menu-part-media.is-drinks img:nth-child(1){left:2%}
+.menu-part-media.is-drinks img:nth-child(2){left:27%}
+.menu-part-media.is-drinks img:nth-child(3){left:52%}
+.menu-part-media.is-drinks.is-1 img{left:15%;width:70%}
+.menu-part-media.is-drinks.is-2 img:nth-child(1){left:10%}
+.menu-part-media.is-drinks.is-2 img:nth-child(2){left:44%}
+.menu-part-copy{display:grid;gap:2px;min-width:0}
+.menu-part-copy strong{font:700 14px/18px var(--f,inherit)}
+.menu-part-copy span{color:var(--muted);-webkit-text-fill-color:var(--muted);font:400 13px/18px var(--f,inherit);overflow-wrap:anywhere}
+.menu-part:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* The footer fits every width from 320 px: "Zurück" keeps its size, the main button takes the rest and shortens its
+   label with "…" instead of running over (.add-label, shop-v2.css); too little room and it gets a row of its own. */
+.menu-footer{flex-wrap:wrap}
+.menu-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:0;margin-left:auto}
+.menu-actions .add-button{flex:1 1 180px;min-width:0}
+.menu-back-button{flex:none;white-space:nowrap;padding:13px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);-webkit-text-fill-color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.04em;cursor:pointer}
+
+@media(max-width:520px){
+ .menu-actions{width:100%}
+ .menu-actions .add-button{padding:0 12px;font-size:14px}
+ .menu-back-button{padding:0 12px}
+ .menu-parts{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:12px}
+ .menu-part{flex-direction:column;justify-content:flex-start;gap:4px;min-height:0;padding:6px 4px;text-align:center}
+ .menu-part-media{width:40px;height:40px;font-size:16px}
+ .menu-part-copy{justify-items:center}
+ .menu-part-copy strong{font-size:12px;line-height:15px;overflow-wrap:anywhere}
+ .menu-part-copy span{display:none}
+ .menu-part.is-done::after{top:3px;right:3px;width:16px;height:16px;font-size:10px}
+}

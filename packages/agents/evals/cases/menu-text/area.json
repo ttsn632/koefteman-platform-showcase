@@ -1,0 +1,1 @@
+{ "title": "Speisekarte als Text", "agent": "sortiment", "description": "Ganze Karte als Text (menuDraft.ts): ein Entwurf, Namen und Preise genau wie im Text, Größen und Extras als Optionsgruppen, Preis offen statt erfunden, EK → Preis nach Formel, komplette neue Karte → alte Produkte archivieren." }

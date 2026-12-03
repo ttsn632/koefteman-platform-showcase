@@ -1,0 +1,230 @@
+/* koefteman.de/schueler (SchuelerPage.tsx): the student flyer as a page. No white surfaces: everything stands on the
+   brand beige (--beige), cards on beige ground take a slightly darker beige (--karte), and the product photos, cut out on
+   white, take the colour of their surface (mix-blend-mode: multiply). --u is one millimetre of the 99 mm wide flyer,
+   scaled to the column (full width on a phone, at most 560 px; on a desktop each half of the wide page), so headings and pictures keep the flyer's proportions;
+   running text has a readable minimum size instead. */
+.schueler{--beige:#fbf1dc;--rot:#d92423;--lila:#443284;--gelb:#ffd84d;--karte:#f3e2bf;--sch-ink:#1d1630;--sch-muted:#5a4f6e;--u:min(1.0101vw,5.66px);
+ max-width:560px;margin:0 auto;background:var(--beige);color:var(--sch-ink);font-family:'Inter Variable',Inter,Arial,sans-serif;overflow-x:clip;letter-spacing:0}
+.schueler *{box-sizing:border-box}
+:where(.schueler) :where(p,h1,h2,ol){margin:0;padding:0}
+/* The shop's main has a side padding; here the colour blocks run edge to edge like on the flyer. */
+.schueler .sch-main{max-width:none;margin:0;padding:0}
+.schueler :where(p,h1,h2,span,strong){text-wrap:balance}
+.schueler img{max-width:100%}
+.sch-nowrap{white-space:nowrap}
+.sch-anton{font-family:Anton,'Arial Narrow',Impact,sans-serif;font-weight:400;text-transform:uppercase}
+
+/* Front: logo, Köftebrötchen, drinks */
+.sch-front{background:var(--beige);padding:calc(var(--u)*6) calc(var(--u)*5) calc(var(--u)*5);text-align:center}
+.sch-logo{display:block;mix-blend-mode:multiply;width:calc(var(--u)*50);height:auto;margin:0 auto}
+.sch-hero{display:block;mix-blend-mode:multiply;width:calc(var(--u)*80);height:auto;margin:calc(var(--u)*1) auto 0}
+.sch-h1{color:var(--rot);font-size:calc(var(--u)*12.5);line-height:1;margin-top:calc(var(--u)*3);letter-spacing:.01em}
+.sch-tag{font-weight:600;font-size:max(15px,calc(var(--u)*3.6));line-height:1.3;color:var(--lila);margin-top:calc(var(--u)*1.6)}
+.sch-drinks{display:flex;justify-content:center;align-items:center;margin-top:calc(var(--u)*3)}
+.sch-plus{font-size:max(12px,calc(var(--u)*3));font-weight:800;color:var(--lila);text-transform:uppercase;letter-spacing:.06em;line-height:1.25;text-align:right;margin-right:calc(var(--u)*1.5)}
+.sch-drink-row{display:flex;align-items:center}
+.sch-drink-row img{height:calc(var(--u)*29);width:calc(var(--u)*10.5);object-fit:cover;object-position:center 50%;mix-blend-mode:multiply;filter:brightness(1.06) contrast(1.06)}
+.sch-drink-row img.sch-wide{width:calc(var(--u)*13)}
+.sch-drink-row img.sch-wider{width:calc(var(--u)*16)}
+
+/* Red deal block */
+.sch-deal{background:var(--rot);color:#fff;padding:calc(var(--u)*5) calc(var(--u)*6) calc(var(--u)*6);text-align:center}
+.sch-deal-title{font-size:calc(var(--u)*12);line-height:1;letter-spacing:.02em}
+.sch-prices{display:flex;gap:calc(var(--u)*2.5);margin-top:calc(var(--u)*3)}
+.sch-prices>div{flex:1;display:flex;flex-direction:column;align-items:center;background:var(--beige);color:var(--sch-ink);border-radius:calc(var(--u)*2.5);padding:calc(var(--u)*2.4) calc(var(--u)*1) calc(var(--u)*2)}
+.sch-label{font-size:max(12px,calc(var(--u)*2.9));font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--lila)}
+.sch-price{font-size:calc(var(--u)*13);line-height:1.05;color:var(--rot)}
+.sch-when{font-size:calc(var(--u)*7);line-height:1;margin-top:calc(var(--u)*3.5);letter-spacing:.02em}
+.sch-small{font-size:max(13px,calc(var(--u)*2.8));font-weight:600;margin-top:calc(var(--u)*1.6);opacity:.95}
+.sch-prices[hidden]{display:flex;visibility:hidden}
+.sch-soon-deal{display:inline-block;margin-top:calc(var(--u)*3);padding:calc(var(--u)*2.4) calc(var(--u)*6);border-radius:calc(var(--u)*2.5);background:var(--beige);color:var(--rot);font-size:calc(var(--u)*9);line-height:1.05}
+.sch-badge{display:inline-block;margin-top:calc(var(--u)*4);padding:8px 16px;border-radius:999px;background:var(--gelb);color:var(--lila);font-weight:800;font-size:max(15px,calc(var(--u)*3.6));line-height:1.25}
+
+/* Steps */
+.sch-section-title{font-size:calc(var(--u)*9);line-height:1;color:var(--rot);text-align:center;letter-spacing:.01em}
+.sch-steps{padding:calc(var(--u)*8) calc(var(--u)*5) calc(var(--u)*4)}
+.sch-steps ol{list-style:none;display:grid;gap:14px;margin-top:calc(var(--u)*5)}
+.sch-steps li{display:flex;align-items:flex-start;gap:14px;background:var(--karte);border-radius:calc(var(--u)*3);padding:14px 16px}
+.sch-num{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--rot);color:#fff;font-size:26px;line-height:1}
+.sch-steps li>div{display:grid;gap:3px;padding-top:1px}
+.sch-steps strong{font-size:20px;line-height:1.25;font-weight:800;color:var(--lila)}
+.sch-steps li span{font-size:17px;line-height:1.4}
+.sch-steps a{color:var(--rot);font-weight:700;text-underline-offset:3px}
+
+/* Registration (follows in the next stage; for now the notice) */
+.sch-register{margin:calc(var(--u)*4) calc(var(--u)*5) calc(var(--u)*8);border:3px solid var(--rot);border-radius:calc(var(--u)*3);padding:20px 18px;text-align:center;background:var(--karte);scroll-margin-top:16px}
+.sch-register .sch-section-title{font-size:calc(var(--u)*7.5)}
+.sch-register p{font-size:17px;line-height:1.45;margin-top:10px}
+.sch-register .sch-soon{margin-top:14px;font-size:20px;font-weight:800;color:var(--lila);line-height:1.3}
+.sch-register .sch-age{font-size:15px;color:var(--sch-muted);font-weight:600}
+
+/* Raffle */
+.sch-win{background:var(--lila);color:#fff;padding:calc(var(--u)*8) calc(var(--u)*5) calc(var(--u)*7);text-align:center}
+.sch-kicker{font-size:max(13px,calc(var(--u)*3));font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gelb)}
+.sch-win-title{font-size:calc(var(--u)*10);line-height:1;margin-top:calc(var(--u)*1.5)}
+.sch-los{display:inline-block;background:var(--gelb);color:var(--lila);font-size:calc(var(--u)*6.6);line-height:1.02;padding:calc(var(--u)*2) calc(var(--u)*5) calc(var(--u)*2.2);border-radius:calc(var(--u)*3);margin-top:calc(var(--u)*3);transform:rotate(-2deg)}
+.sch-win-sub{font-size:max(16px,calc(var(--u)*3.6));font-weight:600;line-height:1.35;margin-top:calc(var(--u)*3)}
+.sch-prizes{display:flex;gap:calc(var(--u)*3);margin-top:calc(var(--u)*5)}
+.sch-prizes>div{flex:1;display:flex;flex-direction:column;align-items:center;background:var(--beige);color:var(--sch-ink);border-radius:calc(var(--u)*3);padding:calc(var(--u)*3) calc(var(--u)*1.5) calc(var(--u)*3)}
+.sch-prizes img{display:block;mix-blend-mode:multiply;width:100%;height:calc(var(--u)*44);object-fit:contain}
+.sch-prizes strong{font-size:calc(var(--u)*6);color:var(--rot);margin-top:calc(var(--u)*2);line-height:1}
+.sch-prizes span{font-size:max(13px,calc(var(--u)*3.2));font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:6px;line-height:1.3}
+.sch-win-cta{display:flex;align-items:center;justify-content:center;margin-top:calc(var(--u)*5);min-height:60px;padding:10px 16px;border-radius:16px;background:var(--gelb);color:var(--lila);font-size:max(26px,calc(var(--u)*7));line-height:1;letter-spacing:.02em;text-decoration:none}
+.sch-win-cta:focus-visible{outline:4px solid #fff;outline-offset:3px}
+
+/* Stamp card */
+.sch-stamp{margin:calc(var(--u)*6) calc(var(--u)*5) 0;border:3px solid var(--rot);border-radius:calc(var(--u)*3);padding:calc(var(--u)*4) calc(var(--u)*3);text-align:center}
+.sch-stamp h2{font-size:calc(var(--u)*6);color:var(--rot);line-height:1}
+.sch-dots{display:grid;grid-template-columns:repeat(5,calc(var(--u)*10));justify-content:center;gap:calc(var(--u)*2.4);margin-top:calc(var(--u)*3.5)}
+.sch-dots i{display:block;width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:50%;border:2px dashed var(--lila)}
+.sch-dots i.sch-free{border:2px solid var(--rot);background:var(--rot);color:#fff;font-style:normal;font-size:max(10px,calc(var(--u)*2.6));display:flex;align-items:center;justify-content:center}
+.sch-stamp p{font-size:max(15px,calc(var(--u)*3.2));margin-top:calc(var(--u)*3);color:var(--sch-muted);line-height:1.4}
+.sch-fine{font-size:13px;line-height:1.5;text-align:center;color:var(--sch-muted);margin:calc(var(--u)*4) calc(var(--u)*6) calc(var(--u)*6)}
+
+/* Foot */
+.sch-foot{background:var(--rot);color:#fff;padding:calc(var(--u)*6) calc(var(--u)*6) calc(var(--u)*7);text-align:center}
+.sch-hours{font-size:calc(var(--u)*7);line-height:1.1;letter-spacing:.01em}
+.sch-foot p:not(.sch-hours){font-weight:600;font-size:16px;line-height:1.4;margin-top:6px}
+.sch-menu-link{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:999px;background:var(--beige);color:var(--rot);font-weight:800;font-size:16px;text-decoration:none}
+.sch-menu-link:hover,.sch-menu-link:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.schueler .site-footer{border-top:0;margin-top:0;padding-top:20px}
+
+/* From 600 px: the flyer as a column in the middle (from 1024 px it opens up to a wide page, see the end of the file) */
+@media(min-width:600px){
+ :root:has(.schueler),body:has(.schueler){background:#efe4cb}
+ .schueler{margin:32px auto;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(29,22,48,.14)}
+}
+
+/* /teilnahme (TeilnahmePage.tsx): the raffle's terms, the flyer's colours around a plain, readable text */
+.sch-terms-head{background:var(--beige);padding:calc(var(--u)*6) calc(var(--u)*5)}
+.sch-terms-band{background:var(--lila);color:#fff;text-align:center;padding:calc(var(--u)*7) calc(var(--u)*5) calc(var(--u)*6)}
+.sch-terms-band h1{font-size:calc(var(--u)*10);line-height:1;margin-top:calc(var(--u)*1.5)}
+.sch-terms-band p:last-child{font-size:16px;font-weight:600;line-height:1.4;margin-top:calc(var(--u)*2.5)}
+.schueler .sch-terms-body{max-width:none;margin:0;padding:calc(var(--u)*6) 20px calc(var(--u)*8)}
+.sch-terms-body section+section{margin-top:28px}
+.sch-terms-body h2{font-size:24px;line-height:1.1;color:var(--rot);letter-spacing:.01em}
+.sch-terms-body p,.sch-terms-body li{font-size:17px;line-height:1.6;margin-top:8px;text-wrap:pretty}
+.sch-terms-body ul{margin:8px 0 0;padding-left:22px}
+.sch-terms-body li::marker{color:var(--rot)}
+.sch-terms-body a{color:var(--rot);font-weight:700;text-underline-offset:3px}
+.sch-terms-muted{color:var(--sch-muted)}
+.sch-terms-impressum{margin-top:12px;padding:14px 16px;border-left:4px solid var(--lila);background:var(--karte);border-radius:0 8px 8px 0;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.sch-terms-impressum :where(h1,h2,h3,h4){font:800 16px/1.3 'Inter Variable',Inter,Arial,sans-serif;color:var(--lila);margin:12px 0 4px;text-transform:none}
+.sch-terms-impressum :where(h1,h2,h3,h4):first-child{margin-top:0}
+.sch-terms-impressum p{font-size:15px;line-height:1.55;margin-top:6px}
+.sch-fine a{color:inherit;font-weight:700;text-underline-offset:2px}
+.sch-social{font-size:16px;font-weight:600;margin-top:6px}
+.sch-social a{color:#fff;text-decoration:none;text-underline-offset:3px;white-space:nowrap}
+.sch-social a:hover,.sch-social a:focus-visible{text-decoration:underline}
+
+/* Hier findest du uns: the food truck (photo once it exists), address and times */
+.sch-where{margin:0 calc(var(--u)*5) calc(var(--u)*8);text-align:center}
+.sch-truck{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--u)*3);margin-top:calc(var(--u)*4);background:var(--karte)}
+.sch-truck[hidden]{display:none}
+.sch-where-address{font-size:19px;line-height:1.4;margin-top:calc(var(--u)*4);color:var(--sch-ink)}
+.sch-where-address strong{font-weight:800;color:var(--lila)}
+.sch-where-times{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.sch-where-times p{display:flex;flex-direction:column;gap:2px;background:var(--karte);border-radius:calc(var(--u)*3);padding:12px 8px}
+.sch-where-times span{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--lila)}
+.sch-where-times strong{font-family:Anton,'Arial Narrow',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:calc(var(--u)*5);line-height:1.1;color:var(--rot);text-wrap:balance}
+
+/* Desktop (from 1024 px): the flyer opens up to a wide page. --u turns each half of the page into one flyer width, the
+   front and the red deal block stand side by side, the steps form a row of four, registration and the food truck share
+   a row, and the raffle puts its prizes next to its text. Below 1024 px nothing of this applies. */
+@media(min-width:1024px){
+ .schueler{--u:min(6px,.48vw);max-width:min(1200px,calc(100% - 64px))}
+ .sch-top{display:grid;grid-template-columns:1fr 1fr}
+ .sch-front,.sch-deal{display:flex;flex-direction:column;justify-content:center}
+ .sch-front{padding:calc(var(--u)*7) calc(var(--u)*6)}
+ .sch-deal{padding:calc(var(--u)*7) calc(var(--u)*8)}
+ .sch-deal .sch-badge{align-self:center}
+ .sch-steps{padding:calc(var(--u)*10) calc(var(--u)*8) calc(var(--u)*4)}
+ .sch-steps ol{grid-template-columns:repeat(4,1fr);gap:16px}
+ .sch-steps li{flex-direction:column;padding:18px 18px 20px}
+ .sch-steps strong{font-size:19px}
+ .sch-steps li span{font-size:16px}
+ .sch-steps li>div>span{text-wrap:pretty}
+ .sch-visit{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8);align-items:center;margin:calc(var(--u)*6) calc(var(--u)*8) calc(var(--u)*10)}
+ .sch-visit>.sch-register,.sch-visit>.sch-where{margin:0}
+ .sch-register{padding:28px 32px}
+ .sch-win{display:grid;grid-template-columns:1fr 1.15fr;column-gap:calc(var(--u)*8);align-content:center;padding:calc(var(--u)*10) calc(var(--u)*8)}
+ .sch-win>*{grid-column:1}
+ .sch-win>.sch-los{justify-self:center}
+ .sch-win>.sch-prizes{grid-column:2;grid-row:1/span 4;align-self:center;margin-top:0}
+ .sch-stamp{max-width:760px;margin:calc(var(--u)*10) auto 0}
+ .sch-fine{max-width:760px;margin:calc(var(--u)*5) auto calc(var(--u)*8)}
+ .schueler .sch-terms-body{max-width:800px;margin:0 auto;padding:calc(var(--u)*9) 24px calc(var(--u)*10)}
+ .schueler .site-footer{padding-left:calc(var(--u)*8);padding-right:calc(var(--u)*8)}
+}
+
+/* Registration form (StudentRegistrationForm.tsx): big type, large touch targets, the flyer's colours. */
+.sch-register .sch-reg-form,.sch-register .sch-reg-done{text-align:left;margin-top:16px;display:grid;gap:14px}
+.sch-register .sch-reg-done{text-align:center}
+.sch-reg-fallback{font-size:17px;margin-top:14px}
+.sch-reg-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sch-reg-switch button{font:inherit;font-size:16px;font-weight:800;padding:12px 8px;border-radius:12px;border:2px solid var(--lila);background:var(--beige);color:var(--lila);cursor:pointer}
+.sch-reg-switch button[aria-pressed=true]{background:var(--lila);color:#fff}
+.sch-reg-field,.sch-register .guardian-fields label{display:grid;gap:6px;font-size:17px;font-weight:700;color:var(--sch-ink)}
+.sch-reg-field input,.sch-register .guardian-fields input{font:inherit;font-size:18px;font-weight:500;padding:13px 14px;border:2px solid #c9b98f;border-radius:12px;background:var(--beige);width:100%;min-height:52px}
+.sch-reg-field input:focus,.sch-register .guardian-fields input:focus{outline:3px solid var(--gelb);border-color:var(--lila)}
+.sch-reg-small-link{font-size:15px;color:var(--lila);font-weight:700}
+.sch-reg-who{font-size:16px;margin-top:0}
+.sch-reg-age{display:grid;gap:8px;border:0;padding:0;margin:0}
+.sch-register p.sch-reg-hint{font-size:14px;color:var(--sch-muted);margin-top:6px}
+.sch-reg-check{display:flex;align-items:flex-start;gap:12px;font-size:17px;line-height:1.4;cursor:pointer}
+.sch-reg-check input{width:26px;height:26px;flex:none;margin-top:1px;accent-color:var(--rot)}
+.sch-reg-check a{color:var(--rot);font-weight:700}
+.sch-reg-check em{font-style:normal;color:var(--sch-muted);font-size:14px}
+.sch-reg-guardian,.sch-reg-newsletter{border-radius:14px;padding:14px;display:grid;gap:10px}
+.sch-reg-guardian{background:#f3eefc;border:2px solid var(--lila)}
+.sch-reg-newsletter{background:var(--beige);border:2px dashed #c9b98f}
+.sch-register .sch-reg-guardian p,.sch-register .sch-reg-newsletter p{margin-top:0}
+.sch-register p.sch-reg-box-title{font-size:19px;font-weight:800;color:var(--lila)}
+.sch-register .guardian-fields{border:0;padding:0;margin:0;display:grid;gap:10px}
+.sch-register .guardian-fields legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sch-register .guardian-fields p{font-size:15px;color:var(--sch-muted)}
+.sch-register p.sch-reg-consent-text{font-size:12px;color:var(--sch-muted);line-height:1.45}
+.sch-reg-submit,.sch-reg-secondary{font-size:24px;letter-spacing:.03em;border:0;border-radius:14px;background:var(--rot);color:#fff;min-height:60px;padding:12px 16px;cursor:pointer;width:100%}
+.sch-reg-secondary{font:inherit;font-size:17px;font-weight:800;background:var(--lila);min-height:52px}
+.sch-reg-submit:disabled,.sch-reg-secondary:disabled{opacity:.6;cursor:default}
+.sch-register p.sch-reg-note{font-size:16px;font-weight:700;color:var(--lila);margin-top:0}
+.sch-register p.sch-reg-error{color:var(--rot)}
+.sch-register p.sch-reg-big{font-size:calc(var(--u)*9);color:var(--rot);line-height:1;margin-top:0}
+.sch-register p.sch-reg-number{display:grid;gap:2px;font-size:16px;font-weight:700}
+.sch-reg-number strong{font-size:calc(var(--u)*14);color:var(--lila);line-height:1}
+.sch-register p.sch-reg-ok{font-size:20px;font-weight:800;color:#1f7a3a}
+.sch-register p.sch-reg-wait{font-size:17px;font-weight:700;color:var(--lila)}
+
+/* koefteman.de/gewinnspiel (GewinnspielPage.tsx): the raffle's page for the ads, made for a phone. The first screen
+   (390 x 650 px, TikTok's own browser) holds logo, heading, the prize, the countdown and the button; the rest reuses
+   the flyer's blocks (steps, registration, food truck, fine print). */
+.gw-hero{background:var(--beige);padding:calc(var(--u)*4) calc(var(--u)*4) calc(var(--u)*5);text-align:center}
+.gw-logo{display:block;mix-blend-mode:multiply;width:calc(var(--u)*34);height:auto;margin:0 auto}
+.gw-kicker{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--lila);margin-top:calc(var(--u)*2.5)}
+.gw-h1{color:var(--rot);font-size:calc(var(--u)*9.4);line-height:1.02;margin-top:calc(var(--u)*1.2);letter-spacing:.005em}
+.gw-prize{margin:calc(var(--u)*3.5) 0 0;display:flex;flex-direction:column;align-items:center;background:var(--karte);border-radius:calc(var(--u)*3);padding:calc(var(--u)*2) calc(var(--u)*3) calc(var(--u)*3)}
+.gw-prize img{display:block;mix-blend-mode:multiply;width:100%;height:calc(var(--u)*44);object-fit:contain}
+.gw-prize figcaption{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.8)}
+.gw-prize strong{font-size:calc(var(--u)*7.2);line-height:1;color:var(--lila);margin-top:calc(var(--u)*1.5)}
+.gw-prize span{font-size:max(15px,calc(var(--u)*4));font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rot)}
+.gw-countdown{display:inline-block;margin-top:calc(var(--u)*3.5);padding:8px 16px;border-radius:999px;background:var(--lila);color:#fff;font-weight:800;font-size:max(17px,calc(var(--u)*4.6));line-height:1.25;font-variant-numeric:tabular-nums}
+.gw-countdown.is-over{background:var(--karte);color:var(--lila)}
+.gw-cta{display:flex;align-items:center;justify-content:center;margin-top:calc(var(--u)*3);min-height:64px;padding:10px 16px;border-radius:16px;background:var(--rot);color:#fff;font-size:max(28px,calc(var(--u)*8));line-height:1;letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 0 #a51a19}
+.gw-cta:active{transform:translateY(3px);box-shadow:0 3px 0 #a51a19}
+.gw-cta:focus-visible{outline:4px solid var(--gelb);outline-offset:3px}
+.gw-sub{font-size:15px;font-weight:700;color:var(--lila);margin-top:calc(var(--u)*3)}
+.gewinnspiel .sch-steps{padding-top:calc(var(--u)*6)}
+.gw-minor{margin:calc(var(--u)*2) calc(var(--u)*5) 0;padding:14px 16px;border-radius:calc(var(--u)*3);background:#f3eefc;border:2px solid var(--lila);color:var(--lila);font-size:17px;font-weight:700;line-height:1.4;text-align:center}
+.gewinnspiel .sch-register{margin-top:calc(var(--u)*6)}
+.sch-register p.sch-reg-minor{font-size:15px;line-height:1.4;color:var(--lila);font-weight:600;margin-top:-6px;padding-left:38px}
+.gewinnspiel .sch-fine{display:grid;gap:10px}
+.gw-disclaimer{font-style:italic}
+@media(min-width:1024px){
+ .gw-hero{padding:calc(var(--u)*8) calc(var(--u)*8) calc(var(--u)*8)}
+ .gw-hero>*{max-width:720px;margin-left:auto;margin-right:auto}
+ .gw-hero>.gw-countdown{display:table}
+ .gw-cta{max-width:480px}
+ .gewinnspiel .sch-steps ol{grid-template-columns:repeat(3,1fr)}
+ .gw-minor{max-width:760px;margin:calc(var(--u)*4) auto 0}
+ .gewinnspiel .sch-visit{margin-top:calc(var(--u)*8)}
+}

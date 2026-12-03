@@ -1,0 +1,17 @@
+{
+  "name": "koefteman-platform",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "dev:admin": "pnpm --filter @koefteman/admin dev",
+    "dev:ordering": "pnpm --filter @koefteman/ordering dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "check:migrations": "bash supabase/tests/check_migration_versions.sh",
+    "check:grants": "bash supabase/tests/data_api_grants/run.sh"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}

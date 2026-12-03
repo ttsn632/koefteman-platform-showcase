@@ -1,0 +1,15 @@
+Testküche Musterhausen - Speisekarte Herbst
+
+Suppen
+Kartoffelsuppe              5,20
+Gulaschsuppe                6,40
+
+Hauptgerichte
+Käsespätzle                 10,90
+  mit Röstzwiebeln
+Ofenlachs mit Reis          15,80
+Gemüsecurry                 11,20
+
+Nachtisch
+Apfelstrudel                4,60
+Vanillepudding              3,40

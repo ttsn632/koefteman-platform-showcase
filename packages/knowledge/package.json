@@ -1,0 +1,21 @@
+{
+  "name": "@koefteman/knowledge",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./chunker": "./src/chunker.ts",
+    "./embeddings": "./src/embeddings.ts",
+    "./vertex": "./src/vertex.ts",
+    "./indexer": "./src/indexer.ts",
+    "./privacy": "./src/privacy.ts",
+    "./search": "./src/search.ts",
+    "./claude-vertex": "./src/claude-vertex.ts",
+    "./chat": "./src/chat.ts",
+    "./usage": "./src/usage.ts",
+    "./metering": "./src/metering.ts"
+  },
+  "dependencies": {
+    "@koefteman/privacy": "workspace:*"
+  }
+}

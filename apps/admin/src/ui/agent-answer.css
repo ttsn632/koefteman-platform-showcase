@@ -1,0 +1,29 @@
+/* Usta's answers (agentAnswer.ts, ui/AgentAnswer.tsx): the one stylesheet of the answer format. Adjust the look here;
+   the custom properties below are the knobs, every value comes from the admin tokens. */
+.agent-answer {
+  --answer-gap: var(--space-3);
+  --answer-block-gap: 6px;
+  --answer-label-width: 88px;
+  --answer-label-color: var(--color-text-muted);
+  --answer-rule: var(--color-line-subtle);
+  --answer-note-bg: var(--color-accent-soft);
+  --answer-note-text: var(--color-accent-text);
+  display: flex; flex-direction: column; gap: var(--answer-gap);
+  white-space: normal;
+}
+.agent-answer-sec { display: flex; flex-direction: column; gap: var(--answer-block-gap); min-width: 0; }
+.agent-answer-sec + .agent-answer-sec { padding-top: var(--answer-gap); border-top: 1px solid var(--answer-rule); }
+.agent-answer-h { margin: 0; font: var(--font-weight-semibold) var(--t-section) var(--font-sans); letter-spacing: var(--tr-section); }
+.agent-answer-p { margin: 0; }
+.agent-answer-rows { display: grid; grid-template-columns: minmax(0, var(--answer-label-width)) minmax(0, 1fr); gap: 2px var(--space-3); margin: 0; }
+.agent-answer-row { display: contents; }
+.agent-answer-row dt { color: var(--answer-label-color); }
+.agent-answer-row dd { margin: 0; min-width: 0; }
+.agent-answer-note { margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--answer-note-bg); color: var(--answer-note-text); font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); }
+.agent-answer-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding-left: 18px; }
+.agent-answer-table-wrap { max-width: 100%; overflow-x: auto; }
+.agent-answer-table { width: 100%; border-collapse: collapse; font: var(--t-caption) var(--font-sans); letter-spacing: var(--tr-caption); font-variant-numeric: tabular-nums; }
+.agent-answer-table th { padding: 4px var(--space-2) 4px 0; border-bottom: 1px solid var(--color-line); color: var(--answer-label-color); font-weight: var(--font-weight-medium); text-align: left; white-space: nowrap; }
+.agent-answer-table td { padding: 4px var(--space-2) 4px 0; border-bottom: 1px solid var(--answer-rule); vertical-align: top; }
+.agent-answer-table tr:last-child td { border-bottom: 0; }
+.agent-answer-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }

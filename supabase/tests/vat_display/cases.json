@@ -1,0 +1,555 @@
+[
+ {
+  "name": "one rate: a dish at 7 %",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 750
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": {
+   "rates": [
+    {
+     "rate": 7,
+     "grossCents": 750,
+     "netCents": 701,
+     "vatCents": 49
+    }
+   ],
+   "grossCents": 750,
+   "netCents": 701,
+   "vatCents": 49
+  }
+ },
+ {
+  "name": "two rates: dish at 7 %, drink at 19 %",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 1050
+   },
+   {
+    "rate": 19,
+    "grossCents": 250
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": {
+   "rates": [
+    {
+     "rate": 7,
+     "grossCents": 1050,
+     "netCents": 981,
+     "vatCents": 69
+    },
+    {
+     "rate": 19,
+     "grossCents": 250,
+     "netCents": 210,
+     "vatCents": 40
+    }
+   ],
+   "grossCents": 1300,
+   "netCents": 1191,
+   "vatCents": 109
+  }
+ },
+ {
+  "name": "options at their own rate are summed with the same rate",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 750
+   },
+   {
+    "rate": 19,
+    "grossCents": 100
+   },
+   {
+    "rate": 19,
+    "grossCents": 50
+   },
+   {
+    "rate": 7,
+    "grossCents": 250
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": {
+   "rates": [
+    {
+     "rate": 7,
+     "grossCents": 1000,
+     "netCents": 935,
+     "vatCents": 65
+    },
+    {
+     "rate": 19,
+     "grossCents": 150,
+     "netCents": 126,
+     "vatCents": 24
+    }
+   ],
+   "grossCents": 1150,
+   "netCents": 1061,
+   "vatCents": 89
+  }
+ },
+ {
+  "name": "VAT is taken out of the sum per rate, not per line",
+  "parts": [
+   {
+    "rate": 19,
+    "grossCents": 10
+   },
+   {
+    "rate": 19,
+    "grossCents": 10
+   },
+   {
+    "rate": 19,
+    "grossCents": 10
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": {
+   "rates": [
+    {
+     "rate": 19,
+     "grossCents": 30,
+     "netCents": 25,
+     "vatCents": 5
+    }
+   ],
+   "grossCents": 30,
+   "netCents": 25,
+   "vatCents": 5
+  }
+ },
+ {
+  "name": "delivery fee split by the goods' share, the left cent to the largest remainder",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 1000
+   },
+   {
+    "rate": 19,
+    "grossCents": 500
+   }
+  ],
+  "deliveryFeeCents": 250,
+  "expected": {
+   "rates": [
+    {
+     "rate": 7,
+     "grossCents": 1167,
+     "netCents": 1091,
+     "vatCents": 76
+    },
+    {
+     "rate": 19,
+     "grossCents": 583,
+     "netCents": 490,
+     "vatCents": 93
+    }
+   ],
+   "grossCents": 1750,
+   "netCents": 1581,
+   "vatCents": 169
+  }
+ },
+ {
+  "name": "delivery fee: equal remainders give the cent to the higher rate",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 500
+   },
+   {
+    "rate": 19,
+    "grossCents": 500
+   }
+  ],
+  "deliveryFeeCents": 101,
+  "expected": {
+   "rates": [
+    {
+     "rate": 7,
+     "grossCents": 550,
+     "netCents": 514,
+     "vatCents": 36
+    },
+    {
+     "rate": 19,
+     "grossCents": 551,
+     "netCents": 463,
+     "vatCents": 88
+    }
+   ],
+   "grossCents": 1101,
+   "netCents": 977,
+   "vatCents": 124
+  }
+ },
+ {
+  "name": "delivery fee with one rate goes to that rate",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 1200
+   }
+  ],
+  "deliveryFeeCents": 290,
+  "expected": {
+   "rates": [
+    {
+     "rate": 7,
+     "grossCents": 1490,
+     "netCents": 1393,
+     "vatCents": 97
+    }
+   ],
+   "grossCents": 1490,
+   "netCents": 1393,
+   "vatCents": 97
+  }
+ },
+ {
+  "name": "free reward (0 €) with a paid option: the fee follows the paid option",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 0
+   },
+   {
+    "rate": 19,
+    "grossCents": 100
+   }
+  ],
+  "deliveryFeeCents": 200,
+  "expected": {
+   "rates": [
+    {
+     "rate": 19,
+     "grossCents": 300,
+     "netCents": 252,
+     "vatCents": 48
+    }
+   ],
+   "grossCents": 300,
+   "netCents": 252,
+   "vatCents": 48
+  }
+ },
+ {
+  "name": "only a free reward: the fee goes to the highest rate of the order",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 0
+   },
+   {
+    "rate": 19,
+    "grossCents": 0
+   }
+  ],
+  "deliveryFeeCents": 150,
+  "expected": {
+   "rates": [
+    {
+     "rate": 19,
+     "grossCents": 150,
+     "netCents": 126,
+     "vatCents": 24
+    }
+   ],
+   "grossCents": 150,
+   "netCents": 126,
+   "vatCents": 24
+  }
+ },
+ {
+  "name": "free reward without anything paid: nothing to show",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 0
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": {
+   "rates": [],
+   "grossCents": 0,
+   "netCents": 0,
+   "vatCents": 0
+  }
+ },
+ {
+  "name": "rounding half up",
+  "parts": [
+   {
+    "rate": 100,
+    "grossCents": 101
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": {
+   "rates": [
+    {
+     "rate": 100,
+     "grossCents": 101,
+     "netCents": 50,
+     "vatCents": 51
+    }
+   ],
+   "grossCents": 101,
+   "netCents": 50,
+   "vatCents": 51
+  }
+ },
+ {
+  "name": "rounding to the nearest cent: 3.27 down, 19.96 up",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 50
+   },
+   {
+    "rate": 19,
+    "grossCents": 125
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": {
+   "rates": [
+    {
+     "rate": 7,
+     "grossCents": 50,
+     "netCents": 47,
+     "vatCents": 3
+    },
+    {
+     "rate": 19,
+     "grossCents": 125,
+     "netCents": 105,
+     "vatCents": 20
+    }
+   ],
+   "grossCents": 175,
+   "netCents": 152,
+   "vatCents": 23
+  }
+ },
+ {
+  "name": "rate 0 % has no VAT",
+  "parts": [
+   {
+    "rate": 0,
+    "grossCents": 500
+   },
+   {
+    "rate": 7,
+    "grossCents": 214
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": {
+   "rates": [
+    {
+     "rate": 0,
+     "grossCents": 500,
+     "netCents": 500,
+     "vatCents": 0
+    },
+    {
+     "rate": 7,
+     "grossCents": 214,
+     "netCents": 200,
+     "vatCents": 14
+    }
+   ],
+   "grossCents": 714,
+   "netCents": 700,
+   "vatCents": 14
+  }
+ },
+ {
+  "name": "decimal rate 5.5 %",
+  "parts": [
+   {
+    "rate": 5.5,
+    "grossCents": 1055
+   },
+   {
+    "rate": 5.5,
+    "grossCents": 999
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": {
+   "rates": [
+    {
+     "rate": 5.5,
+     "grossCents": 2054,
+     "netCents": 1947,
+     "vatCents": 107
+    }
+   ],
+   "grossCents": 2054,
+   "netCents": 1947,
+   "vatCents": 107
+  }
+ },
+ {
+  "name": "a negative option surcharge reduces its rate",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 800
+   },
+   {
+    "rate": 7,
+    "grossCents": -50
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": {
+   "rates": [
+    {
+     "rate": 7,
+     "grossCents": 750,
+     "netCents": 701,
+     "vatCents": 49
+    }
+   ],
+   "grossCents": 750,
+   "netCents": 701,
+   "vatCents": 49
+  }
+ },
+ {
+  "name": "large order",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 123456
+   },
+   {
+    "rate": 19,
+    "grossCents": 65432
+   }
+  ],
+  "deliveryFeeCents": 399,
+  "expected": {
+   "rates": [
+    {
+     "rate": 7,
+     "grossCents": 123717,
+     "netCents": 115623,
+     "vatCents": 8094
+    },
+    {
+     "rate": 19,
+     "grossCents": 65570,
+     "netCents": 55101,
+     "vatCents": 10469
+    }
+   ],
+   "grossCents": 189287,
+   "netCents": 170724,
+   "vatCents": 18563
+  }
+ },
+ {
+  "name": "unknown rate: no breakdown",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 750
+   },
+   {
+    "rate": null,
+    "grossCents": 250
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": null
+ },
+ {
+  "name": "missing rate: no breakdown",
+  "parts": [
+   {
+    "grossCents": 250
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": null
+ },
+ {
+  "name": "rate above 100: no breakdown",
+  "parts": [
+   {
+    "rate": 119,
+    "grossCents": 250
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": null
+ },
+ {
+  "name": "fractional cents: no breakdown",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 250.5
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": null
+ },
+ {
+  "name": "a rate summing below 0: no breakdown",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 100
+   },
+   {
+    "rate": 19,
+    "grossCents": -10
+   }
+  ],
+  "deliveryFeeCents": 0,
+  "expected": null
+ },
+ {
+  "name": "a delivery fee without goods: no breakdown",
+  "parts": [],
+  "deliveryFeeCents": 100,
+  "expected": null
+ },
+ {
+  "name": "negative delivery fee: no breakdown",
+  "parts": [
+   {
+    "rate": 7,
+    "grossCents": 100
+   }
+  ],
+  "deliveryFeeCents": -1,
+  "expected": null
+ },
+ {
+  "name": "nothing at all",
+  "parts": [],
+  "deliveryFeeCents": 0,
+  "expected": {
+   "rates": [],
+   "grossCents": 0,
+   "netCents": 0,
+   "vatCents": 0
+  }
+ }
+]

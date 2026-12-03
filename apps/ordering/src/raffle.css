@@ -1,0 +1,22 @@
+/* The raffle box (RaffleViews.tsx) on /gewinnspiel, /schueler and under Mein Konto → Verlosung. Colours of the student flyer. */
+.raffle-box{display:grid;gap:12px;margin-top:16px;padding:18px;border:3px solid #443284;border-radius:16px;background:#fff;color:#1d1630;text-align:left}
+.raffle-box p{margin:0;line-height:1.4}
+.raffle-box-number{font-size:16px;font-weight:700;color:#443284}
+.raffle-box-number strong{font-size:28px;margin-left:6px}
+.raffle-box-counts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.raffle-box-counts p{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:#fbf1dc}
+.raffle-box-counts strong{font-size:22px;color:#d92423}
+.raffle-box-counts span{font-size:13px;color:#5a4f6e}
+.raffle-box-status{font-size:17px;font-weight:800;color:#443284}
+.raffle-box-status.is-ok{color:#1f7a3a}
+.raffle-box-hint{font-size:15px}
+.raffle-box-rules{font-size:13px;color:#5a4f6e}
+.raffle-box-rules a{color:#443284}
+.raffle-box-confirm{display:grid;gap:10px;padding:12px;border-radius:12px;background:#f3eefc}
+.raffle-box-check{display:flex;align-items:flex-start;gap:10px;font-size:16px;line-height:1.4;cursor:pointer}
+.raffle-box-check input{width:24px;height:24px;flex:none;margin:0;accent-color:#d92423}
+.raffle-box-check a{color:#d92423;font-weight:700}
+.raffle-box-button{font:inherit;font-size:17px;font-weight:800;border:0;border-radius:12px;background:#443284;color:#fff;min-height:48px;padding:10px 16px;cursor:pointer}
+.raffle-box-button:disabled{opacity:.6;cursor:default}
+p.raffle-box-error{font-size:15px;font-weight:700;color:#d92423}
+@media (max-width:360px){.raffle-box-counts{grid-template-columns:1fr}}

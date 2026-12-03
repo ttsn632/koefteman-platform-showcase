@@ -1,0 +1,45 @@
+/* Freunde werben in the shop (ReferralOffer.tsx, docs/EMPFEHLUNGEN.md): the offer banner at the top (card style of the
+   menu banners, .mc in shop-v2.css), its dialog and the prompt after an order. */
+.offer-banner{margin:0 0 8px}
+.welcome-offer-card{display:block}
+.offer-banner .offer-hit{position:relative;display:block;width:100%;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none}
+.offer-banner .offer-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.offer-plain{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;aspect-ratio:16/9;max-height:320px;width:100%;padding:0 6%;overflow:hidden;background:var(--red);color:#fff;-webkit-text-fill-color:#fff}
+.offer-plain-copy{display:grid;justify-items:start;gap:8px;min-width:0;overflow-wrap:anywhere}
+.offer-plain .mc-tag{background:#fff;color:var(--red);-webkit-text-fill-color:var(--red)}
+.offer-plain-title{font:800 clamp(26px,5vw,52px)/1 var(--f);letter-spacing:-.035em}
+.offer-plain-sub{font:700 clamp(16px,2.6vw,26px)/1.15 var(--f)}
+.offer-badge{flex:none;display:grid;place-items:center;align-content:center;width:clamp(96px,22vw,200px);aspect-ratio:1;border-radius:50%;background:#ffd400;color:#121212;-webkit-text-fill-color:#121212;text-align:center}
+.offer-badge b{font:900 clamp(28px,6vw,64px)/1 var(--f);letter-spacing:-.04em}
+.offer-badge s{font:700 clamp(12px,2vw,20px)/1.2 var(--f);text-decoration-color:var(--red);text-decoration-thickness:2px}
+
+.offer-dialog-backdrop{position:fixed;z-index:60;inset:0;display:grid;place-items:center;padding:20px;background:rgb(18 18 18 / .4)}
+.offer-dialog{position:relative;box-sizing:border-box;width:min(460px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:24px;border-radius:var(--r-card);background:var(--paper);color:var(--ink);box-shadow:0 12px 40px rgb(0 0 0 / .25)}
+.offer-dialog-close{position:absolute;z-index:1;top:6px;right:8px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--paper);box-shadow:0 2px 8px rgb(0 0 0 / .2);color:var(--ink);font:400 28px/1 var(--f);cursor:pointer}
+.offer-dialog-image{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:24px -24px 18px}
+.offer-dialog .eyebrow{margin:0 40px 10px 0;color:var(--red);font:800 11px/14px var(--f);letter-spacing:.1em}
+.offer-dialog h2{margin:0 40px 0 0;font:800 clamp(26px,6vw,34px)/1.05 var(--f);letter-spacing:-.035em;overflow-wrap:anywhere}
+.offer-dialog p:not(.eyebrow){margin:14px 0 0;font:400 15px/1.5 var(--f)}
+.offer-dialog-error{color:var(--red);font-weight:700!important}
+.offer-dialog-actions{display:grid;gap:8px;margin-top:22px}
+.offer-dialog-actions button,.offer-dialog-actions a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 16px;border:0;border-radius:var(--r-ctl);font:800 14px/1.2 var(--f);letter-spacing:.06em;text-align:center;text-decoration:none;cursor:pointer}
+.offer-dialog-take{background:var(--red);color:#fff;-webkit-text-fill-color:#fff}
+.offer-dialog-take:disabled{opacity:.6;cursor:progress}
+.offer-dialog-take.referral-whatsapp{background:#25d366;color:#0b2b17;-webkit-text-fill-color:#0b2b17}
+.offer-dialog-later{background:var(--paper-3,#efe5cf);color:var(--ink)}
+.offer-dialog-terms{display:inline-block;margin-top:14px;color:var(--muted);font:500 13px/1.4 var(--f);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:640px){
+  .offer-dialog-backdrop{align-items:end;padding:0}
+  .offer-dialog{width:100%;max-height:92dvh;border-radius:var(--r-card) var(--r-card) 0 0}
+}
+
+/* The promo card on the start page (ReferralPromoCard, docs/EMPFEHLUNGEN.md "Werbung auf der Startseite"): the offer
+   banner's card with a caption (what both get) and the call to action. */
+.referral-promo .referral-promo-hit{display:block;width:100%;margin:0;padding:0;border:0;background:none;box-shadow:none;color:inherit;text-align:left}
+.referral-promo .offer-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.referral-promo-cap{display:grid;gap:8px;padding:14px 16px 16px}
+.referral-promo-title{color:var(--red);font:800 11px/14px var(--f);letter-spacing:.1em;text-transform:uppercase}
+.referral-promo-text{font:500 16px/1.4 var(--f);overflow-wrap:anywhere}
+.referral-promo-text strong{font-weight:800}
+.referral-promo-cta{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:4px;padding:0 16px;border-radius:var(--r-ctl);background:var(--red);color:#fff;-webkit-text-fill-color:#fff;font:800 14px/1.2 var(--f);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+@media(min-width:641px){.referral-promo-cta{justify-self:start}}

@@ -1,0 +1,17 @@
+TESTKÜCHE MUSTERHAUSEN
+Mittagskarte
+
+PASTA
+Spaghetti Tomate ............ 8,90
+  mit Basilikum
+Penne Arrabiata ............. 9,40
+Lasagne ..................... 11,50
+
+SALATE
+Gartensalat ................. 6,80
+Bauernsalat ................. 8,20
+  mit Feta und Oliven
+
+GETRÄNKE
+Orangensaft 0,3 l ........... 3,20
+Espresso .................... 2,10

@@ -1,0 +1,44 @@
+/* The shop's menu card (dialog.tsx MenuCard; docs/MENU_BANNER.md), shared with the kiosk: the card with its banner or a
+   neutral photo card, its caption, and the phone's tile (.mc.tile). The shop loads it right after shop-v2.css, which
+   lays the cards out (the swipe row .mrow, the phone's .mgrid); the kiosk lays them out in its own grid. */
+/* One column that never grows past the card (minmax(0,1fr)): an auto column took the caption's one-line width and cut the
+   banner and price off on the right. Picture and caption are one button that fills the card, so a tap anywhere on it opens the menu. */
+.mc{scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;border-radius:var(--r-card);overflow:hidden;background:var(--paper-2)}
+.mc-hit{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.mc-hit:active{transform:scale(.99)}
+@media(prefers-reduced-motion:reduce){.mc-hit:active{transform:none}}
+.mc>.mc-hit{font:inherit}
+.mc-pic{position:relative;display:block}
+/* A banner (docs/MENU_BANNER.md) always shows whole: a 16:9 slot and contain, so title and price circle are never cut,
+   and an upload that is not exactly 16:9 gets a calm edge instead of losing its sides. */
+.mc-img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--food-bg)}
+/* A menu without banner: the product cards' photo background and ink text instead of a black box. */
+.mc-plain{position:relative;display:grid;align-items:center;aspect-ratio:16/9;overflow:hidden;background:var(--food-bg);color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.mc-plain-img{position:absolute;top:0;right:0;width:58%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.mc-plain-copy{position:relative;display:grid;justify-items:start;gap:8px;min-width:0;max-width:64%;padding:0 7%;overflow-wrap:anywhere}
+.mc-tag{padding:3px 7px;border-radius:var(--r-pill);background:var(--red);color:#fff;-webkit-text-fill-color:#fff;font:800 11px/14px var(--f);letter-spacing:.1em;text-transform:uppercase}
+.mc-title{font:800 clamp(24px,3.4vw,40px)/1 var(--f);letter-spacing:-.035em;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.mc-save{padding:2px 8px;border-radius:var(--r-pill);background:var(--ink);color:var(--paper);-webkit-text-fill-color:var(--paper);font:700 13px/18px var(--f)}
+/* Name, single prices and price under a menu without banner (a banner card in the swipe row has no caption: OrderingApp.tsx, MenuCard). */
+.mc-cap{display:flex;align-items:baseline;gap:10px;padding:10px 14px}
+.mc-cap b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:650 16px/24px var(--f);letter-spacing:-.011em}
+.mc-cap .was{color:var(--muted);font:500 14px/20px var(--f)}
+.mc-cap .price{margin-left:auto}
+/* Single price and price: part of the caption's row, a menu tile's foot (below). */
+.mc-pp{display:contents}
+/* A button centres its content: in a tile stretched to a taller neighbour the picture would sit lower; keep it at the top. */
+.mc.tile .mc-hit{display:flex;flex-direction:column}
+.mc.tile .mc-img,.mc.tile .mc-plain{aspect-ratio:4/3}
+.mc.tile .mc-plain-copy{max-width:none;gap:6px;padding:0 10px}
+.mc.tile .mc-plain-img{width:70%}
+.mc.tile .mc-title{display:none}
+.mc.tile .mc-save{font-size:12px;line-height:16px}
+/* Prices on one height (owner 30.11.2026, "die preise müssen bei den kacheln immer auf gleicher höhe sein"): the caption
+   fills the tile below its picture, the name (one line or more) on top, single price and price on one line at its foot. */
+.mc.tile .mc-cap{flex:1;flex-direction:column;align-items:stretch;gap:2px;padding:8px 10px 10px}
+.mc.tile .mc-cap b{overflow:visible;white-space:normal;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto;font-size:15px;line-height:20px}
+/* Too narrow for both (a price of 100 € or more at 320 px): the price keeps the foot, the single price moves above it. */
+.mc.tile .mc-pp{display:flex;flex-direction:row-reverse;flex-wrap:wrap-reverse;justify-content:space-between;align-items:baseline;gap:2px 8px;margin-top:auto}
+.mc.tile .mc-cap .was{white-space:nowrap;font-size:13px;line-height:18px}
+.mc.tile .mc-cap .price{order:-1;margin-left:0;white-space:nowrap;font-size:16px;line-height:20px}
+

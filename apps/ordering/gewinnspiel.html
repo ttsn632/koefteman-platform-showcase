@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="de">
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Gewinnspiel – Köfteman</title>
+    <!-- koefteman.de/gewinnspiel (docs/GEWINNSPIEL.md): the raffle's light entry; the Worker adds title, preview and preloads. -->
+    <!-- The heading's font, needed for the first screen (the build swaps in the hashed file the stylesheet uses). -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" /><link rel="manifest" href="/manifest.webmanifest" />
+  </head>
+  <body>
+    <!-- The first screen as static HTML (GewinnspielHero in src/GewinnspielPage.tsx, kept equal by tests/gewinnspiel.test.mjs):
+         it paints before any script; React then renders the whole page in its place, with the live countdown. -->
+    <div id="root"><div class="schueler gewinnspiel"><main class="sch-main"><header class="gw-hero"><a href="/" aria-label="Köfteman – zur Speisekarte"><img class="gw-logo" src="/images/schueler/logo.webp" alt="Köfteman" width="720" height="124"/></a><p class="gw-kicker">Gewinnspiel · Bad Nauheim</p><h1 class="sch-anton gw-h1">Gewinne einen E-Scooter</h1><figure class="gw-prize"><img src="/images/schueler/segway-ninebot-e3-d.webp" alt="Segway-Ninebot E3 D E-Scooter" width="720" height="720" fetchpriority="high"/><figcaption><strong class="sch-anton">Segway-Ninebot E3 D</strong><span>E-Scooter</span></figcaption></figure><p class="gw-countdown">Teilnahmeschluss 05.12.2026, 17 Uhr</p><a class="gw-cta sch-anton" href="#mitmachen">Gratis-Los sichern</a><p class="gw-sub">Ab 18 · ohne Kauf · für alle in Bad Nauheim</p></header></main></div></div>
+    <script type="module" src="/src/gewinnspielMain.tsx"></script>
+  </body>
+</html>

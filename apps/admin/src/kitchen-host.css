@@ -1,0 +1,84 @@
+/* The kitchen host (KitchenApp.tsx, docs/KUECHE_SUBDOMAIN.md): no sidebar. One bar on top: the business, the tabs
+   (Übersicht, Bestellungen, Theke, Küche, Temperaturen, Stempeluhr) as big buttons to tap directly, the alarm and
+   Abmelden on the right; the open tab below in the full width. The tabs follow the approved preview: 56 px high (the
+   high-contrast variant's --control-height, data-contrast="high", also with gloves), a soft fill, the open one filled
+   in ink, alarm badges red. On a landscape tablet (from 1100 px) everything stands in one line; narrower (a tablet
+   upright) the tabs take their own row under it, share the width and scroll sideways when they do not fit. The bar
+   takes the admin's type and ink (--kitchen-* in admin-tokens.css); the rest of the page keeps its tokens. */
+.kitchen-host { min-height: 100vh; min-height: 100dvh; background: var(--color-surface); }
+.kitchen-host-bar {
+  position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4); background: var(--color-panel); border-bottom: 1px solid var(--color-line);
+  font-family: var(--kitchen-font); letter-spacing: var(--tr-ui);
+}
+.kitchen-host-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--font-weight-semibold) var(--t-title) var(--kitchen-font); }
+.kitchen-host-actions { flex: none; display: flex; align-items: center; gap: var(--space-2); margin-left: auto; }
+.kitchen-host-bar .topbar-alerts { display: flex; align-items: center; gap: var(--space-2); }
+.kitchen-host-tabs {
+  order: 10; flex: 1 0 100%; display: flex; gap: 6px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.kitchen-host-tabs::-webkit-scrollbar { display: none; }
+.kitchen-tab {
+  flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--control-height); margin: 0; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-lg);
+  background: var(--kitchen-tab); color: var(--kitchen-ink); font: var(--font-weight-semibold) var(--t-title) var(--kitchen-font); white-space: nowrap;
+  touch-action: manipulation;
+}
+.kitchen-tab:hover:not(:disabled) { background: var(--kitchen-tab-hover); color: var(--kitchen-ink); }
+.kitchen-tab.active, .kitchen-tab.active:hover:not(:disabled) { background: var(--kitchen-ink); color: var(--kitchen-on-ink); }
+.kitchen-tab .nav-badge { margin-left: 0; min-width: 24px; padding: 0 7px; line-height: 24px; font-size: var(--font-size-sm); }
+.kitchen-host-signout {
+  flex: none; min-height: var(--control-height); margin: 0; padding: 0 var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-lg);
+  background: transparent; color: var(--color-text-muted); font: var(--font-weight-semibold) var(--t-body) var(--kitchen-font);
+}
+.kitchen-host-signout:hover:not(:disabled) { background: var(--kitchen-tab); color: var(--kitchen-ink); }
+@media (min-width: 1100px) {
+  /* One line: the tabs shrink and scroll sideways, so the alarm and Abmelden never wrap to the left of a second row. */
+  .kitchen-host-bar { flex-wrap: nowrap; }
+  .kitchen-host-name { flex: 0 1 auto; max-width: 240px; }
+  .kitchen-host-tabs { order: 0; flex: 1 1 auto; }
+  .kitchen-host-actions { margin-left: 0; }
+}
+.kitchen-host-body { display: grid; grid-template-columns: minmax(0, 1fr); }
+.kitchen-host-main { min-width: 0; padding: var(--space-4) var(--space-4) var(--space-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-content: start; }
+
+/* Theke (Counter.tsx, counter.css): from tablet width it fills the screen below the bar exactly, so sum and Bar/Karte
+   stay in view and only its panels scroll, as in the admin. */
+@media (min-width: 641px) {
+  .kitchen-host[data-tab="theke"] { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .kitchen-host[data-tab="theke"] .kitchen-host-bar { flex: none; }
+  .kitchen-host[data-tab="theke"] .kitchen-host-body { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .kitchen-host[data-tab="theke"] .kitchen-host-main { min-height: 0; overflow: hidden; display: block; padding: var(--space-2) var(--space-3) var(--space-3); }
+  .kitchen-host[data-tab="theke"] .theke-page { height: 100%; }
+}
+
+/* The banner for new orders (NewOrderOverlay in useNewOrderAlerts.tsx): over every tab and the bar, below sheets (a sale
+   being paid at the Theke stays on top), alarm red with white text, large type and touch targets, pulsing like the alarm
+   chip unless the device asks for reduced motion. */
+.new-order-overlay {
+  position: fixed; inset: var(--space-3) var(--space-3) auto; z-index: var(--z-nav); max-width: 720px; margin-inline: auto;
+  max-height: calc(100dvh - 2 * var(--space-3)); overflow-y: auto; display: grid; gap: var(--space-3);
+  padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--color-alarm); color: var(--color-on-alarm);
+  box-shadow: var(--shadow-dialog); animation: new-order-overlay-pulse var(--d-pulse) var(--ease-in-out) infinite;
+}
+.new-order-overlay-head { display: flex; align-items: center; gap: var(--space-3); font-size: var(--font-size-2xl); line-height: 1.2; }
+.new-order-overlay-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.new-order-overlay-order {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "number type open" "meta meta open";
+  align-items: center; column-gap: var(--space-3); row-gap: var(--space-1); width: 100%; min-height: 72px; padding: var(--space-3) var(--space-4);
+  border: 0; border-radius: var(--radius-md); background: var(--color-on-alarm); color: var(--color-alarm); text-align: left; cursor: pointer;
+}
+.new-order-overlay-order:hover:not(:disabled) { background: var(--color-alarm-soft); color: var(--color-alarm); }
+.new-order-overlay-number { grid-area: number; font: var(--font-weight-semibold) var(--t-display) var(--font-sans); }
+.new-order-overlay-type { grid-area: type; min-width: 0; font: var(--font-weight-semibold) var(--t-h1) var(--font-sans); }
+.new-order-overlay-meta { grid-area: meta; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); }
+.new-order-overlay-open { grid-area: open; display: inline-flex; align-items: center; gap: var(--space-1); font-weight: var(--font-weight-semibold); }
+.new-order-overlay-more { margin: 0; color: inherit; font-weight: var(--font-weight-semibold); }
+.new-order-overlay-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
+.new-order-overlay-dismiss, .new-order-overlay-dismiss:hover:not(:disabled) {
+  min-height: 48px; margin-left: auto; padding: 0 var(--space-5); border: 2px solid var(--color-on-alarm); border-radius: var(--radius-md);
+  background: transparent; color: var(--color-on-alarm); font-weight: var(--font-weight-semibold);
+}
+@keyframes new-order-overlay-pulse { 50% { box-shadow: var(--shadow-dialog), 0 0 0 8px color-mix(in srgb, var(--color-alarm) 35%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .new-order-overlay { animation: none; } }

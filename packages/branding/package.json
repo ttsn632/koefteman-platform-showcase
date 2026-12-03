@@ -1,0 +1,10 @@
+{
+  "name": "@koefteman/branding",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./icons": "./src/icons.ts",
+    "./logo": "./src/logo.ts"
+  }
+}

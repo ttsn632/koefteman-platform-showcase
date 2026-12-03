@@ -1,0 +1,6 @@
+Testküche Musterhausen - Einkaufsliste neue Produkte (Preise netto, EK)
+
+Produkt                     EK netto
+Hirse-Bowl                  2,00
+Quinoa-Salat                1,20
+Rote-Linsen-Dal             0,90

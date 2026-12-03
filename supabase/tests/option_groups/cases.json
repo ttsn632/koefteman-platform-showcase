@@ -1,0 +1,1015 @@
+{
+ "configs": {
+  "saucen": {
+   "groups": [
+    {
+     "id": "sauce",
+     "minSelections": 0,
+     "maxSelections": 2,
+     "isRequired": false,
+     "freeSelectionCount": 1
+    }
+   ],
+   "items": [
+    {
+     "id": "ketchup",
+     "groupId": "sauce",
+     "name": "Ketchup",
+     "chargeCents": 50,
+     "taxRate": 7,
+     "maxQuantity": 1
+    },
+    {
+     "id": "trueffel",
+     "groupId": "sauce",
+     "name": "Trüffel-Mayo",
+     "chargeCents": 200,
+     "taxRate": 7,
+     "maxQuantity": 1
+    },
+    {
+     "id": "knoblauch",
+     "groupId": "sauce",
+     "name": "Knoblauch",
+     "chargeCents": 50,
+     "taxRate": 7,
+     "maxQuantity": 1
+    }
+   ]
+  },
+  "koefte": {
+   "groups": [
+    {
+     "id": "sauce",
+     "minSelections": 0,
+     "maxSelections": 2,
+     "isRequired": true,
+     "freeSelectionCount": 1
+    },
+    {
+     "id": "extras",
+     "minSelections": 0,
+     "maxSelections": 3,
+     "isRequired": false,
+     "freeSelectionCount": 0
+    },
+    {
+     "id": "drink",
+     "minSelections": 0,
+     "maxSelections": 1,
+     "isRequired": false,
+     "freeSelectionCount": 0
+    }
+   ],
+   "items": [
+    {
+     "id": "ketchup",
+     "groupId": "sauce",
+     "name": "Ketchup",
+     "chargeCents": 50,
+     "taxRate": 7,
+     "maxQuantity": 1
+    },
+    {
+     "id": "knoblauch",
+     "groupId": "sauce",
+     "name": "Knoblauch",
+     "chargeCents": 50,
+     "taxRate": 7,
+     "maxQuantity": 1
+    },
+    {
+     "id": "fleisch",
+     "groupId": "extras",
+     "name": "Extra Fleisch",
+     "chargeCents": 300,
+     "taxRate": 7,
+     "maxQuantity": 3
+    },
+    {
+     "id": "kaese",
+     "groupId": "extras",
+     "name": "Käse",
+     "chargeCents": 100,
+     "taxRate": 19,
+     "maxQuantity": 1
+    },
+    {
+     "id": "scharf",
+     "groupId": "extras",
+     "name": "Extra scharf",
+     "chargeCents": 50,
+     "taxRate": null,
+     "maxQuantity": 1
+    },
+    {
+     "id": "cola",
+     "groupId": "drink",
+     "name": "Cola",
+     "chargeCents": 250,
+     "taxRate": 19,
+     "maxQuantity": 1
+    },
+    {
+     "id": "ayran",
+     "groupId": "drink",
+     "name": "Ayran",
+     "chargeCents": 200,
+     "taxRate": 7,
+     "maxQuantity": 1
+    },
+    {
+     "id": "orphan",
+     "groupId": "gone",
+     "name": "Alte Option",
+     "chargeCents": 100,
+     "taxRate": 7,
+     "maxQuantity": 1
+    }
+   ]
+  },
+  "inklusive": {
+   "groups": [
+    {
+     "id": "extras",
+     "minSelections": 0,
+     "maxSelections": null,
+     "isRequired": false,
+     "freeSelectionCount": 2
+    },
+    {
+     "id": "teig",
+     "minSelections": 1,
+     "maxSelections": 1,
+     "isRequired": false,
+     "freeSelectionCount": 0
+    }
+   ],
+   "items": [
+    {
+     "id": "fleisch",
+     "groupId": "extras",
+     "name": "Extra Fleisch",
+     "chargeCents": 300,
+     "taxRate": 7,
+     "maxQuantity": 5
+    },
+    {
+     "id": "kaese",
+     "groupId": "extras",
+     "name": "Käse",
+     "chargeCents": 100,
+     "taxRate": 19,
+     "maxQuantity": 1
+    },
+    {
+     "id": "duenn",
+     "groupId": "teig",
+     "name": "Dünn",
+     "chargeCents": 0,
+     "taxRate": 7,
+     "maxQuantity": 1
+    },
+    {
+     "id": "dick",
+     "groupId": "teig",
+     "name": "Dick",
+     "chargeCents": 100,
+     "taxRate": 7,
+     "maxQuantity": 1
+    }
+   ]
+  },
+  "chili": {
+   "groups": [
+    {
+     "id": "sauce",
+     "minSelections": 0,
+     "maxSelections": 4,
+     "isRequired": false,
+     "freeSelectionCount": 1
+    }
+   ],
+   "items": [
+    {
+     "id": "chili",
+     "groupId": "sauce",
+     "name": "Chili-Öl",
+     "chargeCents": 0,
+     "taxRate": 7,
+     "maxQuantity": 1
+    },
+    {
+     "id": "ketchup",
+     "groupId": "sauce",
+     "name": "Ketchup",
+     "chargeCents": 30,
+     "taxRate": 7,
+     "maxQuantity": 1
+    },
+    {
+     "id": "knoblauch",
+     "groupId": "sauce",
+     "name": "Knoblauch",
+     "chargeCents": 30,
+     "taxRate": 7,
+     "maxQuantity": 1
+    },
+    {
+     "id": "cacik",
+     "groupId": "sauce",
+     "name": "Cacık",
+     "chargeCents": 30,
+     "taxRate": 7,
+     "maxQuantity": 1
+    }
+   ]
+  }
+ },
+ "cases": [
+  {
+   "name": "nothing chosen in an optional group",
+   "config": "saucen",
+   "selection": [],
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "options": []
+   }
+  },
+  {
+   "name": "P-1a: the first chosen sauce is the free one (Ketchup, then Trüffel-Mayo)",
+   "config": "saucen",
+   "selection": [
+    "ketchup",
+    "trueffel"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 200,
+    "options": [
+     {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "trueffel",
+      "name": "Trüffel-Mayo",
+      "groupId": "sauce",
+      "chargeCents": 200,
+      "taxRate": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "P-1b: same sauces, chosen the other way round (decision A1: the first is free)",
+   "config": "saucen",
+   "selection": [
+    "trueffel",
+    "ketchup"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 50,
+    "options": [
+     {
+      "id": "trueffel",
+      "name": "Trüffel-Mayo",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "groupId": "sauce",
+      "chargeCents": 50,
+      "taxRate": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "P-2: the same sauce three times is refused (once allowed)",
+   "config": "saucen",
+   "selection": [
+    "trueffel",
+    "trueffel",
+    "trueffel"
+   ],
+   "expected": {
+    "ok": false,
+    "error": "option_quantity",
+    "itemId": "trueffel"
+   }
+  },
+  {
+   "name": "P-2b: Ketchup, Trüffel-Mayo, Ketchup is refused",
+   "config": "saucen",
+   "selection": [
+    "ketchup",
+    "trueffel",
+    "ketchup"
+   ],
+   "expected": {
+    "ok": false,
+    "error": "option_quantity",
+    "itemId": "ketchup"
+   }
+  },
+  {
+   "name": "three different sauces exceed max 2",
+   "config": "saucen",
+   "selection": [
+    "ketchup",
+    "trueffel",
+    "knoblauch"
+   ],
+   "expected": {
+    "ok": false,
+    "error": "too_many",
+    "groupId": "sauce"
+   }
+  },
+  {
+   "name": "equal prices: Ketchup then Knoblauch",
+   "config": "koefte",
+   "selection": [
+    "ketchup",
+    "knoblauch"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 50,
+    "options": [
+     {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 50,
+      "taxRate": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "equal prices: Knoblauch then Ketchup costs the same",
+   "config": "koefte",
+   "selection": [
+    "knoblauch",
+    "ketchup"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 50,
+    "options": [
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "groupId": "sauce",
+      "chargeCents": 50,
+      "taxRate": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "a required group without a choice",
+   "config": "koefte",
+   "selection": [],
+   "expected": {
+    "ok": false,
+    "error": "too_few",
+    "groupId": "sauce"
+   }
+  },
+  {
+   "name": "Extra Fleisch twice (allowed up to 3): two units, both charged",
+   "config": "koefte",
+   "selection": [
+    "ketchup",
+    "fleisch",
+    "fleisch"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 600,
+    "options": [
+     {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 300,
+      "taxRate": 7
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 300,
+      "taxRate": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "Extra Fleisch four times exceeds its 3",
+   "config": "koefte",
+   "selection": [
+    "ketchup",
+    "fleisch",
+    "fleisch",
+    "fleisch",
+    "fleisch"
+   ],
+   "expected": {
+    "ok": false,
+    "error": "option_quantity",
+    "itemId": "fleisch"
+   }
+  },
+  {
+   "name": "repeats count against the group max (3 Fleisch + Käse > 3)",
+   "config": "koefte",
+   "selection": [
+    "ketchup",
+    "fleisch",
+    "fleisch",
+    "fleisch",
+    "kaese"
+   ],
+   "expected": {
+    "ok": false,
+    "error": "too_many",
+    "groupId": "extras"
+   }
+  },
+  {
+   "name": "a repeat check comes before the group check",
+   "config": "koefte",
+   "selection": [
+    "fleisch",
+    "fleisch",
+    "fleisch",
+    "fleisch"
+   ],
+   "expected": {
+    "ok": false,
+    "error": "option_quantity",
+    "itemId": "fleisch"
+   }
+  },
+  {
+   "name": "groups in config order, units in selection order",
+   "config": "koefte",
+   "selection": [
+    "cola",
+    "fleisch",
+    "knoblauch",
+    "kaese"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 650,
+    "options": [
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 300,
+      "taxRate": 7
+     },
+     {
+      "id": "kaese",
+      "name": "Käse",
+      "groupId": "extras",
+      "chargeCents": 100,
+      "taxRate": 19
+     },
+     {
+      "id": "cola",
+      "name": "Cola",
+      "groupId": "drink",
+      "chargeCents": 250,
+      "taxRate": 19
+     }
+    ]
+   }
+  },
+  {
+   "name": "an option without a rate keeps null",
+   "config": "koefte",
+   "selection": [
+    "ketchup",
+    "scharf"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 50,
+    "options": [
+     {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "scharf",
+      "name": "Extra scharf",
+      "groupId": "extras",
+      "chargeCents": 50,
+      "taxRate": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "two drinks exceed max 1",
+   "config": "koefte",
+   "selection": [
+    "ketchup",
+    "cola",
+    "ayran"
+   ],
+   "expected": {
+    "ok": false,
+    "error": "too_many",
+    "groupId": "drink"
+   }
+  },
+  {
+   "name": "an unknown id",
+   "config": "koefte",
+   "selection": [
+    "ketchup",
+    "nope"
+   ],
+   "expected": {
+    "ok": false,
+    "error": "unknown_option",
+    "itemId": "nope"
+   }
+  },
+  {
+   "name": "an id that is not a string",
+   "config": "koefte",
+   "selection": [
+    "ketchup",
+    5
+   ],
+   "expected": {
+    "ok": false,
+    "error": "unknown_option",
+    "itemId": null
+   }
+  },
+  {
+   "name": "an option of a group the product does not offer",
+   "config": "koefte",
+   "selection": [
+    "ketchup",
+    "orphan"
+   ],
+   "expected": {
+    "ok": false,
+    "error": "unknown_option",
+    "itemId": "orphan"
+   }
+  },
+  {
+   "name": "the first unknown id is reported, before repeats",
+   "config": "koefte",
+   "selection": [
+    "fleisch",
+    "fleisch",
+    "fleisch",
+    "fleisch",
+    "nope"
+   ],
+   "expected": {
+    "ok": false,
+    "error": "unknown_option",
+    "itemId": "nope"
+   }
+  },
+  {
+   "name": "selection that is not a list",
+   "config": "koefte",
+   "selection": {
+    "ketchup": 1
+   },
+   "expected": {
+    "ok": false,
+    "error": "unknown_option",
+    "itemId": null
+   }
+  },
+  {
+   "name": "2 inklusive across repeats: the third unit is charged",
+   "config": "inklusive",
+   "selection": [
+    "duenn",
+    "fleisch",
+    "fleisch",
+    "fleisch"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 300,
+    "options": [
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 300,
+      "taxRate": 7
+     },
+     {
+      "id": "duenn",
+      "name": "Dünn",
+      "groupId": "teig",
+      "chargeCents": 0,
+      "taxRate": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "2 inklusive go to the first two units chosen",
+   "config": "inklusive",
+   "selection": [
+    "kaese",
+    "fleisch",
+    "fleisch",
+    "dick"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 400,
+    "options": [
+     {
+      "id": "kaese",
+      "name": "Käse",
+      "groupId": "extras",
+      "chargeCents": 0,
+      "taxRate": 19
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 300,
+      "taxRate": 7
+     },
+     {
+      "id": "dick",
+      "name": "Dick",
+      "groupId": "teig",
+      "chargeCents": 100,
+      "taxRate": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "no group max: any number of units",
+   "config": "inklusive",
+   "selection": [
+    "dick",
+    "fleisch",
+    "fleisch",
+    "fleisch",
+    "fleisch",
+    "fleisch",
+    "kaese"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 1100,
+    "options": [
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 300,
+      "taxRate": 7
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 300,
+      "taxRate": 7
+     },
+     {
+      "id": "fleisch",
+      "name": "Extra Fleisch",
+      "groupId": "extras",
+      "chargeCents": 300,
+      "taxRate": 7
+     },
+     {
+      "id": "kaese",
+      "name": "Käse",
+      "groupId": "extras",
+      "chargeCents": 100,
+      "taxRate": 19
+     },
+     {
+      "id": "dick",
+      "name": "Dick",
+      "groupId": "teig",
+      "chargeCents": 100,
+      "taxRate": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "min 1 without is_required still needs one",
+   "config": "inklusive",
+   "selection": [
+    "fleisch"
+   ],
+   "expected": {
+    "ok": false,
+    "error": "too_few",
+    "groupId": "teig"
+   }
+  },
+  {
+   "name": "the first group out of bounds is reported",
+   "config": "inklusive",
+   "selection": [
+    "fleisch",
+    "duenn",
+    "dick"
+   ],
+   "expected": {
+    "ok": false,
+    "error": "too_many",
+    "groupId": "teig"
+   }
+  },
+  {
+   "name": "A3: Chili-Öl first does not use the free sauce (Chili-Öl, then Ketchup: both free)",
+   "config": "chili",
+   "selection": [
+    "chili",
+    "ketchup"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "options": [
+     {
+      "id": "chili",
+      "name": "Chili-Öl",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "A3: the same chosen the other way round (Ketchup, then Chili-Öl: both free)",
+   "config": "chili",
+   "selection": [
+    "ketchup",
+    "chili"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "options": [
+     {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "chili",
+      "name": "Chili-Öl",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "A3: Chili-Öl alone is free and leaves the free sauce unused",
+   "config": "chili",
+   "selection": [
+    "chili"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 0,
+    "options": [
+     {
+      "id": "chili",
+      "name": "Chili-Öl",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "A3: Chili-Öl, Ketchup and Knoblauch: one sauce free, the second +0,30",
+   "config": "chili",
+   "selection": [
+    "chili",
+    "ketchup",
+    "knoblauch"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 30,
+    "options": [
+     {
+      "id": "chili",
+      "name": "Chili-Öl",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 30,
+      "taxRate": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "A3: Chili-Öl between two sauces: the first sauce is free, the second +0,30",
+   "config": "chili",
+   "selection": [
+    "knoblauch",
+    "chili",
+    "ketchup"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 30,
+    "options": [
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "chili",
+      "name": "Chili-Öl",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "groupId": "sauce",
+      "chargeCents": 30,
+      "taxRate": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "A3: three sauces after Chili-Öl: the first free, the other two +0,30 each",
+   "config": "chili",
+   "selection": [
+    "chili",
+    "cacik",
+    "ketchup",
+    "knoblauch"
+   ],
+   "expected": {
+    "ok": true,
+    "chargeCents": 60,
+    "options": [
+     {
+      "id": "chili",
+      "name": "Chili-Öl",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "cacik",
+      "name": "Cacık",
+      "groupId": "sauce",
+      "chargeCents": 0,
+      "taxRate": 7
+     },
+     {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "groupId": "sauce",
+      "chargeCents": 30,
+      "taxRate": 7
+     },
+     {
+      "id": "knoblauch",
+      "name": "Knoblauch",
+      "groupId": "sauce",
+      "chargeCents": 30,
+      "taxRate": 7
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,249 @@
+/* TV-Speisekarte (apps/admin MenuBoard.tsx, docs/TV_SPEISEKARTE.md): the menu on the TV in the dining room, everything
+   on one screen, in the shop's look (design "Papier", the tokens of papier.css and shop-v2.css; owner's preview
+   02.12.2026, "tv speisekarte auch ähnlich"): the paper beige, white cards, the logo red for prices and category names,
+   Barlow Condensed for headings and prices, Inter for names (both self-hosted; Barlow always at 600, "Überschriften
+   etwas dünner"). The menus' banners left, the food as photo tiles grouped by category in the middle, the drinks right.
+   It lives here with the shop's other looks outside the shop, not under the admin's design system (tokens.css).
+   Laid out on a fixed 1920 × 1080 stage that MenuBoard.tsx scales to the screen (transform), so a 1280 × 720 TV shows the
+   same picture; menuBoardModel.ts computes the menus' and the food's sizes in pixels, the drinks grow with --k
+   (measured: as large as still fits). TV browsers are often old (Tizen, webOS, Fire TV): only flexbox, grid, custom
+   properties and calc(); no color-mix(), no min()/clamp(), no aspect-ratio, no gap on flex containers, no container
+   queries. */
+
+html, body, #root { height: 100%; margin: 0; }
+body { background: #e9e3d8; overflow: hidden; -webkit-user-select: none; user-select: none; }
+
+.mb-viewport { position: fixed; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; background: #e9e3d8; }
+.mb-stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+
+.mb {
+  --mb-bg: #fbf1dc;
+  --mb-card: #ffffff;
+  --mb-soft: #fffaf0;
+  --mb-ink: #121212;
+  --mb-muted: #6e6b65;
+  --mb-red: #d92423;
+  --mb-lila: #443284;
+  --mb-ph: #f3e2bf;
+  --mb-shadow: 0 6px 18px rgba(68, 50, 132, 0.08);
+  --mb-cond: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
+  --mb-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --k: 1;
+  box-sizing: border-box;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--mb-bg);
+  color: var(--mb-ink);
+  font-family: var(--mb-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.mb *, .mb *::before, .mb *::after { box-sizing: border-box; }
+.mb ul { margin: 0; padding: 0; list-style: none; }
+
+.mb-status, .mb-pair { display: flex; align-items: center; justify-content: center; }
+.mb-status p { margin: 0; color: var(--mb-muted); font-size: 40px; font-weight: 600; }
+
+/* ---------------------------------------------------------------------------------------------
+   The board: the head across, then menus | food | drinks (a part without products leaves its column out).
+   --------------------------------------------------------------------------------------------- */
+.mb-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 92px minmax(0, 1fr);
+  grid-column-gap: 26px;
+  column-gap: 26px;
+  padding: 24px 32px 28px;
+  cursor: none;
+}
+/* The menus column as wide as the banners (--mb-menu-w, menuColumn); the drinks 420px. */
+.mb-board.mb-has-menus { grid-template-columns: var(--mb-menu-w, 290px) minmax(0, 1fr); }
+.mb-board.mb-has-drinks { grid-template-columns: minmax(0, 1fr) 420px; }
+.mb-board.mb-has-menus.mb-has-drinks { grid-template-columns: var(--mb-menu-w, 290px) minmax(0, 1fr) 420px; }
+
+.mb-head { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.mb-logo { display: block; width: auto; height: 62px; max-width: 640px; }
+.mb-wordmark { font: 600 56px/1 var(--mb-cond); text-transform: uppercase; letter-spacing: 0.02em; }
+.mb-head-right { display: flex; align-items: center; }
+.mb-tagline { margin-left: 14px; color: var(--mb-lila); font: 600 26px/1 var(--mb-cond); letter-spacing: 0.06em; text-transform: uppercase; }
+.mb-pill {
+  margin-left: 14px;
+  padding: 9px 16px 8px;
+  border-radius: 999px;
+  background: var(--mb-red);
+  color: #fff;
+  font: 600 26px/1 var(--mb-cond);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.mb-offline {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--mb-ph);
+  color: var(--mb-muted);
+  font: 600 22px/1 var(--mb-cond);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.mb-empty { grid-column: 1 / -1; align-self: center; margin: 0; color: var(--mb-muted); font-size: 40px; font-weight: 600; text-align: center; }
+
+.mb-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.mb-col h2 {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 40px;
+  margin: 0 0 12px;
+  font: 600 40px/1 var(--mb-cond);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.mb-col h2::after { content: ''; flex: 1 1 auto; height: 3px; margin-left: 12px; border-radius: 2px; background: var(--mb-red); }
+
+/* A product's text: name (may take a second line) and price (never breaks). */
+.mb-tx { display: flex; flex-direction: column; justify-content: center; flex: 1 1 auto; min-width: 0; }
+.mb-tx b { display: block; overflow-wrap: break-word; word-wrap: break-word; }
+.mb-tx em { display: block; font-style: normal; font-family: var(--mb-cond); font-weight: 600; line-height: 1; color: var(--mb-red); white-space: nowrap; }
+
+/* A product without a picture: its first letter and "Foto folgt" on the placeholder beige. */
+.mb-ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: var(--mb-ph);
+  color: var(--mb-muted);
+  line-height: 1;
+}
+.mb-ph span { font-family: var(--mb-cond); font-weight: 600; }
+.mb-ph small { margin-top: 2px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ---------------------------------------------------------------------------------------------
+   Menus: only the banners (4:3, name and price printed on them), rounded, no frame and no fill around them; sized in
+   MenuBoard.tsx (menuColumn). A menu without a banner: its photo with name and price over its foot.
+   --------------------------------------------------------------------------------------------- */
+.mb-menu-list { flex: 1 1 auto; min-height: 0; }
+.mb-menu { position: relative; display: block; overflow: hidden; border-radius: 20px; background: var(--mb-card); box-shadow: 0 6px 18px rgba(68, 50, 132, 0.12); }
+.mb-menu-pic { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; background: var(--mb-ph); }
+.mb-menu-pic img, .mb-menu-pic .mb-ph { display: block; width: 100%; height: 100%; }
+.mb-menu-pic img { object-fit: cover; }
+.mb-menu-pic .mb-ph span { font-size: 64px; }
+.mb-menu-pic .mb-ph small { font-size: 13px; }
+.mb-menu .mb-tx { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px 12px; background: rgba(255, 255, 255, 0.94); }
+.mb-menu .mb-tx b { font: 600 24px/1.02 var(--mb-cond); letter-spacing: 0.01em; text-transform: uppercase; }
+.mb-menu .mb-tx em { margin-top: 4px; font-size: 36px; }
+
+/* ---------------------------------------------------------------------------------------------
+   Food: the categories' groups side by side in lines, each with one heading over its tiles (foodPlan in
+   menuBoardModel.ts sets every size in pixels). The photo whole on white ("passe die ränder der bilder an die sind
+   überall abgeschnitten": contain, at most 1.1 larger, so only the photo's white edge is lost), under it the name small
+   and the price; the text × --k.
+   --------------------------------------------------------------------------------------------- */
+.mb-food { flex: none; }
+.mb-line { display: flex; align-items: flex-start; }
+.mb-line + .mb-line { margin-top: 10px; }
+.mb-group { flex: none; min-width: 0; margin-left: 12px; }
+.mb-group:first-child { margin-left: 0; }
+.mb-group h3 {
+  height: calc(27px * var(--k));
+  margin: 0 0 calc(5px * var(--k));
+  padding-bottom: calc(4px * var(--k));
+  overflow: hidden;
+  border-bottom: 2px solid var(--mb-red);
+  color: var(--mb-red);
+  font: 600 calc(21px * var(--k))/1 var(--mb-cond);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.mb-tiles { display: grid; grid-gap: 12px; gap: 12px; }
+.mb-tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--mb-card);
+  box-shadow: var(--mb-shadow);
+}
+.mb-tile-pic { position: relative; display: block; flex: none; overflow: hidden; background: #fff; }
+.mb-tile-pic img { display: block; width: 100%; height: 100%; object-fit: contain; -webkit-transform: scale(1.1); transform: scale(1.1); }
+.mb-tile-pic .mb-ph span { font-size: calc(44px * var(--k)); }
+.mb-tile-pic .mb-ph small { font-size: calc(11px * var(--k)); }
+.mb-tile .mb-tx { flex: none; justify-content: flex-start; padding: calc(5px * var(--k)) calc(10px * var(--k)) calc(7px * var(--k)); }
+.mb-tile .mb-tx b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mb-tile .mb-tx b { font-size: calc(13px * var(--k)); font-weight: 600; line-height: 1.15; }
+/* A name too long for one line in some tile: all names get two lines (the tiles stay even, the photo gives way). */
+.mb-two-lines .mb-tile .mb-tx b { height: 2.3em; white-space: normal; text-overflow: clip; }
+.mb-tile .mb-tx em { margin-top: calc(1px * var(--k)); font-size: calc(22px * var(--k)); font-weight: 600; line-height: 1.05; }
+
+/* ---------------------------------------------------------------------------------------------
+   Drinks: one white card, the drinks in columns spread over its height; the bottle or can whole (contain).
+   --------------------------------------------------------------------------------------------- */
+.mb-drinks {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--mb-card);
+  box-shadow: var(--mb-shadow);
+}
+.mb-dcol { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 0; min-width: 0; overflow: hidden; margin-left: 14px; }
+.mb-dcol:first-child { margin-left: 0; }
+.mb-row { display: flex; align-items: center; flex: none; min-width: 0; }
+.mb-row + .mb-row { margin-top: calc(8px * var(--k)); }
+.mb-pic { position: relative; display: block; flex: none; overflow: hidden; background: var(--mb-soft); }
+.mb-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.mb-drinks .mb-pic { width: calc(66px * var(--k)); height: calc(78px * var(--k)); margin-right: calc(10px * var(--k)); border-radius: calc(10px * var(--k)); }
+.mb-drinks .mb-ph span { font-size: calc(20px * var(--k)); }
+.mb-drinks .mb-ph small { display: none; }
+.mb-drinks .mb-tx b { font-size: calc(13px * var(--k)); font-weight: 600; line-height: 1.15; }
+.mb-measure .mb-tx b { overflow-wrap: normal; word-wrap: normal; }
+.mb-drinks .mb-tx em { margin-top: calc(1px * var(--k)); font-size: calc(20px * var(--k)); font-weight: 600; }
+
+/* ---------------------------------------------------------------------------------------------
+   Pairing (remote: digits, then OK).
+   --------------------------------------------------------------------------------------------- */
+.mb-pair-card {
+  width: 1000px;
+  padding: 64px 72px;
+  border-radius: 28px;
+  background: var(--mb-card);
+  box-shadow: var(--mb-shadow);
+  text-align: center;
+}
+.mb-pair-card h1 { margin: 0 0 20px; font: 600 64px/1.05 var(--mb-cond); text-transform: uppercase; letter-spacing: 0.02em; }
+.mb-pair-card p { margin: 0 0 32px; color: var(--mb-muted); font-size: 28px; line-height: 1.4; }
+.mb-code {
+  display: block;
+  width: 560px;
+  margin: 0 auto 28px;
+  padding: 18px 24px;
+  border: 3px solid var(--mb-ink);
+  border-radius: 18px;
+  background: var(--mb-soft);
+  color: var(--mb-ink);
+  font: 600 88px/1.1 var(--mb-cond);
+  letter-spacing: 18px;
+  text-align: center;
+}
+.mb-code:focus { outline: none; border-color: var(--mb-red); box-shadow: 0 0 0 6px rgba(217, 36, 35, 0.18); }
+.mb-pair-card .mb-pair-error { margin: 0 0 24px; color: var(--mb-red); font-weight: 700; }
+.mb-pair-button {
+  min-width: 360px;
+  padding: 20px 40px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mb-red);
+  color: #fff;
+  font: 600 38px/1 var(--mb-cond);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.mb-pair-button:focus { outline: 4px solid var(--mb-ink); outline-offset: 4px; }
+.mb-pair-button:disabled { opacity: 0.45; }

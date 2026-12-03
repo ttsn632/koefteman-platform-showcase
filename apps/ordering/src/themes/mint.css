@@ -1,0 +1,181 @@
+/* Design preset "mint" (docs/SHOP_DESIGN.md, tenants.shop_theme = 'mint'). Every rule applies only under
+   <html data-shop-theme="mint">, so the default look ("papier", shop-v2.css) is untouched. Loaded after shop-v2.css.
+   White page and white cards with a fine line, rounded corners (controls and cards 12 px, windows 16 px, tabs and
+   switches as pills), near-black text, the logo red #CC2A41 (measured from the Mint logo) only for buttons, prices and
+   the active tab. Headings in Barlow Condensed (narrow like the logo, self-hosted, main.tsx), text stays Inter.
+   Based on the Mint shopfront preview (kp-mint-shop-preview). */
+:root[data-shop-theme="mint"]{
+  --ink:#16161a;--paper:#fff;--paper-2:#fff;--paper-3:#f3f3f5;--food-bg:#f4f4f6;--muted:#6b6b74;--line:#e6e6ea;--control:#cfcfd6;
+  --red:#cc2a41;--indigo:#16161a;--focus:#16161a;--accent:#cc2a41;--accent-hover:#b32338;
+  --f-head:'Barlow Condensed','Inter Variable',ui-sans-serif,system-ui,sans-serif;
+  --r-ctl:12px;--r-card:16px;--r-pill:999px;
+  --close-bg:rgb(255 255 255 / .9);--close-line:transparent;--close-shadow:0 2px 10px rgb(16 16 20 / .18);
+  --pill-line:var(--paper-3);--pill-bg:var(--paper-3);
+  --step-current:var(--accent);
+  --shadow-1:0 1px 2px rgb(16 16 20 / .04);--shadow-2:0 10px 30px rgb(16 16 20 / .12);
+  /* Stamp cards (loyalty.css): white cards with round ring ends and pastel pill badges (text 4.5:1 or more); the full
+     card in the logo red with a white button, its text white (the pink of the template stays under 4.5:1 there). */
+  --loyalty-accent-1:#cc2a41;--loyalty-accent-2:#1f9e7a;--loyalty-accent-3:#2f6fdc;--loyalty-accent-4:#d9620f;
+  --loyalty-badge-bg-1:#ffe7a3;--loyalty-badge-ink-1:#16161a;--loyalty-badge-bg-2:#d6f5ea;--loyalty-badge-ink-2:#0f5c46;
+  --loyalty-badge-bg-3:#dde8fb;--loyalty-badge-ink-3:#1a3f80;--loyalty-badge-bg-4:#ffe6d1;--loyalty-badge-ink-4:#8a3a00;
+  --loyalty-card-bg:#fff;--loyalty-card-shadow:var(--shadow-1);--loyalty-track:var(--paper-3);--loyalty-edge:1px;--loyalty-ring-cap:round;
+  --loyalty-name-font:700 22px/1.1 var(--f-head);--loyalty-name-tracking:.03em;--loyalty-name-case:uppercase;
+  --loyalty-full-bg:#cc2a41;--loyalty-full-ink:#fff;--loyalty-full-muted:#fff;--loyalty-full-badge-bg:#ffe7a3;--loyalty-full-badge-ink:#16161a;
+  --loyalty-full-action-bg:#fff;--loyalty-full-action-ink:#cc2a41;
+  color:var(--ink);background:var(--paper);
+}
+:root[data-shop-theme="mint"] body{background:var(--paper);color:var(--ink)}
+:root[data-shop-theme="mint"] input,:root[data-shop-theme="mint"] button{accent-color:var(--accent)}
+
+/* Header and categories: white, a fine line; the active category and the chosen order type are red pills. */
+:root[data-shop-theme="mint"] .site-header.shop-head{background:color-mix(in srgb,#fff 90%,transparent);border-bottom:1px solid var(--line)}
+:root[data-shop-theme="mint"] .shop-head .site-logo{height:26px}
+:root[data-shop-theme="mint"] .site-wordmark{color:var(--accent);font-family:var(--f-head);font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+:root[data-shop-theme="mint"] .mode{padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--paper-3)}
+:root[data-shop-theme="mint"] .mode button{border-radius:var(--r-pill);color:var(--muted);-webkit-text-fill-color:var(--muted)}
+:root[data-shop-theme="mint"] .mode button[aria-checked='true']{background:var(--accent);color:#fff;-webkit-text-fill-color:#fff;box-shadow:var(--shadow-1)}
+:root[data-shop-theme="mint"] .category-nav{background:color-mix(in srgb,#fff 94%,transparent);border-bottom:1px solid var(--line)}
+:root[data-shop-theme="mint"] .cat-in{gap:6px;padding:8px 24px}
+:root[data-shop-theme="mint"] .category-nav a{height:36px;border-radius:var(--r-pill);color:var(--ink);font:600 16px/20px var(--f-head);letter-spacing:.06em}
+:root[data-shop-theme="mint"] .category-nav a:hover{background:var(--paper-3)}
+:root[data-shop-theme="mint"] .category-nav a.active,:root[data-shop-theme="mint"] .category-nav a.active:hover{background:var(--accent);color:#fff}
+
+/* Start and sections. */
+:root[data-shop-theme="mint"] .hero{padding:32px 0 8px}
+:root[data-shop-theme="mint"] .shop-cont .ordering-notice,:root[data-shop-theme="mint"] .shop-cont .ordering-error{border:1px solid var(--line);border-radius:var(--r-ctl);background:#fff}
+:root[data-shop-theme="mint"] .opill{border:1px solid var(--line);border-radius:var(--r-pill);background:#fff}
+:root[data-shop-theme="mint"] .opill.red{background:var(--accent);border-color:var(--accent)}
+:root[data-shop-theme="mint"] .soon-notice{border:1px dashed var(--muted);border-radius:0;background:none}
+:root[data-shop-theme="mint"] .cat{padding-top:36px}
+:root[data-shop-theme="mint"] .cat-h{padding-bottom:0;border-bottom:0}
+:root[data-shop-theme="mint"] .cat-h .category-title{font:700 32px/36px var(--f-head);letter-spacing:.01em;text-transform:uppercase}
+
+/* Product cards. */
+:root[data-shop-theme="mint"] .pc{border:1px solid var(--line);border-radius:var(--r-ctl);background:#fff;overflow:hidden;box-shadow:var(--shadow-1);transition:border-color 120ms,box-shadow 160ms}
+:root[data-shop-theme="mint"] .pc:hover{border-color:#d3d3da;box-shadow:0 6px 20px rgb(16 16 20 / .07)}
+:root[data-shop-theme="mint"] .pc:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+:root[data-shop-theme="mint"] .pc-img{border-bottom:0;background:var(--food-bg)}
+:root[data-shop-theme="mint"] .pc-ph{color:#c4c4cc}
+:root[data-shop-theme="mint"] .pc-n{font:600 21px/24px var(--f-head);letter-spacing:.005em}
+:root[data-shop-theme="mint"] .pc:hover .pc-n{text-decoration:none}
+:root[data-shop-theme="mint"] .price,:root[data-shop-theme="mint"] .drawer-base-price,:root[data-shop-theme="mint"] .mc-cap .price,
+:root[data-shop-theme="mint"] .cart-line-top span:last-child{color:var(--accent)}
+:root[data-shop-theme="mint"] .pc-f .price{font-weight:700}
+:root[data-shop-theme="mint"] .add{border:0;border-radius:var(--r-ctl);background:var(--accent);color:#fff;-webkit-text-fill-color:#fff}
+:root[data-shop-theme="mint"] .add:hover{background:var(--accent-hover);color:#fff;-webkit-text-fill-color:#fff}
+/* "Bald verfügbar": a grey card without shadow, the note as a dark pill; prices grey instead of red. */
+:root[data-shop-theme="mint"] .pc.is-soon{border-style:solid;background:var(--paper-3);box-shadow:none}
+:root[data-shop-theme="mint"] .pc.is-soon:hover,:root[data-shop-theme="mint"] .pc.is-soon:focus-within{border-color:var(--line);box-shadow:none}
+:root[data-shop-theme="mint"] .pc.is-soon .price{color:var(--muted)}
+:root[data-shop-theme="mint"] .pc-soon{border-radius:var(--r-pill);background:var(--ink);color:#fff}
+
+/* Menus (swipe row). */
+:root[data-shop-theme="mint"] .mc{border:1px solid var(--line);border-radius:var(--r-ctl)}
+:root[data-shop-theme="mint"] .mc-cap{border-top:1px solid var(--line)}
+:root[data-shop-theme="mint"] .mc-title{font-family:var(--f-head);letter-spacing:.01em;text-transform:uppercase}
+:root[data-shop-theme="mint"] .mc-tag,:root[data-shop-theme="mint"] .mc-save{border-radius:var(--r-pill)}
+:root[data-shop-theme="mint"] .mrow-btn{border:1px solid var(--line);border-radius:var(--r-pill)}
+
+/* Buttons: the red is for actions. */
+:root[data-shop-theme="mint"] .b,:root[data-shop-theme="mint"] .add-button,:root[data-shop-theme="mint"] .checkout-button,
+:root[data-shop-theme="mint"] .place-order-button,:root[data-shop-theme="mint"] .small-action{border:1px solid var(--accent);border-radius:var(--r-ctl);background:var(--accent);color:#fff;-webkit-text-fill-color:#fff}
+:root[data-shop-theme="mint"] .b:hover:not([disabled]),:root[data-shop-theme="mint"] .add-button:hover:not(:disabled),:root[data-shop-theme="mint"] .checkout-button:hover:not(:disabled),
+:root[data-shop-theme="mint"] .place-order-button:hover:not(:disabled),:root[data-shop-theme="mint"] .small-action:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover);color:#fff;-webkit-text-fill-color:#fff}
+:root[data-shop-theme="mint"] .b[disabled],:root[data-shop-theme="mint"] .add-button:disabled,:root[data-shop-theme="mint"] .checkout-button:disabled,
+:root[data-shop-theme="mint"] .small-action:disabled,:root[data-shop-theme="mint"] .place-order-button:disabled{background:var(--paper-3);border-color:var(--paper-3);color:var(--muted);-webkit-text-fill-color:var(--muted)}
+:root[data-shop-theme="mint"] .secondary-action,:root[data-shop-theme="mint"] .back-link{border-radius:var(--r-ctl)}
+:root[data-shop-theme="mint"] .cartbar .b{border-radius:14px;box-shadow:0 10px 28px rgb(204 42 65 / .28)}
+:root[data-shop-theme="mint"] .cartbar .cc{border-radius:8px;background:#fff;color:var(--accent);-webkit-text-fill-color:var(--accent)}
+:root[data-shop-theme="mint"] .shop-toast span{border-radius:var(--r-pill);background:var(--ink)}
+
+/* Cart column (desktop). */
+:root[data-shop-theme="mint"] .cart-panel{border:1px solid var(--line);border-radius:var(--r-ctl);background:#fff;box-shadow:var(--shadow-1)}
+:root[data-shop-theme="mint"] .cp-head h2{font:700 22px/28px var(--f-head);letter-spacing:.02em;text-transform:uppercase}
+:root[data-shop-theme="mint"] .totals .t,:root[data-shop-theme="mint"] .cart-total{border-top:1px solid var(--line)}
+
+/* Product window and cart. */
+:root[data-shop-theme="mint"] .overlay{background:rgb(16 16 20 / .45)}
+:root[data-shop-theme="mint"] .drawer{background:#fff}
+:root[data-shop-theme="mint"] .drawer.product-drawer{border:0;border-radius:var(--r-card);box-shadow:var(--shadow-2)}
+:root[data-shop-theme="mint"] .drawer.cart-drawer{border-left:1px solid var(--line);box-shadow:var(--shadow-2)}
+:root[data-shop-theme="mint"] .drawer .drawer-product-image{border-radius:var(--r-card) var(--r-card) 0 0}
+:root[data-shop-theme="mint"] .drawer .drawer-product-image.is-banner{border-bottom:1px solid var(--line)}
+:root[data-shop-theme="mint"] .drawer .drawer-close-bar.is-solid{border-bottom:1px solid var(--line);background:#fff}
+:root[data-shop-theme="mint"] .drawer .drawer-close-bar.is-solid~.drawer-product-image,:root[data-shop-theme="mint"] .drawer .drawer-close-bar.is-solid~.drawer-video-start .drawer-product-image{border-radius:0}
+:root[data-shop-theme="mint"] .drawer h2{font:700 30px/34px var(--f-head);letter-spacing:.005em;text-transform:uppercase}
+:root[data-shop-theme="mint"] .option-section{border-top-color:var(--line)}
+:root[data-shop-theme="mint"] .option-section h3{font:700 19px/24px var(--f-head);letter-spacing:.03em;text-transform:uppercase}
+:root[data-shop-theme="mint"] .drawer .choice{border-bottom-color:var(--line)}
+:root[data-shop-theme="mint"] .drawer-footer{border-top:1px solid var(--line);border-radius:0 0 var(--r-card) var(--r-card);background:#fff}
+:root[data-shop-theme="mint"] .drawer-quantity,:root[data-shop-theme="mint"] .quantity-control{border:1px solid var(--line);border-radius:var(--r-ctl);overflow:hidden;background:transparent}
+:root[data-shop-theme="mint"] .cart-lines{border-top:1px solid var(--line)}
+:root[data-shop-theme="mint"] .cart-line{border-bottom-color:var(--line)}
+
+/* Fields (checkout, product note, coupon, account). */
+:root[data-shop-theme="mint"] .account-fields input,:root[data-shop-theme="mint"] .form-grid input,:root[data-shop-theme="mint"] .textarea-label textarea,
+:root[data-shop-theme="mint"] .option-section textarea,:root[data-shop-theme="mint"] .preparation-note-section textarea,:root[data-shop-theme="mint"] .coupon-entry input,
+:root[data-shop-theme="mint"] .account-auth input,:root[data-shop-theme="mint"] .account-form input,:root[data-shop-theme="mint"] .referral-share input{border-color:var(--control);background:#fff}
+:root[data-shop-theme="mint"] .account-fields input:focus,:root[data-shop-theme="mint"] .form-grid input:focus,:root[data-shop-theme="mint"] .textarea-label textarea:focus,
+:root[data-shop-theme="mint"] .coupon-entry input:focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+
+/* Checkout. */
+:root[data-shop-theme="mint"] .checkout-heading h1,:root[data-shop-theme="mint"] .success-hero h1{font:700 40px/44px var(--f-head);letter-spacing:.005em;text-transform:uppercase}
+:root[data-shop-theme="mint"] .checkout-card{border-top:1px solid var(--line)}
+:root[data-shop-theme="mint"] .checkout-column>aside .checkout-card,:root[data-shop-theme="mint"] .checkout-grid>aside .checkout-card{border:1px solid var(--line);border-radius:var(--r-ctl);background:#fff;box-shadow:var(--shadow-1)}
+:root[data-shop-theme="mint"] .section-heading{font:700 24px/28px var(--f-head);letter-spacing:.01em;text-transform:uppercase}
+:root[data-shop-theme="mint"] .section-heading>span{font-family:var(--f-head);text-transform:uppercase}
+/* The title next to its number (shop-v2.css pushes it to the right through ".section-heading>span+strong:last-child"). */
+:root[data-shop-theme="mint"] .section-heading>.section-no+strong{margin-left:0}
+:root[data-shop-theme="mint"] .section-heading>.section-no{border-radius:var(--r-pill);background:var(--ink);font:700 14px/1 var(--f)}
+:root[data-shop-theme="mint"] .choice-card,:root[data-shop-theme="mint"] .payment-row{border-color:var(--line);border-radius:var(--r-ctl);background:#fff}
+:root[data-shop-theme="mint"] .payment-row.active,:root[data-shop-theme="mint"] .choice-card.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#fff}
+:root[data-shop-theme="mint"] .summary-total{border-top-color:var(--line)}
+:root[data-shop-theme="mint"] .summary-total strong{font:700 34px/36px var(--f-head)}
+:root[data-shop-theme="mint"] .site-footer{border-top:1px solid var(--line)}
+
+/* Cookie banner (consent.css): a white card with the fine line and soft shadow of the Mint windows, rounded 16 px;
+   "Ablehnen" and "Akzeptieren" stay one style, in the dark ink, so neither is more prominent. */
+:root[data-shop-theme="mint"] .consent-banner{border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-2)}
+:root[data-shop-theme="mint"] .consent-banner h2{font:700 26px/30px var(--f-head);letter-spacing:.01em;text-transform:uppercase}
+:root[data-shop-theme="mint"] .consent-category{background:var(--paper-3);border-color:transparent}
+:root[data-shop-theme="mint"] .consent-button{border-width:1px}
+
+/* Account. */
+:root[data-shop-theme="mint"] .account-title h1{font-family:var(--f-head);letter-spacing:.01em;text-transform:uppercase}
+:root[data-shop-theme="mint"] .account-tabs button,:root[data-shop-theme="mint"] .account-nav button{border-radius:var(--r-pill)}
+:root[data-shop-theme="mint"] .account-nav button.active,:root[data-shop-theme="mint"] .account-tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff;-webkit-text-fill-color:#fff}
+:root[data-shop-theme="mint"] .account-dialog{border-radius:var(--r-card)}
+:root[data-shop-theme="mint"] .loyalty-card{border-top-color:var(--line)}
+
+/* Boxes, notes and secondary buttons keep their frames here: shop-v2.css's flat block is Papier's look. */
+:root[data-shop-theme="mint"] .choice-stepper{border:1px solid var(--ink);border-radius:0;background:transparent}
+:root[data-shop-theme="mint"] .make-menu,:root[data-shop-theme="mint"] .upsell-card{border:1px solid var(--ink);border-radius:0}
+:root[data-shop-theme="mint"] .make-menu-button,:root[data-shop-theme="mint"] .offer-card,:root[data-shop-theme="mint"] .drawer-media-thumb{border-radius:0}
+:root[data-shop-theme="mint"] .drawer-media-thumb{border:1px solid var(--ink)}
+:root[data-shop-theme="mint"] .menu-save,:root[data-shop-theme="mint"] .food-code{border:1px solid var(--ink);border-radius:0;background:transparent}
+:root[data-shop-theme="mint"] .menu-back-button,:root[data-shop-theme="mint"] .newsletter-secondary,:root[data-shop-theme="mint"] .referral-secondary,
+:root[data-shop-theme="mint"] .account-dialog-cancel,:root[data-shop-theme="mint"] .reorder-all{border:1px solid var(--ink);border-radius:0;background:transparent}
+:root[data-shop-theme="mint"] .coupon-applied,:root[data-shop-theme="mint"] .reward-offer,:root[data-shop-theme="mint"] .referral-invitation,
+:root[data-shop-theme="mint"] .phone-verification-notice,:root[data-shop-theme="mint"] .account-signed-in,:root[data-shop-theme="mint"] .order-note{border:1px solid var(--ink);border-radius:0;background:transparent}
+:root[data-shop-theme="mint"] .offer-threshold{border:1px dashed var(--ink);border-radius:0;background:transparent}
+:root[data-shop-theme="mint"] .reward-offer-product{border:1px solid var(--line);border-radius:0;background:transparent}
+:root[data-shop-theme="mint"] .reward-offer-product.active{border-color:var(--ink);background:rgba(255,255,255,.5);box-shadow:none}
+:root[data-shop-theme="mint"] .checkout-error{border:1px solid #b42318;border-radius:0;box-shadow:none}
+:root[data-shop-theme="mint"] .order-number,:root[data-shop-theme="mint"] .success-receipt,:root[data-shop-theme="mint"] .account-order,
+:root[data-shop-theme="mint"] .address-list article,:root[data-shop-theme="mint"] .referral-list li,:root[data-shop-theme="mint"] .allergen-legend,
+:root[data-shop-theme="mint"] .allergen-section{border-color:var(--ink)}
+:root[data-shop-theme="mint"] .address-suggestions{border:1px solid var(--ink);border-radius:0;overflow:visible}
+:root[data-shop-theme="mint"] .account-dialog{border:1px solid var(--ink)}
+@media(max-width:520px){
+  :root[data-shop-theme="mint"] .account-dialog{border-width:1px 0 0}
+}
+
+@media(max-width:639px){
+  :root[data-shop-theme="mint"] .shop-head .site-logo{height:22px}
+  :root[data-shop-theme="mint"] .cat-in{padding:8px 16px}
+  :root[data-shop-theme="mint"] .cat-h .category-title{font-size:28px;line-height:32px}
+  :root[data-shop-theme="mint"] .pc-n{font-size:19px;line-height:22px}
+  :root[data-shop-theme="mint"] .drawer.product-drawer,:root[data-shop-theme="mint"] .drawer.cart-drawer{border:0;border-radius:18px 18px 0 0}
+  :root[data-shop-theme="mint"] .drawer-footer{border-radius:0}
+  :root[data-shop-theme="mint"] .checkout-heading h1{font-size:34px;line-height:38px}
+}

@@ -1,0 +1,47 @@
+/* Menus in the shop (docs/MENUES.md): menu cards, the "Zum Menü machen" box, the summary of the step-by-step menu
+   dialog and the components of a menu line indented under it. Same look as the rest of the shop: black lines, square
+   boxes. The dialog's progress, parts and footer are shared with the kiosk (@koefteman/shop-ui menu-dialog.css). */
+.menu-tag{display:inline-block;margin-bottom:8px;padding:3px 6px;background:var(--ink);color:var(--paper);font-size:9px;font-weight:800;letter-spacing:.1em}
+.menu-offer{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:10px;font-size:13px}
+.menu-offer s,.menu-single-price{color:var(--muted)}
+.menu-save{display:inline-block;padding:2px 6px;border:1px solid var(--ink);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.drawer-base-price .menu-save{margin-left:4px}
+
+.make-menu{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px;margin-top:27px;padding:16px;border:1px solid var(--ink);background:rgba(255,255,255,.35)}
+.make-menu p{margin:0}
+.make-menu-label{grid-column:1/-1;font-size:9px;font-weight:800;letter-spacing:.12em}
+.make-menu-title{font-size:18px;font-weight:800;letter-spacing:-.04em}
+.make-menu-detail{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--muted);font-size:12px}
+.make-menu-button{grid-column:2;grid-row:2/4;padding:12px 14px;border:0;background:var(--ink);color:var(--paper);-webkit-text-fill-color:var(--paper);font-size:10px;font-weight:800;letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+
+.menu-summary h3{margin-bottom:10px}
+.menu-summary-lines{font-size:13px;color:var(--ink)}
+.menu-save-note{margin:14px 0 0!important;color:var(--ink)!important;font-size:12px!important;font-weight:800}
+
+/* A menu line's components, indented under the menu, each with its options. */
+.line-component{display:grid;gap:3px;padding-left:10px;border-left:1px solid var(--line)}
+.line-component-name{color:var(--ink)}
+.line-component-option{padding-left:10px}
+.summary-line .line-component span,.success-line .line-component span{font-size:10px}
+
+@media(max-width:520px){
+ .make-menu{grid-template-columns:1fr}
+ .make-menu-button{grid-column:1;grid-row:auto;margin-top:10px;width:100%}
+}
+
+/* Upselling (docs/UPSELLING.md): one suggestion on adding, in the cart or before paying, in the style of the menu box. */
+.upsell-card{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0;padding:14px 16px;border:1px solid var(--ink);background:rgba(255,255,255,.35)}
+.upsell-card p{margin:0}
+.upsell-image{flex:none;width:52px;height:52px;object-fit:cover}
+.upsell-copy{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
+.upsell-title{font-size:16px;font-weight:800;letter-spacing:-.03em}
+.upsell-detail{color:var(--muted);font-size:12px}
+.upsell-actions{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.upsell-dismiss{padding:4px;border:0;background:none;color:var(--muted);font-size:11px;text-decoration:underline;cursor:pointer}
+@media (max-width:520px){
+ .upsell-actions{flex:1 1 100%}
+}
+
+/* The banner at the top of the menu dialog (docs/MENU_BANNER.md): the carousel crop (16:9) shown whole. The menu row of
+   the catalog is in shop-v2.css. */
+.drawer-product-image.is-banner{height:auto;aspect-ratio:16/9}
